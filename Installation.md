@@ -19,7 +19,7 @@ I installasjonspakken finner du:
 
 ## Installasjonsprosessen
 
-* Spørsmål om at term store er på riktig språk [Les mer](https://github.com/Puzzlepart/prosjektportalen365/wiki/Read-before-installing)
+* Sjekk at termlageret er på riktig språk [Les mer](https://github.com/Puzzlepart/prosjektportalen365/wiki/Read-before-installing)
 * Kjør Install.ps1 med riktige parametere (se nedenfor)
 * Konfigurer administrerte egenskaper i søk (se nedenfor)
 
