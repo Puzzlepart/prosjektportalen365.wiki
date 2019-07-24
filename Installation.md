@@ -1,6 +1,6 @@
 # Installasjon ved hjelp av installasjonsskriptet
 
-Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases] (https://github.com/Puzzlepart//prosjektportalen365/releases). Filen er et format prosjektportalen365-1.X.X.56e9650b.zip.
+Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen er et format prosjektportalen365-X.X.X.XXXXXXX.zip.
 
 I installasjonspakken finner du:
 
@@ -9,17 +9,13 @@ I installasjonspakken finner du:
 * SetupSearchSchemaOnPrem.ps1
 * Ytterligere installasjonsfiler
 
-## Før du installerer
-
-[Read this before installing](https://github.com/Puzzlepart/prosjektportalen365/wiki/Read-before-installing)
-
 ## Feilsøk installasjonen
 
 [See installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installation-troubleshooting)
 
 ## Installasjonsprosessen
 
-* Sjekk at termlageret er på riktig språk [Les mer](https://github.com/Puzzlepart/prosjektportalen365/wiki/Read-before-installing)
+* Sjekk at termlageret er på riktig språk
 * Kjør Install.ps1 med riktige parametere (se nedenfor)
 * Konfigurer administrerte egenskaper i søk (se nedenfor)
 
