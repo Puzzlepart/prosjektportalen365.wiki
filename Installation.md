@@ -41,7 +41,7 @@ Install.ps1 [-Url <String>]
             [-SiteDesignSecurityGroupId <String>]
 ```
 
-## Parameters
+## Parametre
 
 Parameter|Type|Required|Description
 ---------|----|--------|-----------
@@ -56,6 +56,6 @@ Parameter|Type|Required|Description
 |SiteDesignName|String|False|Navn på Site Design. Om ingenting spesifiseres, brukes 'Prosjektområde'.|
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
 
-## Manual configuration after installation
+## Manuell konfigurasjon etter installasjon
 
 Det kreves et manuelt trinn før installasjonen er fullført. Se [Configuring Search Mappings](https://github.com/Puzzlepart/prosjektportalen365/wiki/Configuring-Search-Mapping).
