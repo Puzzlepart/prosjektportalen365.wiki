@@ -11,7 +11,7 @@ I installasjonspakken finner du:
 
 ## Feilsøk installasjonen
 
-[See installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installation-troubleshooting)
+Se [Installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installation-troubleshooting)
 
 ## Installasjonsprosessen
 
