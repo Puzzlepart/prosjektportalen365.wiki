@@ -21,7 +21,7 @@ Se [Installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen
 
 ## Install.ps1
 
-## Syntax
+## Syntaks
 
 ```powershell
 Install.ps1 [-Url <String>]
