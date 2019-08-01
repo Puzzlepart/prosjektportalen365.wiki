@@ -6,7 +6,6 @@ I installasjonspakken finner du:
 
 * Install.ps1
 * SearchConfiguration_tenant.xml
-* SetupSearchSchemaOnPrem.ps1
 * Ytterligere installasjonsfiler
 
 ## Feilsøk installasjonen
