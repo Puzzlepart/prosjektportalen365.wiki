@@ -25,13 +25,15 @@ Se [Installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen
 ```powershell
 Install.ps1 [-Url <String>]
             [-Title <String>]
+            [-GenericCredential <String>]
+            [-UseWebLogin <switch>]
             [-SkipTemplate <switch>]
             [-SkipSiteDesign <switch>]
             [-SkipAppPackages <switch>]
             [-SkipSiteCreation <switch>]
-            [-GenericCredential <String>]
-            [-UseWebLogin <switch>]
-            [-PSCredentials <String>]
+            [-SkipSearchConfiguration <switch>]
+            [-SkipLoadingBundle <switch>]
+            [-Upgrade <String>]
             [-SiteDesignName <String>]
             [-SiteDesignSecurityGroupId <String>]
 ```
@@ -41,13 +43,15 @@ Install.ps1 [-Url <String>]
 Parameter|Type|Required|Description
 ---------|----|--------|-----------
 |Url|String|True|URL for rotområdet.|
-|Title|String|False|Tittel for rotområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.|
+|Title|String|False|Tittel for rotområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.||GenericCredential|String|False|Angi navnet på en generell legitimasjon hvis du har konfigurert en.|
+|UseWebLogin|switch|False|Bruk nettpålogging for å koble til SharePoint. Nyttig for f.eks. ADFS-miljøer og skjemabasert pålogging.|
 |SkipTemplate|switch|False|Ikke installer malverk. Brukes gjerne om du allerede har lagt på malverket.|
 |SkipSiteDesign|switch|False|Ikke installer site design og site scripts. Brukes gjerne om du allerede har installert disse.|
 |SkipAppPackages|switch|False|Ikke installert app-pakker. Brukes gjerne om du allerede har installert disse.|
 |SkipSiteCreation|switch|False|Ikke opprett området. Brukes om du har opprettet dette selv.|
-|GenericCredential|String|False|Angi navnet på en generell legitimasjon hvis du har konfigurert en.|
-|UseWebLogin|switch|False|Bruk nettpålogging for å koble til SharePoint. Nyttig for f.eks. ADFS-miljøer og skjemabasert pålogging.|
+|SkipSearchConfiguration|switch|False|Ikke importer søkekonfigurasjon.|
+|SkipLoadingBundle|switch|False|Hvis du har PnP-PowerShell installert på maskinen allerede, kan du droppe å laste PnP-PowerShell fra installasjonspakken.|
+|Upgrade|switch|False|Hvis du skal oppgradere en eksisterende installasjon.|
 |SiteDesignName|String|False|Navn på Site Design. Om ingenting spesifiseres, brukes 'Prosjektområde'.|
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
 
