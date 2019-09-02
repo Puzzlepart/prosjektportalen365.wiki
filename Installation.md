@@ -54,7 +54,3 @@ Parameter|Type|Required|Description
 |Upgrade|switch|False|Hvis du skal oppgradere en eksisterende installasjon.|
 |SiteDesignName|String|False|Navn på Site Design. Om ingenting spesifiseres, brukes 'Prosjektområde'.|
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
-
-## Manuell konfigurasjon etter installasjon
-
-Det kreves et manuelt trinn før installasjonen er fullført. Se [Configuring Search Mappings](https://github.com/Puzzlepart/prosjektportalen365/wiki/Configuring-Search-Mapping).
