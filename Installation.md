@@ -16,7 +16,6 @@ Se [Installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen
 
 * Sjekk at termlageret er på riktig språk
 * Kjør Install.ps1 med riktige parametere (se nedenfor)
-* Konfigurer administrerte egenskaper i søk (se nedenfor)
 
 ## Install.ps1
 
