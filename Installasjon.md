@@ -13,7 +13,7 @@ I installasjonspakken finner du:
 Se [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-installasjon)
 
 ## Forutsetninger
-* Brukeren det installeres med er Global Admin
+* Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin
 * Det finnes et appkatalogområde i tenanten
 
@@ -21,6 +21,7 @@ Se [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektportalen365/
 
 * Sjekk at termlageret er på riktig språk
 * Kjør Install.ps1 med riktige parametere (se nedenfor)
+* Godkjenn API-requestene (Må gjøres av en bruker som er Global Admin)
 
 ## Install.ps1
 
@@ -58,3 +59,7 @@ Parameter|Type|Required|Description
 |Upgrade|switch|False|Hvis du skal oppgradere en eksisterende installasjon.|
 |SiteDesignName|String|False|Navn på Site Design. Om ingenting spesifiseres, brukes 'Prosjektområde'.|
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
+
+## API-administrasjon
+
+Godkjenn to API-forespørsler på API Administrasjon-siden under SharePoint i Office 365 admin center.
