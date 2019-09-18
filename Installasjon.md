@@ -10,7 +10,7 @@ I installasjonspakken finner du:
 
 ## Feilsøk installasjonen
 
-Se [Installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installation-troubleshooting)
+Se [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-installasjon)
 
 ## Forutsetninger
 * Brukeren det installeres med er Global Admin
