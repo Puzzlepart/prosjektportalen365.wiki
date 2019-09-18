@@ -13,7 +13,7 @@ I installasjonspakken finner du:
 Se [Installation troubleshooting](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installation-troubleshooting)
 
 ## Forutsetninger
-* Brukeren det installeres med er SharePoint Global Admin
+* Brukeren det installeres med er Global Admin
 * Brukeren det installeres med er Term Store Admin
 * Det finnes et appkatalogområde i tenanten
 
