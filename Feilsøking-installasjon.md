@@ -8,3 +8,15 @@ Full advarsel:
 ## Solution ##
 
 Du må enten fjerne blokkeringen av zip-filen før du pakker ut den, eller bruke 7zip for å pakke ut filen.
+
+# Du støter på feilmeldinger "Creating list Konfigurasjonsfiler failed (...)" #
+
+## Solution ##
+
+Kjør følgende snippet i PowerShell før du oppgraderer:
+
+```powershell
+$folder = Get-PnPFolder Konfigurasjonsfiler
+$folder.DeleteObject()
+$folder.Context.ExecuteQuery()
+```
