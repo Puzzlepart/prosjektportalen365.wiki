@@ -15,7 +15,10 @@ Du må enten fjerne blokkeringen av zip-filen før du pakker ut den, eller bruke
 
 Kjør følgende snippet i PowerShell før du oppgraderer:
 
+(Du kobler til Porteføljeområdet)
+
 ```powershell
+Connect-PnPOnline https://tenant.sharepoint.com/sites/..
 $folder = Get-PnPFolder Konfigurasjonsfiler
 $folder.DeleteObject()
 $folder.Context.ExecuteQuery()
