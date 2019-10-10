@@ -9,7 +9,6 @@ I denne installasjonspakken finner du følgende filer
 * Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
 * Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt en egen pakke for taksonomi
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
-* Filen PostInstall.ps1: PowerShell-skript som kjøres etter installasjon
 * Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
 ## Feilsøk installasjonen
