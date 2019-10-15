@@ -15,3 +15,7 @@ Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til ekste
 ## Installasjonsveiledning
 
 Se [Installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)
+
+## Feilsøking av løsningen etter installasjon
+
+Se [Feilsøking etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking etter installasjon)
