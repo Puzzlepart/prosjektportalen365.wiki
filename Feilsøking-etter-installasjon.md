@@ -10,7 +10,18 @@ Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller o
 
 ## Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet
 
-Se issue #129 for en forklaring på problemet og [Manage Site Creation på Technet](https://docs.microsoft.com/en-us/sharepoint/manage-site-creation) for hvordan dette konfigureres. 
+Se [issue #129](https://github.com/Puzzlepart/prosjektportalen365/issues/129) for en forklaring på problemet og [Manage Site Creation på Technet](https://docs.microsoft.com/en-us/sharepoint/manage-site-creation) for hvordan dette konfigureres. Office 365 admin har slått av at alle brukere kan opprette områder, og dette kan være en god ting. Likevel oppstår det et problem når man vil opprette prosjektområder fra Prosjektportalen og ikke har denne muligheten. Når dette er slått av betyr det at Office 365 admins eller SharePoint admins må opprette prosjektområdene manuelt fra SharePoint admin center eller via PowerShell og deretter knytte området til Prosjektportalen-hubområdet.
+
+### Hva annet kan vi gjøre?
+
+Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse til brukere.
+
+1. Alle brukere får tilgang til å lage områder og grupper. Innstillingen nevnt over endres altså tilbake. Dette vil ikke være aktuelt for mange organiasjoner
+2. Brukerne som skal kunne opprette prosjekter (og andre rom) gis tilgang til dette (IT må gjøre dette administrativt). Se [Azure Active Directory cmdlets for configuring group settings](https://docs.microsoft.com/nb-no/azure/active-directory/users-groups-roles/groups-settings-cmdlets#template-settings). Merk at dette krever Azure AD Premium P1 lisenser for brukere som skal opprette områder.
+3. Brukere får tilgang til å bestille rom fra en liste, IT oppretter basert på bestillingen. Det opprettes en bestillingsliste på prosjektporteføljeområdet som gir brukere tilgang til å "bestille" prosjektområder. Det settes opp en Flow som sender en e-post til O365/SP administrator med informasjon om bestillingen. O365/SP admin oppretter manuelt området.
+4. Brukere får tilgang til å bestille rom fra en liste, rommet blir opprettet vha. en automatisert rutine. Det må settes opp en liste og Logic App som oppretter området og legger på hub-tilknytning.
+
+Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com) dersom dere ønsker bistand eller råd knyttet til dette.
 
 ## Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet
 
