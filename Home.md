@@ -18,4 +18,4 @@ Se [Installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Install
 
 ## Feilsøking av løsningen etter installasjon
 
-Se [Feilsøking etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking etter installasjon)
+Se [Feilsøking etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feils%C3%B8king-etter-installasjon)
