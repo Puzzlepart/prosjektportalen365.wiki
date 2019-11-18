@@ -1,6 +1,8 @@
 # Installasjon ved hjelp av installasjonsskriptet
 
-Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format prosjektportalen365-X.X.X.XXXXXXX.zip.
+Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format prosjektportalen365-X.X.X.XXXXXXX.zip. Eksempel:
+
+![Eksempel på riktig pakke](releases.png)
 
 I denne installasjonspakken finner du følgende filer
 
