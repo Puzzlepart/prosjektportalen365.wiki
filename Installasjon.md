@@ -121,11 +121,11 @@ Global admin må godkjenne to API-forespørsler på API Administrasjon-siden und
 
 Global admin / SharePoint admin må angi tilganger til hvem som kan assosiere Prosjektområdene med Prosjektportalen-hubområdet. Dette gjøres under "Active sites"/"Aktive områder" i SharePoint admin senteret, URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/siteManagement. Velg Prosjektportalen-hubsiten og velg "Hub" --> "Rediger innstillinger for hubområde".
 
-![Rediger innstillinger for hubområde](hubpermissions.png).
+![Rediger innstillinger for hubområde](hubpermissions.png)
 
 Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks. velge Office 365 gruppen som ble opprettet som en del av porteføljeområdet, eller "Employees" for å gi alle muligheten.
 
-![Rediger innstillinger for hubområde](hubpermissions2.png).
+![Rediger innstillinger for hubområde](hubpermissions2.png)
 
 ### Verifisering
 
