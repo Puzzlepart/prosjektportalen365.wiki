@@ -2,4 +2,4 @@
 ***
 Installasjonsveiledning
 
-*[Installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)
+* [Installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)
