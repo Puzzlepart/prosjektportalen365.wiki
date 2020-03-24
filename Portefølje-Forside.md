@@ -8,4 +8,4 @@ Det er i porteføljenivået at standarddokumenter, standardoppgaver, standardint
 
 På forsiden får du en oversikt over tilgjengelige prosjekter med nøkkelinfo om hvert prosjekt. Her kan du også opprette nye prosjekter. 
 
-![Portefølje forside](PorteføljeForside.png)
+![Portefølje forside](PortfolioFrontpage.png)
