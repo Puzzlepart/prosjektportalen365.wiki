@@ -21,7 +21,7 @@ Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektpo
 
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
-* Det finnes et appkatalogområde i tenanten (se steg 2 under)
+* Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
 ## Steg 1: Verifiser termlager
