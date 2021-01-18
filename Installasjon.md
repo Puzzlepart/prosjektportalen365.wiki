@@ -72,6 +72,14 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle -TenantAppCatalogUrl "https://tenant.sharepoint.com/sites/app_catalog"
 ```
 
+### Eksempel 4
+
+Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin for å autentisere.
+
+```PowerShell
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
+```
+
 ### Install.ps1 Syntaks
 
 ```powershell
