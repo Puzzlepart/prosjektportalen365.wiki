@@ -1,0 +1,1 @@
+Hvem kan se hva, og hvor?
