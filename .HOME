@@ -20,9 +20,7 @@ Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står frit
 [[load:./Hvem-kan-se-hva,-og-hvor?.md]]
 
 ## Installasjonsveiledning
-
-Se [Installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)
+[[load:./Installasjon.md]]
 
 ## Feilsøking av løsningen etter installasjon
-
-Se [Feilsøking etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feils%C3%B8king-etter-installasjon)
+[[load:./Feilsøking-etter-installasjon.md]]

@@ -1,4 +1,4 @@
-# Installasjon ved hjelp av installasjonsskriptet
+### Installasjon ved hjelp av installasjonsskriptet
 
 Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format prosjektportalen365-X.X.X.XXXXXXX.zip. Eksempel:
 
@@ -13,18 +13,18 @@ I denne installasjonspakken finner du følgende filer
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
 * Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
-## Feilsøk installasjonen
+#### Feilsøk installasjonen
 
 Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-installasjon)
 
-## Forutsetninger
+#### Forutsetninger
 
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
-## Steg 1: Verifiser termlager
+#### Steg 1: Verifiser termlager
 
 Sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
 
@@ -32,7 +32,7 @@ PS: For å endre språk må man først sette administrator og lagre siden.
 
 ![termlager](termlager.png)
 
-## Steg 2: Verifiser app-katalogen
+#### Steg 2: Verifiser app-katalogen
 
 Gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
 
@@ -44,11 +44,11 @@ Fyll deretter ut navn, URL, annet på app-katalog-oppsettet. Akkurat hva du fyll
 
 PS: Dersom du må opprette app-katalog må du vente noen minutter til området er opprettet før du fortsetter. Det kan også være en idè å bruke parameteren TenantAppCatalogUrl i Install.ps1 i neste steg, i tilfellet det tar noe tid før SharePoint får med seg at app-katalogen finnes.
 
-## Steg 3: Installer løsningen med PowerShell
+#### Steg 3: Installer løsningen med PowerShell
 
 Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
-### Eksempel 1
+###### Eksempel 1
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 
@@ -56,7 +56,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
 ```
 
-### Eksempel 2
+###### Eksempel 2
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
 
@@ -64,7 +64,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin 
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin
 ```
 
-### Eksempel 3
+##### Eksempel 3
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites/app_catalog. Skipper loading av PnP PowerShell fordi det allerede er installert på maskingen
 
@@ -72,7 +72,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle -TenantAppCatalogUrl "https://tenant.sharepoint.com/sites/app_catalog"
 ```
 
-### Eksempel 4
+##### Eksempel 4
 
 Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin for å autentisere.
 
@@ -80,7 +80,7 @@ Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin fo
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
 ```
 
-### Install.ps1 Syntaks
+##### Install.ps1 Syntaks
 
 ```powershell
 Install.ps1 [-Url <String>]
@@ -99,7 +99,7 @@ Install.ps1 [-Url <String>]
             [-TenantAppCatalogUrl <String>]
 ```
 
-#### Parametere
+###### Parametere
 
 Parameter|Type|Required|Description
 ---------|----|--------|-----------
@@ -117,15 +117,15 @@ Parameter|Type|Required|Description
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
 |TenantAppCatalogUrl|String|False|URL til app-katalogen. Kan være grei å bruke dersom du nettopp har opprettet en app-katalog.|
 
-## Steg 4: Manuelle steg etter installasjonen
+#### Steg 4: Manuelle steg etter installasjonen
 
-### API-administrasjon
+##### API-administrasjon
 
 Global admin må godkjenne to API-forespørsler på API Administrasjon-siden under SharePoint i Office 365 admin center. URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement.
 
 ![Godkjenn API-forespørsler](apiadmin_approve.png)
 
-### Verifiser hvem som kan gjøre hub-tilknytning
+##### Verifiser hvem som kan gjøre hub-tilknytning
 
 Global admin / SharePoint admin må angi tilganger til hvem som kan assosiere Prosjektområdene med Prosjektportalen-hubområdet. Dette gjøres under "Active sites"/"Aktive områder" i SharePoint admin senteret, URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/siteManagement. Velg Prosjektportalen-hubsiten og velg "Hub" --> "Rediger innstillinger for hubområde".
 
@@ -135,6 +135,6 @@ Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks
 
 ![Rediger innstillinger for hubområde](hubpermissions2.png)
 
-### Verifisering
+##### Verifisering
 
 Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får noen feilmeldinger.
