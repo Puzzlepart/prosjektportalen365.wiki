@@ -1,0 +1,13 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/Home.md": true,
+        "**/.DS_Store": true,
+        "**/package-lock.json": true
+    },
+    "files.associations": {
+        ".HOME": "markdown"
+    }
+}

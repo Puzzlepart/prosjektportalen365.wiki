@@ -1,0 +1,19 @@
+{
+  "name": "prosjektportalen-wiki",
+  "version": "1.0.0",
+  "description": "Prosjektportalen 365 er en samhandlingsløsning for Microsoft 365. Prosjektportalen er basert på Difis Prosjektveiviser. Dette er en implementasjon av Prosjektportalen for Microsoft 365, der porteføljeområdet settes opp som et hub-område og hvert prosjekt opprettes som en Microsoft 365 gruppe.  ",
+  "scripts": {
+    "prepare": "husky install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Puzzlepart/prosjektportalen365.wiki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Puzzlepart/prosjektportalen365.wiki/issues"
+  },
+  "homepage": "https://github.com/Puzzlepart/prosjektportalen365.wiki#readme",
+  "devDependencies": {
+    "husky": "5.1.3"
+  }
+}
