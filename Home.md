@@ -17,12 +17,12 @@
 ## ➤ Table of Contents
 
 * [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
-* [➤ [Fotavtrykk i Microsoft 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Fotavtrykk-i-Microsoft-365)](#-fotavtrykk-i-microsoft-365httpsgithubcompuzzlepartprosjektportalen365wikifotavtrykk-i-microsoft-365)
-* [➤ [Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)](#-om-datatilgjengelighet-rettigheter-og-tilgangerhttpsgithubcompuzzlepartprosjektportalen365wikidatatilgjengelighet-rettigheter-og-tilganger)
-	* [[Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)](#hvem-kan-se-hva-og-hvorhttpsgithubcompuzzlepartprosjektportalen365wikihvem-kan-se-hva-og-hvor)
+* [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
+* [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
+	* [Hvem kan se hva, og hvor?](#hvem-kan-se-hva-og-hvor)
 	* [På porteføljeområdet](#p-portefljeomrdet)
 	* [I prosjektene](#i-prosjektene)
-* [➤ [Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)](#-installasjonsveiledninghttpsgithubcompuzzlepartprosjektportalen365wikiinstallasjon)
+* [➤ Installasjonsveiledning](#-installasjonsveiledning)
 	* [Installasjon ved hjelp av installasjonsskriptet](#installasjon-ved-hjelp-av-installasjonsskriptet)
 		* [Feilsøk installasjonen](#feilsk-installasjonen)
 		* [Forutsetninger](#forutsetninger)
@@ -34,11 +34,11 @@
 			* [API-administrasjon](#api-administrasjon)
 			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
 			* [Verifisering](#verifisering)
-* [➤ [Feilsøking av løsningen etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-etter-installasjon)](#-feilsking-av-lsningen-etter-installasjonhttpsgithubcompuzzlepartprosjektportalen365wikifeilsking-etter-installasjon)
+* [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
 	* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
 	* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
-* [➤ [Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)](#-tilpasninger-i-prosjektportalen-365httpsgithubcompuzzlepartprosjektportalen365wikitilpasninger-i-prosjektportalen-365)
+* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
 	* [Egne prosjektegenskaper](#egne-prosjektegenskaper)
 </details>
 
@@ -50,22 +50,26 @@
 Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Puzzlepart tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com).
 
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365httpsgithubcompuzzlepartprosjektportalen365wikifotavtrykk-i-microsoft-365)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365)
 
-## ➤ [Fotavtrykk i Microsoft 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Fotavtrykk-i-Microsoft-365)
+## ➤ Fotavtrykk i Microsoft 365
 Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow, og er arkitekturmessig ganske enkel. Følgende blir installert i Microsoft 365-tenanten:
 1. En Microsoft 365 gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en AD-gruppe med PowerShell-konfigurasjon.
 3. App-pakker lastes opp i app-katalogen - disse inkluderer API-forespørsler som må godkjennes av Global Admin.
 4. Taksonomigruppe med termset og Søkemappinger i søketjenesten på tenant-nivå.
 
+_[Fotavtrykk i Microsoft 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Fotavtrykk-i-Microsoft-365)_
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-datatilgjengelighet-rettigheter-og-tilgangerhttpsgithubcompuzzlepartprosjektportalen365wikidatatilgjengelighet-rettigheter-og-tilganger)
 
-## ➤ [Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-datatilgjengelighet-rettigheter-og-tilganger)
+
+## ➤ Om datatilgjengelighet, rettigheter og tilganger
 Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjektet blir tilhørende området. Teams-samtaler, dokumenter, Planner-oppgaver, listelementer osv. er kun tilgjengelig for personer som har tilgang til prosjektet. Videre er det ikke mulig med "lesetilgang" til Teams og Planner, derfor krever dette medlemstilgang i prosjektet. Prosjektegenskaper lagres også i prosjektet, men synkroniseres opp til en skjult, sentral liste på porteføljeområdet. Dette gjøres automatisk i bakgrunnen av en bruker med tilgang. Prosjektstatuser lagres også i en skjult liste på porteføljeområdet. På grunn av dette anbefaler vi at brukere av Prosjektportalen 365 som skal rapportere prosjektegenskaper og prosjektstatus også får medlemstilgang på porteføljeområdet.
 
-### [Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)
+_[Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)_
+
+### Hvem kan se hva, og hvor?
 ### På porteføljeområdet
 - Medlemmer og eiere av porteføljeområdet vil på forsiden se prosjektene de er medlemmer eller eiere av. Man kan se på dette som "Mine prosjekter".
 - Medlemmer av porteføljeområdet vil på porteføljeoversikten se prosjektene de er medlemmer eller eiere av, samt "Offentlige" ("Public") prosjekter (Microsoft 365 grupper)
@@ -76,10 +80,12 @@ Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjek
 ### I prosjektene
 I prosjektene gjelder vanlige Microsoft 365 rettigheteskonfigurasjon.
 
+_[Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)_
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#installasjonsveiledninghttpsgithubcompuzzlepartprosjektportalen365wikiinstallasjon)
 
-## ➤ [Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#installasjonsveiledning)
+
+## ➤ Installasjonsveiledning
 ### Installasjon ved hjelp av installasjonsskriptet
 
 Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format prosjektportalen365-X.X.X.XXXXXXX.zip. Eksempel:
@@ -222,10 +228,12 @@ Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks
 Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får noen feilmeldinger.
 
 
+_[Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)_
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjonhttpsgithubcompuzzlepartprosjektportalen365wikifeilsking-etter-installasjon)
 
-## ➤ [Feilsøking av løsningen etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-etter-installasjon)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjon)
+
+## ➤ Feilsøking av løsningen etter installasjon
 Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
 
 1. Se om problemet du opplever er beskrevet på denne siden
@@ -254,11 +262,15 @@ Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektp
 Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
 
 
+_[Feilsøking av løsningen etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-etter-installasjon)_
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tilpasninger-i-prosjektportalen-365httpsgithubcompuzzlepartprosjektportalen365wikitilpasninger-i-prosjektportalen-365)
 
-## ➤ [Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tilpasninger-i-prosjektportalen-365)
+
+## ➤ Tilpasninger i Prosjektportalen 365
 _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._
 
 ### Egne prosjektegenskaper
 _Ønsker du å ha flere prosjektegenskaper? Det er mulig å legge til sine egne. Her vil det komme en guide på nettopp dette._
+
+_[Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)_

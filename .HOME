@@ -10,20 +10,32 @@
 
 Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Puzzlepart tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com).
 
-## [Fotavtrykk i Microsoft 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Fotavtrykk-i-Microsoft-365)
+## Fotavtrykk i Microsoft 365
 [[load:./Fotavtrykk-i-Microsoft-365.md]]
 
-## [Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)
+_[Fotavtrykk i Microsoft 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Fotavtrykk-i-Microsoft-365)_
+
+## Om datatilgjengelighet, rettigheter og tilganger
 [[load:./Datatilgjengelighet-rettigheter-og-tilganger.md]]
 
-### [Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)
+_[Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)_
+
+### Hvem kan se hva, og hvor?
 [[load:./Hvem-kan-se-hva,-og-hvor?.md]]
 
-## [Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)
+_[Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)_
+
+## Installasjonsveiledning
 [[load:./Installasjon.md]]
 
-## [Feilsøking av løsningen etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-etter-installasjon)
+_[Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)_
+
+## Feilsøking av løsningen etter installasjon
 [[load:./Feilsøking-etter-installasjon.md]]
 
-## [Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)
+_[Feilsøking av løsningen etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-etter-installasjon)_
+
+## Tilpasninger i Prosjektportalen 365
 [[load:./Tilpasninger-i-Prosjektportalen-365.md]]
+
+_[Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)_
