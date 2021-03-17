@@ -39,6 +39,7 @@
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
 	* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
 * [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
+	* [Egne prosjektegenskaper](#egne-prosjektegenskaper)
 </details>
 
 
@@ -258,3 +259,6 @@ Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
 
 ## ➤ Tilpasninger i Prosjektportalen 365
 _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._
+
+### Egne prosjektegenskaper
+_Ønsker du å ha flere prosjektegenskaper? Det er mulig å legge til sine egne. Her vil det komme en guide på nettopp dette._
