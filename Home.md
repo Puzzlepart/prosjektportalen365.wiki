@@ -35,10 +35,9 @@
 			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
 			* [Verifisering](#verifisering)
 * [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
-	* [Feilsøking etter installasjon av Prosjektportalen 365](#feilsking-etter-installasjon-av-prosjektportalen-365)
-			* [Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#vanlig-problem-1-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
-			* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
-			* [Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet](#vanlig-problem-2-du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
+		* [Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#vanlig-problem-1-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
+		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
+		* [Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet](#vanlig-problem-2-du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
 </details>
 
 
@@ -225,8 +224,6 @@ Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjon)
 
 ## ➤ Feilsøking av løsningen etter installasjon
-### Feilsøking etter installasjon av Prosjektportalen 365
-
 Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
 
 1. Se om problemet du opplever er beskrevet på denne siden
@@ -235,11 +232,11 @@ Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller o
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
 5. Eventuelt send en e-post til [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com)
 
-#### Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet
+### Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet
 
 Se [issue #129](https://github.com/Puzzlepart/prosjektportalen365/issues/129) for en forklaring på problemet og [Manage Site Creation på Technet](https://docs.microsoft.com/en-us/sharepoint/manage-site-creation) for hvordan dette konfigureres. Office 365 admin har slått av at alle brukere kan opprette områder, og dette kan være en god ting. Likevel oppstår det et problem når man vil opprette prosjektområder fra Prosjektportalen og ikke har denne muligheten. Når dette er slått av betyr det at Office 365 admins eller SharePoint admins må opprette prosjektområdene manuelt fra SharePoint admin center eller via PowerShell og deretter knytte området til Prosjektportalen-hubområdet.
 
-##### Hva annet kan vi gjøre?
+#### Hva annet kan vi gjøre?
 
 Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse til brukere.
 
@@ -250,6 +247,6 @@ Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse
 
 Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com) dersom dere ønsker bistand eller råd knyttet til dette.
 
-#### Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet
+### Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet
 
 Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
