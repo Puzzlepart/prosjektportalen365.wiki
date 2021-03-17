@@ -17,7 +17,7 @@
 ## ➤ Table of Contents
 
 * [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
-* [➤ [Fotavtrykk i Microsoft 365)(./Fotavtrykk-i-Microsoft-365)](#-fotavtrykk-i-microsoft-365fotavtrykk-i-microsoft-365)
+* [➤ [Fotavtrykk i Microsoft 365](./Fotavtrykk-i-Microsoft-365.md)](#-fotavtrykk-i-microsoft-365fotavtrykk-i-microsoft-365md)
 * [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
 	* [Hvem kan se hva, og hvor?](#hvem-kan-se-hva-og-hvor)
 	* [På porteføljeområdet](#p-portefljeomrdet)
@@ -50,9 +50,9 @@
 Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Puzzlepart tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com).
 
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365fotavtrykk-i-microsoft-365)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365fotavtrykk-i-microsoft-365md)
 
-## ➤ [Fotavtrykk i Microsoft 365)(./Fotavtrykk-i-Microsoft-365)
+## ➤ [Fotavtrykk i Microsoft 365](./Fotavtrykk-i-Microsoft-365.md)
 Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow, og er arkitekturmessig ganske enkel. Følgende blir installert i Microsoft 365-tenanten:
 1. En Microsoft 365 gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en AD-gruppe med PowerShell-konfigurasjon.
