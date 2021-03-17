@@ -1,1 +1,1 @@
-Tilpasninger i Prosjektportalen 365
+_Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._

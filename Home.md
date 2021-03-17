@@ -38,6 +38,7 @@
 	* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
 	* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
+* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
 </details>
 
 
@@ -250,3 +251,10 @@ Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektp
 ### Du ser ikke alle prosjektene i porteføljeområdet
 
 Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
+
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tilpasninger-i-prosjektportalen-365)
+
+## ➤ Tilpasninger i Prosjektportalen 365
+_Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._
