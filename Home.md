@@ -35,9 +35,9 @@
 			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
 			* [Verifisering](#verifisering)
 * [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
-		* [Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#vanlig-problem-1-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
+	* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
-		* [Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet](#vanlig-problem-2-du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
+	* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
 </details>
 
 
@@ -232,7 +232,7 @@ Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller o
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
 5. Eventuelt send en e-post til [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com)
 
-### Vanlig problem #1: Du ser ikke 'Opprett område'-knappen på porteføljeområdet
+### Du ser ikke 'Opprett område'-knappen på porteføljeområdet
 
 Se [issue #129](https://github.com/Puzzlepart/prosjektportalen365/issues/129) for en forklaring på problemet og [Manage Site Creation på Technet](https://docs.microsoft.com/en-us/sharepoint/manage-site-creation) for hvordan dette konfigureres. Office 365 admin har slått av at alle brukere kan opprette områder, og dette kan være en god ting. Likevel oppstår det et problem når man vil opprette prosjektområder fra Prosjektportalen og ikke har denne muligheten. Når dette er slått av betyr det at Office 365 admins eller SharePoint admins må opprette prosjektområdene manuelt fra SharePoint admin center eller via PowerShell og deretter knytte området til Prosjektportalen-hubområdet.
 
@@ -247,6 +247,6 @@ Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse
 
 Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com) dersom dere ønsker bistand eller råd knyttet til dette.
 
-### Vanlig problem #2: Du ser ikke alle prosjektene i porteføljeområdet
+### Du ser ikke alle prosjektene i porteføljeområdet
 
 Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
