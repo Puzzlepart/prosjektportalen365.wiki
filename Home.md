@@ -29,12 +29,7 @@
 			* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
 			* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
 			* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
-					* [Eksempel 1](#eksempel-1)
-					* [Eksempel 2](#eksempel-2)
-				* [Eksempel 3](#eksempel-3)
-				* [Eksempel 4](#eksempel-4)
-				* [Install.ps1 Syntaks](#installps1-syntaks)
-					* [Parametere](#parametere)
+			* [Install.ps1 Syntaks](#installps1-syntaks)
 			* [Steg 4: Manuelle steg etter installasjonen](#steg-4-manuelle-steg-etter-installasjonen)
 				* [API-administrasjon](#api-administrasjon)
 				* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
@@ -134,7 +129,7 @@ PS: Dersom du må opprette app-katalog må du vente noen minutter til området e
 
 Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
-###### Eksempel 1
+**Eksempel 1**
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 
@@ -142,7 +137,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
 ```
 
-###### Eksempel 2
+**Eksempel 2**
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
 
@@ -150,7 +145,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin 
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin
 ```
 
-##### Eksempel 3
+**Eksempel 3**
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites/app_catalog. Skipper loading av PnP PowerShell fordi det allerede er installert på maskingen
 
@@ -158,7 +153,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle -TenantAppCatalogUrl "https://tenant.sharepoint.com/sites/app_catalog"
 ```
 
-##### Eksempel 4
+**Eksempel 4**
 
 Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin for å autentisere.
 
@@ -166,7 +161,7 @@ Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin fo
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
 ```
 
-##### Install.ps1 Syntaks
+#### Install.ps1 Syntaks
 
 ```powershell
 Install.ps1 [-Url <String>]
@@ -185,7 +180,7 @@ Install.ps1 [-Url <String>]
             [-TenantAppCatalogUrl <String>]
 ```
 
-###### Parametere
+**Parametere**
 
 Parameter|Type|Required|Description
 ---------|----|--------|-----------

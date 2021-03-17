@@ -48,7 +48,7 @@ PS: Dersom du må opprette app-katalog må du vente noen minutter til området e
 
 Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
-###### Eksempel 1
+**Eksempel 1**
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 
@@ -56,7 +56,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
 ```
 
-###### Eksempel 2
+**Eksempel 2**
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
 
@@ -64,7 +64,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin 
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin
 ```
 
-##### Eksempel 3
+**Eksempel 3**
 
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites/app_catalog. Skipper loading av PnP PowerShell fordi det allerede er installert på maskingen
 
@@ -72,7 +72,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle -TenantAppCatalogUrl "https://tenant.sharepoint.com/sites/app_catalog"
 ```
 
-##### Eksempel 4
+**Eksempel 4**
 
 Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin for å autentisere.
 
@@ -80,7 +80,7 @@ Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin fo
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
 ```
 
-##### Install.ps1 Syntaks
+#### Install.ps1 Syntaks
 
 ```powershell
 Install.ps1 [-Url <String>]
@@ -99,7 +99,7 @@ Install.ps1 [-Url <String>]
             [-TenantAppCatalogUrl <String>]
 ```
 
-###### Parametere
+**Parametere**
 
 Parameter|Type|Required|Description
 ---------|----|--------|-----------
