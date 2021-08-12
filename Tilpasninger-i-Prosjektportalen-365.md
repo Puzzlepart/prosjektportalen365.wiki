@@ -2,3 +2,5 @@ _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer div
 
 ### Egne prosjektegenskaper
 [[load:./Egne-prosjektegenskaper.md]]
+
+### [Tillatelseskonfigurasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tillatelseskonfigurasjon)
