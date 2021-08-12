@@ -50,3 +50,6 @@ Det finnes 2 typer 'medlemmer' som kan legges til:
 * Velg 'Ny' -> 'Legg til medlemmer i gruppen'
 * Søk deg frem til ønsket AD gruppe (eller enkelt medlem) og velg denne. (Om ønskelig kan flere grupper og/ eller medlemmer velges)
 * Velg 'Del'
+
+
+[Tilbake til hovedsiden for tilpasninger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)
