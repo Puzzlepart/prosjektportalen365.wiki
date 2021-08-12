@@ -12,12 +12,12 @@ Gruppens navn, medlemmer og deres rettighet i det nye prosjektet styres ut fra o
 
 ## Konfigurasjon gjøres med følgende steg:
 (rekkefølgen dette gjøres i er ikke viktig)
-* Opprett Sharepoint gruppe på Porteføljeområdet
+* Opprett SharePoint gruppe på Porteføljeområdet
 * Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'
-* Legge til brukere i Sharepoint gruppen
+* Legge til brukere i SharePoint gruppen
 
-### Opprett Sharepoint gruppe på Porteføljeområdet
-En ny Sharepoint gruppe opprettes fra https://**_domene_**.sharepoint.com/sites/**_sitenavn_**/_layouts/15/user.aspx
+### Opprett SharePoint gruppe på Porteføljeområdet
+En ny SharePoint gruppe opprettes fra https://**_domene_**.sharepoint.com/sites/**_sitenavn_**/_layouts/15/user.aspx
 
 * Velg 'Opprett gruppe'
 * Gi gruppen et valgfritt navn (navnet benyttes i neste steg)
@@ -39,7 +39,7 @@ Det nye elementet fylles ut med:
 
 
 
-### Legge til brukere i Sharepoint gruppen
+### Legge til brukere i SharePoint gruppen
 I den nyopprettede SharePoint gruppen må det legges til medlemmer. Det er disse medlemmene som også blir lagt til i prosjektene ved oppstart.
 Det finnes 2 typer 'medlemmer' som kan legges til:
 * Navngitte enkelt medlemmer
