@@ -16,30 +16,36 @@
 
 ## ➤ Table of Contents
 
-* [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
-* [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
-* [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
-	* [Hvem kan se hva, og hvor?](#hvem-kan-se-hva-og-hvor)
-	* [På porteføljeområdet](#p-portefljeomrdet)
-	* [I prosjektene](#i-prosjektene)
-* [➤ Installasjonsveiledning](#-installasjonsveiledning)
-	* [Installasjon ved hjelp av installasjonsskriptet](#installasjon-ved-hjelp-av-installasjonsskriptet)
-		* [Feilsøk installasjonen](#feilsk-installasjonen)
-		* [Forutsetninger](#forutsetninger)
-		* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
-		* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
-		* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
-		* [Install.ps1 Syntaks](#installps1-syntaks)
-		* [Steg 4: Manuelle steg etter installasjonen](#steg-4-manuelle-steg-etter-installasjonen)
-			* [API-administrasjon](#api-administrasjon)
-			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
-			* [Verifisering](#verifisering)
-* [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
-	* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
-		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
-	* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
-* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
-	* [Egne prosjektegenskaper](#egne-prosjektegenskaper)
+	* [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
+	* [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
+	* [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
+		* [Hvem kan se hva, og hvor?](#hvem-kan-se-hva-og-hvor)
+	* [➤ Installasjonsveiledning](#-installasjonsveiledning)
+		* [Installasjon ved hjelp av installasjonsskriptet](#installasjon-ved-hjelp-av-installasjonsskriptet)
+			* [Feilsøk installasjonen](#feilsk-installasjonen)
+			* [Forutsetninger](#forutsetninger)
+			* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
+			* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
+			* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
+			* [Install.ps1 Syntaks](#installps1-syntaks)
+			* [Steg 4: Manuelle steg etter installasjonen](#steg-4-manuelle-steg-etter-installasjonen)
+				* [API-administrasjon](#api-administrasjon)
+				* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
+				* [Verifisering](#verifisering)
+	* [➤ Oppgradering](#-oppgradering)
+* [➤ Oppgradering av Prosjektportalen](#-oppgradering-av-prosjektportalen)
+	* [➤ Steg 1: Oppgrader løsningen med PowerShell](#-steg-1-oppgrader-lsningen-med-powershell)
+		* [Eksempel på script for oppgradering](#eksempel-p-script-for-oppgradering)
+	* [➤ Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell](#-steg-2-optional-oppgrader-eksisterende-prosjekter-med-powershell)
+		* [Eksempel på skriptkjøring](#eksempel-p-skriptkjring)
+		* [Oversikt over endringer som blir lagt til i eksisterende prosjekter](#oversikt-over-endringer-som-blir-lagt-til-i-eksisterende-prosjekter)
+	* [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
+		* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
+			* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
+		* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
+	* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
+		* [Egne prosjektegenskaper](#egne-prosjektegenskaper)
+		* [[Tillatelseskonfigurasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tillatelseskonfigurasjon)](#tillatelseskonfigurasjonhttpsgithubcompuzzlepartprosjektportalen365wikitillatelseskonfigurasjon)
 </details>
 
 
@@ -70,15 +76,7 @@ Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjek
 [_[Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)_]
 
 ### Hvem kan se hva, og hvor?
-### På porteføljeområdet
-- Medlemmer og eiere av porteføljeområdet vil på forsiden se prosjektene de er medlemmer eller eiere av. Man kan se på dette som "Mine prosjekter".
-- Medlemmer av porteføljeområdet vil på porteføljeoversikten se prosjektene de er medlemmer eller eiere av, samt "Offentlige" ("Public") prosjekter (Microsoft 365 grupper)
-- Eiere av porteføljeområdet vil på porteføljeoversikten se alle prosjekter. De får kun navigert til prosjektene de er medlemmer eller eiere av, samt "Offentlige" prosjekter
-- Medlemmer og eiere av porteføljeområdet vil på de andre oversiktsidene se innhold fra prosjektene de er medlemmer eller eiere av, samt "Offentlige" ("Public") prosjekter
-- Medlemmer av SharePoint-gruppen "Porteføljeinnsyn" vil på porteføljeoversikten se alle prosjekter. De får kun navigert til prosjektene de er medlemmer eller eiere av, samt "Offentlige" prosjekter
-
-### I prosjektene
-I prosjektene gjelder vanlige Microsoft 365 rettigheteskonfigurasjon.
+[[load:./Hvem-kan-se-hva,-og-hvor?.md]]
 
 [_[Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)_]
 
@@ -88,13 +86,16 @@ I prosjektene gjelder vanlige Microsoft 365 rettigheteskonfigurasjon.
 ## ➤ Installasjonsveiledning
 ### Installasjon ved hjelp av installasjonsskriptet
 
-Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format prosjektportalen365-X.X.X.XXXXXXX.zip. Eksempel:
+NB: Dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser. Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen.
+
+Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-X.X.X.XXXXXXX.zip. Eksempel:
 
 ![Eksempel på riktig pakke](releases.png)
 
 I denne installasjonspakken finner du følgende filer
 
 * Mappen 'Apps': Inneholder apper som installeres til app-katalogen i tenanten
+* Mappen 'Scripts': Inneholder scripts som brukes av installasjonsskriptet. Inneholder også et eget oppgraderingsskript som kjøres on-demand.
 * Mappen 'SharePointPnPPowerShellOnline': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
 * Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
 * Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt en egen pakke for taksonomi
@@ -231,6 +232,75 @@ Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får
 [_[Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)_]
 
 
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering)
+
+## ➤ Oppgradering
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering-av-prosjektportalen)
+
+# ➤ Oppgradering av Prosjektportalen
+
+Denne siden beskriver hvordan Prosjektportalen oppgraderes. Les gjerne gjennom [Installasjonsbeskrivelsen](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon) for forutsetninger og mer detaljer om installasjonsskriptet.
+
+Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-X.X.X.XXXXXXX.zip. Eksempel:
+
+![Eksempel på riktig pakke](releases.png)
+
+I denne installasjonspakken finner du følgende filer
+
+* Mappen 'Apps': Inneholder apper som installeres til app-katalogen i tenanten
+* Mappen 'Scripts': Inneholder scripts som brukes av installasjonsskriptet. Inneholder også et eget oppgraderingsskript som kjøres on-demand.
+* Mappen 'SharePointPnPPowerShellOnline': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
+* Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
+* Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt en egen pakke for taksonomi
+* Filen Install.ps1: PowerShell-skriptet som installerer løsningen
+* Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#steg-1-oppgrader-lsningen-med-powershell)
+
+## ➤ Steg 1: Oppgrader løsningen med PowerShell
+
+Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor. I hovedsak er forskjellen at oppgradering kjøres med -Upgrade parameteren. Dette sikrer at man unngår endringer på taksonomi, overskriving av standarddata, duplikater og andre problemer som kan oppstå dersom installasjonen kjøres flere ganger.
+
+### Eksempel på script for oppgradering
+
+Oppgrader Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
+
+```PowerShell
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
+```
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#steg-2-optional-oppgrader-eksisterende-prosjekter-med-powershell)
+
+## ➤ Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell
+
+Dette skriptet ble introdusert i versjon 1.3.1 for å støtte oppgradering av eksisterende prosjekter. Skriptet gjør følgende
+
+1. Henter ut alle siter knyttet til Prosjektportalen-huben
+2. Spør om brukeren som kjører skriptet skal legges til som admin på alle siter
+3. Forsøker å oppgradere site for site med endringer (se oversikt i tabell under)
+4. Spør om brukeren som kjører skriptet skal fjernes som admin fra alle siter
+
+Kjør skriptet Scripts/UpgradeAllSitesToLatest.ps1. Dette kjøres med parameteren PortfolioUrl som er URL til Prosjektportalen-instansen som skal oppgraderes. Skriptet må kjøres med en konto som har SharePoint admin rollen. Skriptet støtter bare å connecte med -UseWeblogin parameteren.
+
+### Eksempel på skriptkjøring
+
+```PowerShell
+.\UpgradeAllSitesToLatest.ps1 -PortfolioUrl "https://tenant.sharepoint.com/sites/prosjektportalen"
+```
+
+### Oversikt over endringer som blir lagt til i eksisterende prosjekter
+
+| Introdusert  | Funksjonalitet  | Detaljer  |
+|---|---|---|
+| 1.3.0 | Prosjekttidslinje  | Legger til side, app og navigasjonssnarvei til Prosjekttidslinje-siden.  |
+
+
+[_[Oppgraderingsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Oppgradering)_]
+
+
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjon)
 
 ## ➤ Feilsøking av løsningen etter installasjon
@@ -297,5 +367,7 @@ Du vil legge til valuta-feltet **Støtte fra Difi**.
 3. Feltet blir synkronisert til nye prosjekter neste gang du gjør en endring på egenskapene
 
 
+
+### [Tillatelseskonfigurasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tillatelseskonfigurasjon)
 
 [_[Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)_]
