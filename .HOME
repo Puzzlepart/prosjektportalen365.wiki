@@ -30,6 +30,11 @@ Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står frit
 
 [_[Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)_]
 
+## Oppgradering
+[[load:./Oppgradering.md]]
+
+[_[Oppgraderingsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Oppgradering)_]
+
 ## Feilsøking av løsningen etter installasjon
 [[load:./Feilsøking-etter-installasjon.md]]
 
