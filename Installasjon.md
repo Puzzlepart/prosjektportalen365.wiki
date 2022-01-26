@@ -29,7 +29,7 @@ Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektpo
 
 #### Steg 1: Verifiser termlager
 
-Sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
+I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
 
 PS: For å endre språk må man først sette administrator og lagre siden.
 
@@ -37,7 +37,7 @@ PS: For å endre språk må man først sette administrator og lagre siden.
 
 #### Steg 2: Verifiser app-katalogen
 
-Gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
+I SharePoint admin-senteret, gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
 
 ![App-katalog](appkatalog_create.png)
 
