@@ -16,13 +16,15 @@
 
 ## ➤ Table of Contents
 
-	* [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
-	* [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
+* [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
+* [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
 		* [Forutsetninger](#forutsetninger)
 		* [Oppsett i Microsoft 365](#oppsett-i-microsoft-365)
-	* [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
-		* [Hvem kan se hva, og hvor?](#hvem-kan-se-hva-og-hvor)
-	* [➤ Installasjonsveiledning](#-installasjonsveiledning)
+* [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
+	* [➤ Hvem kan se hva, og hvor?](#-hvem-kan-se-hva-og-hvor)
+		* [På porteføljeområdet](#p-portefljeomrdet)
+		* [I prosjektene](#i-prosjektene)
+* [➤ Installasjonsveiledning](#-installasjonsveiledning)
 		* [Installasjon ved hjelp av installasjonsskriptet](#installasjon-ved-hjelp-av-installasjonsskriptet)
 			* [Feilsøk installasjonen](#feilsk-installasjonen)
 			* [Forutsetninger](#forutsetninger-1)
@@ -34,33 +36,39 @@
 				* [API-administrasjon](#api-administrasjon)
 				* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
 				* [Verifisering](#verifisering)
-	* [➤ Oppgradering](#-oppgradering)
+* [➤ Oppgradering](#-oppgradering)
 * [➤ Oppgradering av Prosjektportalen](#-oppgradering-av-prosjektportalen)
 	* [➤ Steg 1: Oppgrader løsningen med PowerShell](#-steg-1-oppgrader-lsningen-med-powershell)
 		* [Eksempel på script for oppgradering](#eksempel-p-script-for-oppgradering)
 	* [➤ Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell](#-steg-2-optional-oppgrader-eksisterende-prosjekter-med-powershell)
 		* [Eksempel på skriptkjøring](#eksempel-p-skriptkjring)
 		* [Oversikt over endringer som blir lagt til i eksisterende prosjekter](#oversikt-over-endringer-som-blir-lagt-til-i-eksisterende-prosjekter)
-	* [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
+* [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
 		* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 			* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
 		* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
-	* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
-		* [Egne prosjektegenskaper](#egne-prosjektegenskaper)
-		* [[Tillatelseskonfigurasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tillatelseskonfigurasjon)](#tillatelseskonfigurasjonhttpsgithubcompuzzlepartprosjektportalen365wikitillatelseskonfigurasjon)
+* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
+	* [➤ Egne prosjektegenskaper](#-egne-prosjektegenskaper)
+	* [➤ Tillatelseskonfigurasjon]](#-tillatelseskonfigurasjon)
+	* [➤ Funksjonalitet](#-funksjonalitet)
+		* [Forutsetninger](#forutsetninger-2)
+	* [➤ Konfigurasjon gjøres med følgende steg:](#-konfigurasjon-gjres-med-flgende-steg)
+		* [Opprett SharePoint gruppe på Porteføljeområdet](#opprett-sharepoint-gruppe-p-portefljeomrdet)
+		* [Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'](#legge-til-et-tilhrende-element-i-listen-tillatelseskonfigurasjon)
+		* [Legge til brukere i SharePoint gruppen](#legge-til-brukere-i-sharepoint-gruppen)
 </details>
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-prosjektportalen-365)
 
-## ➤ Om Prosjektportalen 365
+# ➤ Om Prosjektportalen 365
 
 Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Puzzlepart tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com).
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365)
 
-## ➤ Fotavtrykk i Microsoft 365
+# ➤ Fotavtrykk i Microsoft 365
 Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow. 
 
 ### Forutsetninger
@@ -94,25 +102,36 @@ Følgende blir installert i Microsoft 365-tenanten:
 3. App-pakker lastes opp i app-katalogen - disse inkluderer API-forespørsler som må godkjennes av Global Admin.
 4. Taksonomigruppe med termset og Søkemappinger i søketjenesten på tenant-nivå.
 
-[_[Fotavtrykk i Microsoft 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Fotavtrykk-i-Microsoft-365)_]
+[_[Fotavtrykk i Microsoft 365](Fotavtrykk-i-Microsoft-365)_]
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-datatilgjengelighet-rettigheter-og-tilganger)
 
-## ➤ Om datatilgjengelighet, rettigheter og tilganger
+# ➤ Om datatilgjengelighet, rettigheter og tilganger
 Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjektet blir tilhørende området. Teams-samtaler, dokumenter, Planner-oppgaver, listelementer osv. er kun tilgjengelig for personer som har tilgang til prosjektet. Videre er det ikke mulig med "lesetilgang" til Teams og Planner, derfor krever dette medlemstilgang i prosjektet. Prosjektegenskaper lagres også i prosjektet, men synkroniseres opp til en skjult, sentral liste på porteføljeområdet. Dette gjøres automatisk i bakgrunnen av en bruker med tilgang. Prosjektstatuser lagres også i en skjult liste på porteføljeområdet. På grunn av dette anbefaler vi at brukere av Prosjektportalen 365 som skal rapportere prosjektegenskaper og prosjektstatus også får medlemstilgang på porteføljeområdet.
 
-[_[Om datatilgjengelighet, rettigheter og tilganger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Datatilgjengelighet-rettigheter-og-tilganger)_]
+[_[Om datatilgjengelighet, rettigheter og tilganger](Datatilgjengelighet-rettigheter-og-tilganger)_]
 
-### Hvem kan se hva, og hvor?
-[[load:./Hvem-kan-se-hva,-og-hvor?.md]]
 
-[_[Hvem kan se hva, og hvor?](https://github.com/Puzzlepart/prosjektportalen365/wiki/Hvem-kan-se-hva,-og-hvor?)_]
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hvem-kan-se-hva-og-hvor)
+
+## ➤ Hvem kan se hva, og hvor?
+### På porteføljeområdet
+- Medlemmer og eiere av porteføljeområdet vil på forsiden se prosjektene de er medlemmer eller eiere av. Man kan se på dette som "Mine prosjekter".
+- Medlemmer av porteføljeområdet vil på porteføljeoversikten se prosjektene de er medlemmer eller eiere av, samt "Offentlige" ("Public") prosjekter (Microsoft 365 grupper)
+- Eiere av porteføljeområdet vil på porteføljeoversikten se alle prosjekter. De får kun navigert til prosjektene de er medlemmer eller eiere av, samt "Offentlige" prosjekter
+- Medlemmer og eiere av porteføljeområdet vil på de andre oversiktsidene se innhold fra prosjektene de er medlemmer eller eiere av, samt "Offentlige" ("Public") prosjekter
+- Medlemmer av SharePoint-gruppen "Porteføljeinnsyn" vil på porteføljeoversikten se alle prosjekter. De får kun navigert til prosjektene de er medlemmer eller eiere av, samt "Offentlige" prosjekter
+
+### I prosjektene
+I prosjektene gjelder vanlige Microsoft 365 rettigheteskonfigurasjon.
+
+[_[Hvem kan se hva, og hvor?](Hvem-kan-se-hva,-og-hvor)_]
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#installasjonsveiledning)
 
-## ➤ Installasjonsveiledning
+# ➤ Installasjonsveiledning
 ### Installasjon ved hjelp av installasjonsskriptet
 
 NB: Dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser. Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen.
@@ -258,12 +277,12 @@ Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks
 Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får noen feilmeldinger.
 
 
-[_[Installasjonsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon)_]
+[_[Installasjonsveiledning](Installasjon)_]
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering)
 
-## ➤ Oppgradering
+# ➤ Oppgradering
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering-av-prosjektportalen)
 
@@ -327,12 +346,12 @@ Kjør skriptet Scripts/UpgradeAllSitesToLatest.ps1. Dette kjøres med parametere
 | 1.3.0 | Prosjekttidslinje  | Legger til side, app og navigasjonssnarvei til Prosjekttidslinje-siden.  |
 
 
-[_[Oppgraderingsveiledning](https://github.com/Puzzlepart/prosjektportalen365/wiki/Oppgradering)_]
+[_[Oppgraderingsveiledning](Oppgradering)_]
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjon)
 
-## ➤ Feilsøking av løsningen etter installasjon
+# ➤ Feilsøking av løsningen etter installasjon
 Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
 
 1. Se om problemet du opplever er beskrevet på denne siden
@@ -361,15 +380,18 @@ Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektp
 Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
 
 
-_[[Feilsøking av løsningen etter installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-etter-installasjon)_]
+[_[Feilsøking av løsningen etter installasjon](Feilsøking-etter-installasjon)_]
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tilpasninger-i-prosjektportalen-365)
 
-## ➤ Tilpasninger i Prosjektportalen 365
+# ➤ Tilpasninger i Prosjektportalen 365
 _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._
 
-### Egne prosjektegenskaper
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#egne-prosjektegenskaper)
+
+## ➤ Egne prosjektegenskaper
 Det er mulig å legge til sine egne prosjektegenskaper i tillegg til de som kommer med når man installerer Prosjektportalen 365.
 
 ![image-20210317221642891](assets/image-20210317221642891.png)
@@ -397,6 +419,70 @@ Du vil legge til valuta-feltet **Støtte fra Difi**.
 
 
 
-### [Tillatelseskonfigurasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tillatelseskonfigurasjon)
 
-[_[Tilpasninger i Prosjektportalen 365](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)_]
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tillatelseskonfigurasjon)
+
+## ➤ Tillatelseskonfigurasjon]
+Med 'Tillatelseskonfigurasjon' åpnes det opp for muligheten til å gi brukere en generell tilgang til alle prosjekter.
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#funksjonalitet)
+
+## ➤ Funksjonalitet
+Ved opprettelse av et nytt prosjekt vil det bli opprettet en SharePoint gruppe i det nye prosjektet.
+Gruppens navn, medlemmer og deres rettighet i det nye prosjektet styres ut fra oppsettet som gjøres på 'Porteføljeområdet'
+
+### Forutsetninger
+* Tilgangen er sentralt styrt fra Porteføljeområdet og gis til alle prosjekter ved opprettelse.
+* Allerede opprettede prosjekter vil måtte oppdateres manuelt.
+* Siden dette gjøres kun ved opprettelse av prosjektet vil endringer som gjøres i det enkelte prosjektet etter opprettelsen ikke bli korrigert tilbake til utgangspunktet.
+* Ingen endringer på konfigurasjonen vil ha tilbakevirkende kraft på eksisterende prosjekter
+> Unntaket er der hvor det benyttes AD grupper som medlemmer i den sentrale gruppen. Her vil naturlig nok endringer som gjøres inne i selve AD gruppen slå gjennom til alle prosjekter hvor AD gruppen har blitt lagt til.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#konfigurasjon-gjres-med-flgende-steg)
+
+## ➤ Konfigurasjon gjøres med følgende steg:
+(rekkefølgen dette gjøres i er ikke viktig)
+* Opprett SharePoint gruppe på Porteføljeområdet
+* Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'
+* Legge til brukere i SharePoint gruppen
+
+### Opprett SharePoint gruppe på Porteføljeområdet
+En ny SharePoint gruppe opprettes fra https://**_domene_**.sharepoint.com/sites/**_sitenavn_**/_layouts/15/user.aspx
+
+* Velg 'Opprett gruppe'
+* Gi gruppen et valgfritt navn (navnet benyttes i neste steg)
+* Øvrige valg og innstillinger kan la stå som default
+ 
+ 
+ 
+### Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'
+Et nytt element legges til i listen 'Tillatelseskonfigurasjon' som nås fra konfigurasjonssiden på https://**_domene_**.sharepoint.com/sites/**_sitenavn_**/SitePages/Konfigurasjon.aspx
+(Eller denne direkte lenken: https://**_domene_**.sharepoint.com/sites/**_sitenavn_**/Lists/Tillatelseskonfigurasjon/AllItems.aspx)
+
+* Inne i listen 'Tillatelseskonfigurasjon' velger du '+Ny'
+
+Det nye elementet fylles ut med:
+* 'SharePoint gruppenavn'; som skal være det samme som ble benyttet i forrige steg
+> Navnet benyttes som navn på et nytt SharePoint gruppenavn i det enkelte nye prosjektet. Og som referanse til den sentrale gruppen hvor medlemmer hentes fra og legges til i den nye gruppen i prosjektet.
+* 'Rettighetsnivå'; benyttes for å velge rettighetsnivå på den nye gruppen som da blir opprettet i prosjektet
+> Ergo det er ingen sammenheng mellom et eventuelt rettighetsnivå på den sentrale gruppen som det refereres til og den nye gruppen i prosjektet.
+
+
+
+### Legge til brukere i SharePoint gruppen
+I den nyopprettede SharePoint gruppen må det legges til medlemmer. Det er disse medlemmene som også blir lagt til i prosjektene ved oppstart.
+Det finnes 2 typer 'medlemmer' som kan legges til:
+* Navngitte enkelt medlemmer
+* AD grupper
+> For å kunne administrere medlemskap over tid vil vi for dette formålet anbefale å benytte AD grupper.
+
+* Klikk på gruppen du opprettet i steg 1 slik at du kommer inn i denne
+* Velg 'Ny' -> 'Legg til medlemmer i gruppen'
+* Søk deg frem til ønsket AD gruppe (eller enkelt medlem) og velg denne. (Om ønskelig kan flere grupper og/ eller medlemmer velges)
+* Velg 'Del'
+
+
+[Tilbake til hovedsiden for tilpasninger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)
+
+[_[Tilpasninger i Prosjektportalen 365](Tilpasninger-i-Prosjektportalen-365)_]
