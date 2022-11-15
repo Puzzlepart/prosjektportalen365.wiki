@@ -10,7 +10,7 @@
 
 <details>
 <summary>📖 Table of Contents</summary>
-<br />
+
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#table-of-contents)
 
@@ -18,12 +18,14 @@
 
 	* [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
 	* [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
+		* [Forutsetninger](#forutsetninger)
+		* [Oppsett i Microsoft 365](#oppsett-i-microsoft-365)
 	* [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
 		* [Hvem kan se hva, og hvor?](#hvem-kan-se-hva-og-hvor)
 	* [➤ Installasjonsveiledning](#-installasjonsveiledning)
 		* [Installasjon ved hjelp av installasjonsskriptet](#installasjon-ved-hjelp-av-installasjonsskriptet)
 			* [Feilsøk installasjonen](#feilsk-installasjonen)
-			* [Forutsetninger](#forutsetninger)
+			* [Forutsetninger](#forutsetninger-1)
 			* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
 			* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
 			* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
@@ -59,7 +61,34 @@ Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står frit
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365)
 
 ## ➤ Fotavtrykk i Microsoft 365
-Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow, og er arkitekturmessig ganske enkel. Følgende blir installert i Microsoft 365-tenanten:
+Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow. 
+
+### Forutsetninger
+Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
+
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
+Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
+
+For å registere appen kjører du følgende kommando i PowerShell:
+
+```powershell
+Register-PnPManagementShellAccess
+```
+
+Et nettleservindu blir åpnet og du må logge inn. Etter innlogging vil du se følgende dialog:
+
+![dialogboks tillatelser PnP Management Shell](assets/installation-consent.png)
+
+Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende kommando og sende lenken som blir generert til en med global administrator rettigheter.
+
+```powershell
+Register-PnPManagementShellAccess -ShowConsentUrl
+```
+
+### Oppsett i Microsoft 365
+Følgende blir installert i Microsoft 365-tenanten:
 1. En Microsoft 365 gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en AD-gruppe med PowerShell-konfigurasjon.
 3. App-pakker lastes opp i app-katalogen - disse inkluderer API-forespørsler som må godkjennes av Global Admin.
@@ -115,7 +144,7 @@ Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektpo
 
 #### Steg 1: Verifiser termlager
 
-Sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
+I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
 
 PS: For å endre språk må man først sette administrator og lagre siden.
 
@@ -123,7 +152,7 @@ PS: For å endre språk må man først sette administrator og lagre siden.
 
 #### Steg 2: Verifiser app-katalogen
 
-Gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
+I SharePoint admin-senteret, gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
 
 ![App-katalog](appkatalog_create.png)
 
