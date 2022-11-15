@@ -24,7 +24,7 @@ Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 Oppgrader Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Interactive -Upgrade
 ```
 
 ## Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell
@@ -36,7 +36,7 @@ Dette skriptet ble introdusert i versjon 1.3.1 for å støtte oppgradering av ek
 3. Forsøker å oppgradere site for site med endringer (se oversikt i tabell under)
 4. Spør om brukeren som kjører skriptet skal fjernes som admin fra alle siter
 
-Kjør skriptet Scripts/UpgradeAllSitesToLatest.ps1. Dette kjøres med parameteren PortfolioUrl som er URL til Prosjektportalen-instansen som skal oppgraderes. Skriptet må kjøres med en konto som har SharePoint admin rollen. Skriptet støtter bare å connecte med -UseWeblogin parameteren.
+Kjør skriptet Scripts/UpgradeAllSitesToLatest.ps1. Dette kjøres med parameteren PortfolioUrl som er URL til Prosjektportalen-instansen som skal oppgraderes. Skriptet må kjøres med en konto som har SharePoint admin rollen. Skriptet støtter bare å connecte med -Interactive parameteren.
 
 ### Eksempel på skriptkjøring
 

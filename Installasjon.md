@@ -64,7 +64,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Interactive
 ```
 
 **Eksempel 3**
@@ -80,7 +80,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites
 Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin for å autentisere.
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Interactive -Upgrade
 ```
 
 ### Install.ps1 Syntaks
@@ -89,7 +89,7 @@ Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin fo
 Install.ps1 [-Url <String>]
             [-Title <String>]
             [-GenericCredential <String>]
-            [-UseWebLogin <switch>]
+            [-Interactive <switch>]
             [-SkipTemplate <switch>]
             [-SkipSiteDesign <switch>]
             [-SkipAppPackages <switch>]
@@ -108,7 +108,7 @@ Parameter|Type|Required|Description
 ---------|----|--------|-----------
 |Url|String|True|URL for portalområdet.|
 |Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.||GenericCredential|String|False|Angi navnet på en generell legitimasjon hvis du har konfigurert en.|
-|UseWebLogin|switch|False|Bruk nettpålogging for å koble til SharePoint. Nyttig for f.eks. ADFS-miljøer og skjemabasert pålogging.|
+|Interactive|switch|False|Bruk nettleser for å koble til SharePoint, logger inn med brukerens rettigheter|
 |SkipTemplate|switch|False|Ikke installer malverk. Brukes gjerne om du allerede har lagt på malverket.|
 |SkipSiteDesign|switch|False|Ikke installer site design og site scripts. Brukes gjerne om du allerede har installert disse.|
 |SkipAppPackages|switch|False|Ikke installert app-pakker. Brukes gjerne om du allerede har installert disse.|
