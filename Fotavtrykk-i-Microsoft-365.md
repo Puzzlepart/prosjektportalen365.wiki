@@ -1,6 +1,6 @@
 Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow. 
 
-### Forutsetninger
+## Forutsetninger
 Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
 
 ```powershell
@@ -24,7 +24,7 @@ Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende
 Register-PnPManagementShellAccess -ShowConsentUrl
 ```
 
-### Oppsett i Microsoft 365
+## Oppsett i Microsoft 365
 Følgende blir installert i Microsoft 365-tenanten:
 1. En Microsoft 365 gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en AD-gruppe med PowerShell-konfigurasjon.
