@@ -25,17 +25,17 @@
 		* [På porteføljeområdet](#p-portefljeomrdet)
 		* [I prosjektene](#i-prosjektene)
 * [➤ Installasjonsveiledning](#-installasjonsveiledning)
-		* [Installasjon ved hjelp av installasjonsskriptet](#installasjon-ved-hjelp-av-installasjonsskriptet)
-			* [Feilsøk installasjonen](#feilsk-installasjonen)
-			* [Forutsetninger](#forutsetninger-1)
-			* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
-			* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
-			* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
-			* [Install.ps1 Syntaks](#installps1-syntaks)
-			* [Steg 4: Manuelle steg etter installasjonen](#steg-4-manuelle-steg-etter-installasjonen)
-				* [API-administrasjon](#api-administrasjon)
-				* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
-				* [Verifisering](#verifisering)
+	* [➤ Installasjon ved hjelp av installasjonsskriptet](#-installasjon-ved-hjelp-av-installasjonsskriptet)
+		* [Feilsøk installasjonen](#feilsk-installasjonen)
+		* [Forutsetninger](#forutsetninger-1)
+		* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
+		* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
+		* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
+		* [Install.ps1 Syntaks](#installps1-syntaks)
+		* [Steg 4: Manuelle steg etter installasjonen](#steg-4-manuelle-steg-etter-installasjonen)
+			* [API-administrasjon](#api-administrasjon)
+			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
+			* [Verifisering](#verifisering)
 * [➤ Oppgradering](#-oppgradering)
 * [➤ Oppgradering av Prosjektportalen](#-oppgradering-av-prosjektportalen)
 	* [➤ Steg 1: Oppgrader løsningen med PowerShell](#-steg-1-oppgrader-lsningen-med-powershell)
@@ -44,9 +44,9 @@
 		* [Eksempel på skriptkjøring](#eksempel-p-skriptkjring)
 		* [Oversikt over endringer som blir lagt til i eksisterende prosjekter](#oversikt-over-endringer-som-blir-lagt-til-i-eksisterende-prosjekter)
 * [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
-		* [Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
-			* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
-		* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
+	* [➤ Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
+		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
+	* [➤ Du ser ikke alle prosjektene i porteføljeområdet](#-du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
 * [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
 	* [➤ Egne prosjektegenskaper](#-egne-prosjektegenskaper)
 	* [➤ Tillatelseskonfigurasjon](#-tillatelseskonfigurasjon)
@@ -132,7 +132,10 @@ I prosjektene gjelder vanlige Microsoft 365 rettigheteskonfigurasjon.
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#installasjonsveiledning)
 
 # ➤ Installasjonsveiledning
-### Installasjon ved hjelp av installasjonsskriptet
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#installasjon-ved-hjelp-av-installasjonsskriptet)
+
+## ➤ Installasjon ved hjelp av installasjonsskriptet
 
 NB: Dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser. Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen.
 
@@ -150,18 +153,18 @@ I denne installasjonspakken finner du følgende filer
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
 * Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
-#### Feilsøk installasjonen
+### Feilsøk installasjonen
 
 Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-installasjon)
 
-#### Forutsetninger
+### Forutsetninger
 
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
-#### Steg 1: Verifiser termlager
+### Steg 1: Verifiser termlager
 
 I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
 
@@ -169,7 +172,7 @@ PS: For å endre språk må man først sette administrator og lagre siden.
 
 ![termlager](termlager.png)
 
-#### Steg 2: Verifiser app-katalogen
+### Steg 2: Verifiser app-katalogen
 
 I SharePoint admin-senteret, gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
 
@@ -181,7 +184,7 @@ Fyll deretter ut navn, URL, annet på app-katalog-oppsettet. Akkurat hva du fyll
 
 PS: Dersom du må opprette app-katalog må du vente noen minutter til området er opprettet før du fortsetter. Det kan også være en idè å bruke parameteren TenantAppCatalogUrl i Install.ps1 i neste steg, i tilfellet det tar noe tid før SharePoint får med seg at app-katalogen finnes.
 
-#### Steg 3: Installer løsningen med PowerShell
+### Steg 3: Installer løsningen med PowerShell
 
 Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
@@ -217,7 +220,7 @@ Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin fo
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -UseWebLogin -Upgrade
 ```
 
-#### Install.ps1 Syntaks
+### Install.ps1 Syntaks
 
 ```powershell
 Install.ps1 [-Url <String>]
@@ -254,15 +257,15 @@ Parameter|Type|Required|Description
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
 |TenantAppCatalogUrl|String|False|URL til app-katalogen. Kan være grei å bruke dersom du nettopp har opprettet en app-katalog.|
 
-#### Steg 4: Manuelle steg etter installasjonen
+### Steg 4: Manuelle steg etter installasjonen
 
-##### API-administrasjon
+#### API-administrasjon
 
 Global admin må godkjenne to API-forespørsler på API Administrasjon-siden under SharePoint i Office 365 admin center. URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement.
 
 ![Godkjenn API-forespørsler](apiadmin_approve.png)
 
-##### Verifiser hvem som kan gjøre hub-tilknytning
+#### Verifiser hvem som kan gjøre hub-tilknytning
 
 Global admin / SharePoint admin må angi tilganger til hvem som kan assosiere Prosjektområdene med Prosjektportalen-hubområdet. Dette gjøres under "Active sites"/"Aktive områder" i SharePoint admin senteret, URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/siteManagement. Velg Prosjektportalen-hubsiten og velg "Hub" --> "Rediger innstillinger for hubområde".
 
@@ -272,7 +275,7 @@ Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks
 
 ![Rediger innstillinger for hubområde](hubpermissions2.png)
 
-##### Verifisering
+#### Verifisering
 
 Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får noen feilmeldinger.
 
@@ -360,11 +363,14 @@ Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller o
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
 5. Eventuelt send en e-post til [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com)
 
-### Du ser ikke 'Opprett område'-knappen på porteføljeområdet
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
+
+## ➤ Du ser ikke 'Opprett område'-knappen på porteføljeområdet
 
 Se [issue #129](https://github.com/Puzzlepart/prosjektportalen365/issues/129) for en forklaring på problemet og [Manage Site Creation på Technet](https://docs.microsoft.com/en-us/sharepoint/manage-site-creation) for hvordan dette konfigureres. Office 365 admin har slått av at alle brukere kan opprette områder, og dette kan være en god ting. Likevel oppstår det et problem når man vil opprette prosjektområder fra Prosjektportalen og ikke har denne muligheten. Når dette er slått av betyr det at Office 365 admins eller SharePoint admins må opprette prosjektområdene manuelt fra SharePoint admin center eller via PowerShell og deretter knytte området til Prosjektportalen-hubområdet.
 
-#### Hva annet kan vi gjøre?
+### Hva annet kan vi gjøre?
 
 Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse til brukere.
 
@@ -375,7 +381,10 @@ Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse
 
 Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com) dersom dere ønsker bistand eller råd knyttet til dette.
 
-### Du ser ikke alle prosjektene i porteføljeområdet
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
+
+## ➤ Du ser ikke alle prosjektene i porteføljeområdet
 
 Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
 
