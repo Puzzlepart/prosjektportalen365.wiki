@@ -37,7 +37,6 @@
 			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
 			* [Verifisering](#verifisering)
 * [➤ Oppgradering](#-oppgradering)
-* [➤ Oppgradering av Prosjektportalen](#-oppgradering-av-prosjektportalen)
 	* [➤ Steg 1: Oppgrader løsningen med PowerShell](#-steg-1-oppgrader-lsningen-med-powershell)
 		* [Eksempel på script for oppgradering](#eksempel-p-script-for-oppgradering)
 	* [➤ Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell](#-steg-2-optional-oppgrader-eksisterende-prosjekter-med-powershell)
@@ -292,10 +291,6 @@ Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering)
 
 # ➤ Oppgradering
-
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering-av-prosjektportalen)
-
-# ➤ Oppgradering av Prosjektportalen
 
 Denne siden beskriver hvordan Prosjektportalen oppgraderes. Les gjerne gjennom [Installasjonsbeskrivelsen](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon) for forutsetninger og mer detaljer om installasjonsskriptet.
 
