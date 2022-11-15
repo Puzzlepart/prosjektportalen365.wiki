@@ -49,7 +49,7 @@
 		* [Du ser ikke alle prosjektene i porteføljeområdet](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
 * [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
 	* [➤ Egne prosjektegenskaper](#-egne-prosjektegenskaper)
-	* [➤ Tillatelseskonfigurasjon]](#-tillatelseskonfigurasjon)
+	* [➤ Tillatelseskonfigurasjon](#-tillatelseskonfigurasjon)
 	* [➤ Funksjonalitet](#-funksjonalitet)
 		* [Forutsetninger](#forutsetninger-2)
 	* [➤ Konfigurasjon gjøres med følgende steg:](#-konfigurasjon-gjres-med-flgende-steg)
@@ -422,7 +422,7 @@ Du vil legge til valuta-feltet **Støtte fra Difi**.
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tillatelseskonfigurasjon)
 
-## ➤ Tillatelseskonfigurasjon]
+## ➤ Tillatelseskonfigurasjon
 Med 'Tillatelseskonfigurasjon' åpnes det opp for muligheten til å gi brukere en generell tilgang til alle prosjekter.
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#funksjonalitet)

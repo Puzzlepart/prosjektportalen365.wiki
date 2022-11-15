@@ -3,5 +3,5 @@ _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer div
 ## Egne prosjektegenskaper
 [[load:./Egne-prosjektegenskaper.md]]
 
-## Tillatelseskonfigurasjon]
+## Tillatelseskonfigurasjon
 [[load:./Tillatelseskonfigurasjon.md]]
