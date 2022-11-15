@@ -18,8 +18,8 @@
 
 * [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
 * [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
-		* [Forutsetninger](#forutsetninger)
-		* [Oppsett i Microsoft 365](#oppsett-i-microsoft-365)
+	* [➤ Forutsetninger](#-forutsetninger)
+	* [➤ Oppsett i Microsoft 365](#-oppsett-i-microsoft-365)
 * [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
 	* [➤ Hvem kan se hva, og hvor?](#-hvem-kan-se-hva-og-hvor)
 		* [På porteføljeområdet](#p-portefljeomrdet)
@@ -27,7 +27,7 @@
 * [➤ Installasjonsveiledning](#-installasjonsveiledning)
 	* [➤ Installasjon ved hjelp av installasjonsskriptet](#-installasjon-ved-hjelp-av-installasjonsskriptet)
 		* [Feilsøk installasjonen](#feilsk-installasjonen)
-		* [Forutsetninger](#forutsetninger-1)
+		* [Forutsetninger](#forutsetninger)
 		* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
 		* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
 		* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
@@ -51,7 +51,7 @@
 	* [➤ Egne prosjektegenskaper](#-egne-prosjektegenskaper)
 	* [➤ Tillatelseskonfigurasjon](#-tillatelseskonfigurasjon)
 	* [➤ Funksjonalitet](#-funksjonalitet)
-		* [Forutsetninger](#forutsetninger-2)
+		* [Forutsetninger](#forutsetninger-1)
 	* [➤ Konfigurasjon gjøres med følgende steg:](#-konfigurasjon-gjres-med-flgende-steg)
 		* [Opprett SharePoint gruppe på Porteføljeområdet](#opprett-sharepoint-gruppe-p-portefljeomrdet)
 		* [Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'](#legge-til-et-tilhrende-element-i-listen-tillatelseskonfigurasjon)
@@ -71,7 +71,10 @@ Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står frit
 # ➤ Fotavtrykk i Microsoft 365
 Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow. 
 
-### Forutsetninger
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#forutsetninger)
+
+## ➤ Forutsetninger
 Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
 
 ```powershell
@@ -95,7 +98,10 @@ Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende
 Register-PnPManagementShellAccess -ShowConsentUrl
 ```
 
-### Oppsett i Microsoft 365
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppsett-i-microsoft-365)
+
+## ➤ Oppsett i Microsoft 365
 Følgende blir installert i Microsoft 365-tenanten:
 1. En Microsoft 365 gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en AD-gruppe med PowerShell-konfigurasjon.
