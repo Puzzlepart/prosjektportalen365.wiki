@@ -418,11 +418,10 @@ Du vil legge til valuta-feltet **Støtte fra Difi**.
 3. Feltet blir synkronisert til nye prosjekter neste gang du gjør en endring på egenskapene
 
 
-
-
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tillatelseskonfigurasjon)
 
 ## ➤ Tillatelseskonfigurasjon
+
 Med 'Tillatelseskonfigurasjon' åpnes det opp for muligheten til å gi brukere en generell tilgang til alle prosjekter.
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#funksjonalitet)
