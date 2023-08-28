@@ -18,7 +18,6 @@
 
 * [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
 * [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
-	* [➤ Forutsetninger](#-forutsetninger)
 	* [➤ Oppsett i Microsoft 365](#-oppsett-i-microsoft-365)
 * [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
 	* [➤ Hvem kan se hva, og hvor?](#-hvem-kan-se-hva-og-hvor)
@@ -28,6 +27,7 @@
 	* [➤ Installasjon ved hjelp av installasjonsskriptet](#-installasjon-ved-hjelp-av-installasjonsskriptet)
 		* [Feilsøk installasjonen](#feilsk-installasjonen)
 		* [Forutsetninger](#forutsetninger)
+		* [Forutsetning: PnP Management Shell er registrert og godkjent i Azure AD](#forutsetning-pnp-management-shell-er-registrert-og-godkjent-i-azure-ad)
 		* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
 		* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
 		* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
@@ -71,33 +71,6 @@ Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står frit
 Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow. 
 
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#forutsetninger)
-
-## ➤ Forutsetninger
-Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
-
-```powershell
-Set-ExecutionPolicy RemoteSigned
-```
-Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
-
-For å registere appen kjører du følgende kommando i PowerShell:
-
-```powershell
-Register-PnPManagementShellAccess
-```
-
-Et nettleservindu blir åpnet og du må logge inn. Etter innlogging vil du se følgende dialog:
-
-![dialogboks tillatelser PnP Management Shell](assets/installation-consent.png)
-
-Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende kommando og sende lenken som blir generert til en med global administrator rettigheter.
-
-```powershell
-Register-PnPManagementShellAccess -ShowConsentUrl
-```
-
-
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppsett-i-microsoft-365)
 
 ## ➤ Oppsett i Microsoft 365
@@ -122,6 +95,7 @@ Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjek
 
 ## ➤ Hvem kan se hva, og hvor?
 ### På porteføljeområdet
+
 - Medlemmer og eiere av porteføljeområdet vil på forsiden se prosjektene de er medlemmer eller eiere av. Man kan se på dette som "Mine prosjekter".
 - Medlemmer av porteføljeområdet vil på porteføljeoversikten se prosjektene de er medlemmer eller eiere av, samt "Offentlige" ("Public") prosjekter (Microsoft 365 grupper)
 - Eiere av porteføljeområdet vil på porteføljeoversikten se alle prosjekter. De får kun navigert til prosjektene de er medlemmer eller eiere av, samt "Offentlige" prosjekter
@@ -129,7 +103,8 @@ Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjek
 - Medlemmer av SharePoint-gruppen "Porteføljeinnsyn" vil på porteføljeoversikten se alle prosjekter. De får kun navigert til prosjektene de er medlemmer eller eiere av, samt "Offentlige" prosjekter
 
 ### I prosjektene
-I prosjektene gjelder vanlige Microsoft 365 rettigheteskonfigurasjon.
+
+I prosjektene gjelder vanlig Microsoft 365 rettighetskonfigurasjon.
 
 [_[Hvem kan se hva, og hvor?](Hvem-kan-se-hva,-og-hvor)_]
 
@@ -164,10 +139,36 @@ Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektpo
 
 ### Forutsetninger
 
+* PnP Management Shell er godkjent for bruk i tenanten
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
 * En global admin kan godkjenne API-forespørsler etter installasjon
+
+### Forutsetning: PnP Management Shell er registrert og godkjent i Azure AD
+
+Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
+
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
+Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Dette gjøres èn gang for appen PnP Management Shell. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
+
+For å registere appen kjører du følgende kommando i PowerShell:
+
+```powershell
+Register-PnPManagementShellAccess
+```
+
+Et nettleservindu blir åpnet og du må logge inn. Etter innlogging vil du se følgende dialog:
+
+![dialogboks tillatelser PnP Management Shell](assets/installation-consent.png)
+
+Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende kommando og sende lenken som blir generert til en med global administrator rettigheter.
+
+```powershell
+Register-PnPManagementShellAccess -ShowConsentUrl
+```
 
 ### Steg 1: Verifiser termlager
 
@@ -387,7 +388,7 @@ Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektp
 
 ## ➤ Du ser ikke alle prosjektene i porteføljeområdet
 
-Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
+Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier. Av og til kan prosjekter som er slettet fortsatt ligge i listen over Prosjekter. Slett de isåfall derfra også.
 
 
 [_[Feilsøking av løsningen etter installasjon](Feilsøking-etter-installasjon)_]
