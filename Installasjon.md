@@ -22,10 +22,36 @@ Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektpo
 
 ### Forutsetninger
 
+* PnP Management Shell er godkjent for bruk i tenanten
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
 * En global admin kan godkjenne API-forespørsler etter installasjon
+
+### Forutsetning: PnP Management Shell er registrert og godkjent i Azure AD
+
+Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
+
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
+Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Dette gjøres èn gang for appen PnP Management Shell. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
+
+For å registere appen kjører du følgende kommando i PowerShell:
+
+```powershell
+Register-PnPManagementShellAccess
+```
+
+Et nettleservindu blir åpnet og du må logge inn. Etter innlogging vil du se følgende dialog:
+
+![dialogboks tillatelser PnP Management Shell](assets/installation-consent.png)
+
+Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende kommando og sende lenken som blir generert til en med global administrator rettigheter.
+
+```powershell
+Register-PnPManagementShellAccess -ShowConsentUrl
+```
 
 ### Steg 1: Verifiser termlager
 
