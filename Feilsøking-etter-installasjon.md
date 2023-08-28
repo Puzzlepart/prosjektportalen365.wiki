@@ -23,4 +23,4 @@ Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektp
 
 ## Du ser ikke alle prosjektene i porteføljeområdet
 
-Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier.
+Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier. Av og til kan prosjekter som er slettet fortsatt ligge i listen over Prosjekter. Slett de isåfall derfra også.
