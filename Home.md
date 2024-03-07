@@ -295,7 +295,7 @@ Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får
 
 Denne siden beskriver hvordan Prosjektportalen oppgraderes. Les gjerne gjennom [Installasjonsbeskrivelsen](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon) for forutsetninger og mer detaljer om installasjonsskriptet.
 
-Det kan være lurt å ta en sjekk på det som kan bli påvirket ved en oppgradering, sjekk ut [Hva blir påvirket ved oppgradering](#hva-blir-påvirket-ved-oppgradering).
+Det kan være lurt å ta en sjekk på hva som kan blir påvirket ved en oppgradering, sjekk ut [Hva blir påvirket ved oppgradering](https://github.com/Puzzlepart/prosjektportalen365/wiki/Oppgradering#hva-blir-p%C3%A5virket-ved-oppgradering).
 
 Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-X.X.X.XXXXXXX.zip. Eksempel:
 
