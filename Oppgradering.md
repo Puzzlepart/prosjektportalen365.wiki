@@ -57,7 +57,7 @@ Ved oppgradering av Prosjektportalen blir områdekolonner, innholdstyper og noe 
 
 ## Lister
 
-Det er en rekke lister som blir påvirket ved oppgradering. Dette er lister som følger med Prosjektportalen og som er nødvendige for at Prosjektportalen skal fungere som forventet. Noe av innholdset i disse listene blir tilbakestilt til standardverdier.
+Det er en rekke lister som blir påvirket ved oppgradering. Dette er lister som følger med Prosjektportalen og som er nødvendige for at Prosjektportalen skal fungere som forventet. Noe av innholdet i disse listene blir tilbakestilt til standardverdier.
 
 ### Maloppsett
 
