@@ -59,6 +59,14 @@ Ved oppgradering av Prosjektportalen blir områdekolonner, innholdstyper og noe 
 
 Det er en rekke lister som blir påvirket ved oppgradering. Dette er lister som følger med Prosjektportalen og som er nødvendige for at Prosjektportalen skal fungere som forventet. Noe av innholdet i disse listene blir tilbakestilt til standardverdier.
 
+* [Maloppsett](#maloppsett)
+* [Planneroppgaver](#planneroppgaver)
+* [Hjelpeinnhold](#hjelpeinnhold)
+* [Prosjektadministrasjonstilganger](#prosjektadministrasjonstilganger)
+* [Prosjektinnholdskolonner](#prosjektinnholdskolonner)
+* [Prosjektkolonner](#prosjektkolonner)
+* [Tillatelseskonfigurasjon](#tillatelseskonfigurasjon)
+
 ### Maloppsett
 
 Malene: `Standardmal`, `Overordnet mal`, `Programmal`, `Byggprosjekt`, `Anleggsprosjekt` blir resatt til standard. Hvis noen av disse malene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Dette vil også medføre at `Standardmal` blir satt som standard mal i listen.
