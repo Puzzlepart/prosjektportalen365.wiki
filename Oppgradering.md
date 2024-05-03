@@ -95,6 +95,10 @@ Prosjektkolonner, hvor `Internt feltnavn` er lik oppsettet som følger med Prosj
 
 Tillatelseskonfigurasjon, hvor `SharePoint gruppenavn` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `SharePoint gruppenavn`, vil de bli gjenopprettet. Dette gjøres for å inkludere eventuelle endringer som er gjort på tilgangene.
 
+### Malbibliotek
+
+Dokumentene som følger med Prosjektportalen vil lagt på igjen eller overskrevet. Dette gjelder følgende dokumenter: `Gevinstrealiseringsplan.docx`, `Gevinstverktøy.xlsx`, `Mandat for konseptfasen.docx`, `Prosjektbegrunnelse.docx`, `Prosjektforslag.docx`, `Sluttrapport.docx`, `Styringsdokument.docx`
+
 ## Områdekolonner
 
 Alle områdekolonner som følger med Prosjektportalen blir tilbakestilt til standardverdier.
@@ -102,3 +106,7 @@ Alle områdekolonner som følger med Prosjektportalen blir tilbakestilt til stan
 ## Innholdstyper
 
 Alle innholdstyper som følger med Prosjektportalen blir tilbakestilt til standard. Dette betyr at rekkefølgen på områdekolonner tilbakestilles. Egne områdekolonner som er lagt til i innholdstypene vil ikke bli fjernet, men legger seg i bunnen av innholdstypen.
+
+## Konfigurasjon
+
+Risiko- og mulighetsmatrise oppsett `standard-konfigurasjon.json` filen vil bli overskrevet ved oppgradering.
