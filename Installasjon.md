@@ -154,8 +154,7 @@ Global admin må godkjenne to API-forespørsler på API Administrasjon-siden und
 
 ![Godkjenn API-forespørsler](apiadmin_approve.png)
 
-For mer informasjon rundt API-forespørselene som må godkjennes sjekk ut [API‐godkjenninger
-](https://github.com/Puzzlepart/prosjektportalen365/wiki/API%E2%80%90godkjenninger), for å lese om hvorfor og hva de forskjellige API-ene brukes til.
+For mer informasjon rundt API-forespørselene som må godkjennes sjekk ut [API‐godkjenninger](https://github.com/Puzzlepart/prosjektportalen365/wiki/API%E2%80%90godkjenninger), for å lese om hvorfor og hva de forskjellige API-ene brukes til.
 
 #### Verifiser hvem som kan gjøre hub-tilknytning
 
