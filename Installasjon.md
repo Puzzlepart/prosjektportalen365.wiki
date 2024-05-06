@@ -154,6 +154,9 @@ Global admin må godkjenne to API-forespørsler på API Administrasjon-siden und
 
 ![Godkjenn API-forespørsler](apiadmin_approve.png)
 
+For mer informasjon rundt API-forespørselene som må godkjennes sjekk ut [API‐godkjenninger
+](https://github.com/Puzzlepart/prosjektportalen365/wiki/API%E2%80%90godkjenninger), for å lese om hvorfor og hva de forskjellige API-ene brukes til.
+
 #### Verifiser hvem som kan gjøre hub-tilknytning
 
 Global admin / SharePoint admin må angi tilganger til hvem som kan assosiere Prosjektområdene med Prosjektportalen-hubområdet. Dette gjøres under "Active sites"/"Aktive områder" i SharePoint admin senteret, URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/siteManagement. Velg Prosjektportalen-hubsiten og velg "Hub" --> "Rediger innstillinger for hubområde".
