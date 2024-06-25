@@ -152,9 +152,9 @@ Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på mas
 ```powershell
 Set-ExecutionPolicy RemoteSigned
 ```
-Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Dette gjøres èn gang for appen PnP Management Shell. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
+Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Dette gjøres èn gang for appen PnP Management Shell. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registrere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
 
-For å registere appen kjører du følgende kommando i PowerShell:
+For å registrere appen kjører du følgende kommando i PowerShell:
 
 ```powershell
 Register-PnPManagementShellAccess
