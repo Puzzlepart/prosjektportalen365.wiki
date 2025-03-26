@@ -25,12 +25,14 @@
 		* [I prosjektene](#i-prosjektene)
 * [➤ Installasjonsveiledning](#-installasjonsveiledning)
 	* [➤ Installasjon ved hjelp av installasjonsskriptet](#-installasjon-ved-hjelp-av-installasjonsskriptet)
-		* [Feilsøk installasjonen](#feilsk-installasjonen)
+		* [Om kanaler](#om-kanaler)
+		* [Hente siste pakke](#hente-siste-pakke)
 		* [Forutsetninger](#forutsetninger)
-		* [Forutsetning: PnP Management Shell er registrert og godkjent i Azure AD](#forutsetning-pnp-management-shell-er-registrert-og-godkjent-i-azure-ad)
 		* [Steg 1: Verifiser termlager](#steg-1-verifiser-termlager)
 		* [Steg 2: Verifiser app-katalogen](#steg-2-verifiser-app-katalogen)
-		* [Steg 3: Installer løsningen med PowerShell](#steg-3-installer-lsningen-med-powershell)
+		* [Steg 3: Klargjøring av PowerShell](#steg-3-klargjring-av-powershell)
+		* [Steg 3a: Oppsett av PnP Prosjektportalen app for installasjon](#steg-3a-oppsett-av-pnp-prosjektportalen-app-for-installasjon)
+		* [Steg 3b: Installer løsningen med PowerShell](#steg-3b-installer-lsningen-med-powershell)
 		* [Install.ps1 Syntaks](#installps1-syntaks)
 		* [Steg 4: Manuelle steg etter installasjonen](#steg-4-manuelle-steg-etter-installasjonen)
 			* [API-administrasjon](#api-administrasjon)
@@ -42,6 +44,19 @@
 	* [➤ Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell](#-steg-2-optional-oppgrader-eksisterende-prosjekter-med-powershell)
 		* [Eksempel på skriptkjøring](#eksempel-p-skriptkjring)
 		* [Oversikt over endringer som blir lagt til i eksisterende prosjekter](#oversikt-over-endringer-som-blir-lagt-til-i-eksisterende-prosjekter)
+* [➤ Hva blir påvirket ved oppgradering](#-hva-blir-pvirket-ved-oppgradering)
+	* [➤ Lister](#-lister)
+		* [Maloppsett](#maloppsett)
+		* [Planneroppgaver](#planneroppgaver)
+		* [Hjelpeinnhold](#hjelpeinnhold)
+		* [Prosjektadministrasjonstilganger](#prosjektadministrasjonstilganger)
+		* [Prosjektinnholdskolonner](#prosjektinnholdskolonner)
+		* [Prosjektkolonner](#prosjektkolonner)
+		* [Tillatelseskonfigurasjon](#tillatelseskonfigurasjon)
+		* [Malbibliotek](#malbibliotek)
+	* [➤ Områdekolonner](#-omrdekolonner)
+	* [➤ Innholdstyper](#-innholdstyper)
+	* [➤ Konfigurasjon](#-konfigurasjon)
 * [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
 	* [➤ Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
@@ -117,9 +132,15 @@ I prosjektene gjelder vanlig Microsoft 365 rettighetskonfigurasjon.
 
 ## ➤ Installasjon ved hjelp av installasjonsskriptet
 
-NB: Dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser. Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen.
+Det er greit å være klar over at dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser, slik som app-pakkene. Unntaket er installasjoner i ulike kanaler (se neste avsnitt). Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen. Skriptet kjøres per instans av Prosjektportalen-installasjonen. 
 
-Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-X.X.X.XXXXXXX.zip. Eksempel:
+### Om kanaler
+
+Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere versjon 1.11 i et område i test-kanal, mens produksjon kjører versjon 1.10. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
+
+### Hente siste pakke
+
+Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-v.v.v.kanal.zip. Om du er usikker skal du laste ned pakken uten kanalnavn, markert med rød pil under. Pakken markert med gul pil er intallasjonspakken for testkanalen.
 
 ![Eksempel på riktig pakke](releases.png)
 
@@ -133,42 +154,14 @@ I denne installasjonspakken finner du følgende filer
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
 * Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
-### Feilsøk installasjonen
-
-Se egen side [Feilsøking installasjon](https://github.com/Puzzlepart/prosjektportalen365/wiki/Feilsøking-installasjon)
-
 ### Forutsetninger
 
-* PnP Management Shell er godkjent for bruk i tenanten
+* PowerShell 7 er tilgjengelig for installasjon
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
-### Forutsetning: PnP Management Shell er registrert og godkjent i Azure AD
-
-Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
-
-```powershell
-Set-ExecutionPolicy RemoteSigned
-```
-Videre må vi registrere appen [PnP Managment Shell](https://pnp.github.io/powershell/articles/authentication.html) i Azure AD. Dette gjøres èn gang for appen PnP Management Shell. Denne applikasjonen ber _kun_ om delegerte rettigheter. Årsaken til at man må registrere denne applikasjonen er at Prosjektportalen 365 bruker [PnP PowerShell](https://pnp.github.io/powershell/index.html) for installering. Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
-
-For å registrere appen kjører du følgende kommando i PowerShell:
-
-```powershell
-Register-PnPManagementShellAccess
-```
-
-Et nettleservindu blir åpnet og du må logge inn. Etter innlogging vil du se følgende dialog:
-
-![dialogboks tillatelser PnP Management Shell](assets/installation-consent.png)
-
-Er du ikke Microsoft 365 global administrator, kan du allikevel kjøre følgende kommando og sende lenken som blir generert til en med global administrator rettigheter.
-
-```powershell
-Register-PnPManagementShellAccess -ShowConsentUrl
-```
 
 ### Steg 1: Verifiser termlager
 
@@ -180,17 +173,52 @@ PS: For å endre språk må man først sette administrator og lagre siden.
 
 ### Steg 2: Verifiser app-katalogen
 
-I SharePoint admin-senteret, gå til apper og velg "App-katalog". Du vil der få beskjed om app-katalogen finnes eller ikke. Dersom du får mulighet til å opprette den gjør du det.
+I SharePoint admin-senteret, gå til More Features og velg "Apps". Bekreft at området eksisterer eller vent på at det blir satt opp første gang.
 
-![App-katalog](appkatalog_create.png)
+### Steg 3: Klargjøring av PowerShell
 
-Fyll deretter ut navn, URL, annet på app-katalog-oppsettet. Akkurat hva du fyller ut er opp til deg.
+Prosjektportalen installeres med et PowerShell-script som kjøres lokalt på maskinen som skal installere løsningen. For å kjøre scriptet kreves det at det gis tilgang til å kjøre PowerShell-script. Dette kan gjøres ved å åpne PowerShell og kjøre følgende kommando:
 
-![App-katalog skjemautfylling](appkatalog_create_form.png)
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
 
-PS: Dersom du må opprette app-katalog må du vente noen minutter til området er opprettet før du fortsetter. Det kan også være en idè å bruke parameteren TenantAppCatalogUrl i Install.ps1 i neste steg, i tilfellet det tar noe tid før SharePoint får med seg at app-katalogen finnes.
+eller
 
-### Steg 3: Installer løsningen med PowerShell
+```powershell
+Set-ExecutionPolicy Unrestricted
+```
+
+Merk at oppdateringer og installasjoner nå må gjøres med PowerShell 7.
+
+### Steg 3a: Oppsett av PnP Prosjektportalen app for installasjon
+
+Fra 9. september 2024 kreves det godkjenning av en ny app-registrering ved installasjon eller oppgradering av Prosjektportalen 365. Dette skyldes at den tidligere PnP Management Shell-appen ikke lenger er tilgjengelig. PnP Prosjektportalen-appen må godkjennes av en Global Administrator eller Application Administrator. Godkjenningsprosessen vil automatisk starte ved installasjon. 
+
+![image](./apppermissionsrequested.png)
+
+Denne løsningen er en app-registrering, og ikke en selvstendig applikasjon som kjører autonomt med egne rettigheter. App-registreringen gir skriptene mulighet til å kjøre på vegne av en bruker, ved bruk av delegerte rettigheter. Dette betyr at appen arver rettighetene fra brukeren som initierer skriptet, og kun får tilgang til ressursene brukeren selv har tillatelser til som er innenfor brukerens eksisterende tilgangsnivåer. Det er verdt å merke seg at appen ikke gir oss i Puzzlepart noe innsyn eller tilgang til deres miljø.
+
+Les mer om endringene som tredde i kraft fra september 2024:
+
+- [Register an Entra ID Application to use with PnP PowerShell](https://pnp.github.io/powershell/articles/registerapplication.html)
+- [PnP PowerShell og Endringer i autentiseringsmetode PnP PowerShell](https://puzzlepart.com/blogg/endringer-i-autentiseringsmetode-pnp-powershell).
+
+ Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
+
+ Merk at dersom man ikke ønsker å godkjennne PnP Prosjektportalen-appen er det fullt mulig å registrere sin egen app for Interactive login, og angi denne IDen til installasjonsskriptet. Metoden for å gjøre dette er å først kjøre
+
+```powershell
+Register-PnPEntraIDAppForInteractiveLogin -ApplicationName "Min virksomhet PnP Interactive Login" -Tenant minvirksomhet.onmicrosoft.com -Interactive
+```
+
+Deretter må man gjennom en consent-runde for å først logge inn med en global/application admin, deretter for å godkjenne den nye appregistreringen. Merk at kommandoen over også tillater å spesifiere andre rettigheter, dersom man f.eks. ønsker å gi appen færre rettigheter enn default. Etter at appregistreringen er etablert er det viktig å ta vare på clientid som kommer som output fra kommandoen over. Ta vare på den i et passordvelv eller lignende, den kan brukes for videre kommunikasjon med virksomhetens Microsoft 365, inkludert fremtidige oppgraderinger av Prosjektportalen. Denne clientid kan brukes rett inn i Prosjektportalen-installasjonsskriptet, eksempel:
+
+```PowerShell
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "da6c31a6-b557-4ac3-9994-7315da06ea3a"
+```
+
+### Steg 3b: Installer løsningen med PowerShell
 
 Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
@@ -204,26 +232,26 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 
 **Eksempel 2**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
+Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker en egen App Registrering for å autentisere.
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Interactive
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "da6c31a6-b557-4ac3-9994-7315da06ea3a"
 ```
 
 **Eksempel 3**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen og apper til /sites/app_catalog. Skipper loading av PnP PowerShell fordi det allerede er installert på maskingen
+Installerer Prosjektportalen 365 til /sites/prosjektportalen. Skipper loading av PnP PowerShell fordi det allerede er installert på maskinen
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle -TenantAppCatalogUrl "https://tenant.sharepoint.com/sites/app_catalog"
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle
 ```
 
 **Eksempel 4**
 
-Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin for å autentisere.
+Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen)
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Interactive -Upgrade
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Upgrade
 ```
 
 ### Install.ps1 Syntaks
@@ -232,7 +260,7 @@ Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen) og bruker weblogin fo
 Install.ps1 [-Url <String>]
             [-Title <String>]
             [-GenericCredential <String>]
-            [-Interactive <switch>]
+            [-ClientId <switch>]
             [-SkipTemplate <switch>]
             [-SkipSiteDesign <switch>]
             [-SkipAppPackages <switch>]
@@ -251,7 +279,7 @@ Parameter|Type|Required|Description
 ---------|----|--------|-----------
 |Url|String|True|URL for portalområdet.|
 |Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.||GenericCredential|String|False|Angi navnet på en generell legitimasjon hvis du har konfigurert en.|
-|Interactive|switch|False|Bruk nettleser for å koble til SharePoint, logger inn med brukerens rettigheter|
+|ClientId|switch|False|Bruk en egen appregistrering for å connecte med PnP PowerShell|
 |SkipTemplate|switch|False|Ikke installer malverk. Brukes gjerne om du allerede har lagt på malverket.|
 |SkipSiteDesign|switch|False|Ikke installer site design og site scripts. Brukes gjerne om du allerede har installert disse.|
 |SkipAppPackages|switch|False|Ikke installert app-pakker. Brukes gjerne om du allerede har installert disse.|
@@ -270,6 +298,8 @@ Parameter|Type|Required|Description
 Global admin må godkjenne to API-forespørsler på API Administrasjon-siden under SharePoint i Office 365 admin center. URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement.
 
 ![Godkjenn API-forespørsler](apiadmin_approve.png)
+
+For mer informasjon rundt API-forespørselene som må godkjennes sjekk ut [API‐godkjenninger](https://github.com/Puzzlepart/prosjektportalen365/wiki/API%E2%80%90godkjenninger), for å lese om hvorfor og hva de forskjellige API-ene brukes til.
 
 #### Verifiser hvem som kan gjøre hub-tilknytning
 
@@ -292,10 +322,9 @@ Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering)
 
 # ➤ Oppgradering
-
 Denne siden beskriver hvordan Prosjektportalen oppgraderes. Les gjerne gjennom [Installasjonsbeskrivelsen](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon) for forutsetninger og mer detaljer om installasjonsskriptet.
 
-Det kan være lurt å ta en sjekk på hva som kan blir påvirket ved en oppgradering, sjekk ut [Hva blir påvirket ved oppgradering](https://github.com/Puzzlepart/prosjektportalen365/wiki/Oppgradering#hva-blir-p%C3%A5virket-ved-oppgradering).
+Det kan være lurt å ta en sjekk på hva som kan blir påvirket ved en oppgradering, sjekk ut [Hva blir påvirket ved oppgradering](#hva-blir-påvirket-ved-oppgradering).
 
 Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-X.X.X.XXXXXXX.zip. Eksempel:
 
@@ -351,6 +380,81 @@ Kjør skriptet Scripts/UpgradeAllSitesToLatest.ps1. Dette kjøres med parametere
 | Introdusert  | Funksjonalitet  | Detaljer  |
 |---|---|---|
 | 1.3.0 | Prosjekttidslinje  | Legger til side, app og navigasjonssnarvei til Prosjekttidslinje-siden.  |
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hva-blir-pvirket-ved-oppgradering)
+
+# ➤ Hva blir påvirket ved oppgradering
+
+Ved oppgradering av Prosjektportalen blir områdekolonner, innholdstyper og noe listeinnhold påvirket. Det er viktig å være klar over hva som blir påvirket ved oppgradering, under følger en oversikt over hva som blir påvirket.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#lister)
+
+## ➤ Lister
+
+Det er en rekke lister som blir påvirket ved oppgradering. Dette er lister som følger med Prosjektportalen og som er nødvendige for at Prosjektportalen skal fungere som forventet. Noe av innholdet i disse listene blir tilbakestilt til standardverdier.
+
+* [Maloppsett](#maloppsett)
+* [Planneroppgaver](#planneroppgaver)
+* [Hjelpeinnhold](#hjelpeinnhold)
+* [Prosjektadministrasjonstilganger](#prosjektadministrasjonstilganger)
+* [Prosjektinnholdskolonner](#prosjektinnholdskolonner)
+* [Prosjektkolonner](#prosjektkolonner)
+* [Tillatelseskonfigurasjon](#tillatelseskonfigurasjon)
+
+### Maloppsett
+
+Malene: `Standardmal`, `Overordnet mal`, `Programmal`, `Byggprosjekt`, `Anleggsprosjekt` blir resatt til standard. Hvis noen av disse malene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Dette vil også medføre at `Standardmal` blir satt som standard mal i listen.
+
+### Planneroppgaver
+
+Oppgaver, hvor `Tittel` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse oppgavene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Grunnen til dette er introduksjonen av rekkefølge i oppgavelisten.
+
+### Hjelpeinnhold
+
+Hjelpennhold, hvor `Tittel` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Grunnen til dette er for å få med eventuelle endringer gjort på hjelpeinnholdet for de ulike sidene.
+
+### Prosjektadministrasjonstilganger
+
+Prosjektadministrasjonstilganger, hvor `Tittel` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Grunnen til dette er for å få med eventuelle endringer som er gjort på tilgangene.
+
+### Prosjektinnholdskolonner
+
+Prosjektinnholdskolonner, hvor `Internt feltnavn` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `Internt feltnavn`, vil de bli gjenopprettet. Dette gjøres for å inkludere eventuelle endringer som er gjort på kolonnene.
+
+### Prosjektkolonner
+
+Prosjektkolonner, hvor `Internt feltnavn` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `Internt feltnavn`, vil de bli gjenopprettet. I denne listen styres det hvilke kolonner som skal vises på prosjektstatussiden, hva som skal vises på prosjektets forside og hvilke kolonner som skal vises i porteføljeoversikten. Dersom det er gjort tilpasninger er det viktig å være klar over at dette blir tilbakestilt.
+
+### Tillatelseskonfigurasjon
+
+Tillatelseskonfigurasjon, hvor `SharePoint gruppenavn` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `SharePoint gruppenavn`, vil de bli gjenopprettet. Dette gjøres for å inkludere eventuelle endringer som er gjort på tilgangene.
+
+### Malbibliotek
+
+Dokumentene som følger med Prosjektportalen vil lagt på igjen eller overskrevet. Dette gjelder følgende dokumenter: `Gevinstrealiseringsplan.docx`, `Gevinstverktøy.xlsx`, `Mandat for konseptfasen.docx`, `Prosjektbegrunnelse.docx`, `Prosjektforslag.docx`, `Sluttrapport.docx`, `Styringsdokument.docx`
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#omrdekolonner)
+
+## ➤ Områdekolonner
+
+Alle områdekolonner som følger med Prosjektportalen blir tilbakestilt til standardverdier.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#innholdstyper)
+
+## ➤ Innholdstyper
+
+Alle innholdstyper som følger med Prosjektportalen blir tilbakestilt til standard. Dette betyr at rekkefølgen på områdekolonner tilbakestilles. Egne områdekolonner som er lagt til i innholdstypene vil ikke bli fjernet, men legger seg i bunnen av innholdstypen.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#konfigurasjon)
+
+## ➤ Konfigurasjon
+
+Risiko- og mulighetsmatrise oppsett `standard-konfigurasjon.json` filen vil bli overskrevet ved oppgradering.
 
 
 [_[Oppgraderingsveiledning](Oppgradering)_]
