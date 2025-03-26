@@ -6,26 +6,16 @@ Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases]
 
 ![Eksempel på riktig pakke](releases.png)
 
-I denne installasjonspakken finner du følgende filer
-
-* Mappen 'Apps': Inneholder apper som installeres til app-katalogen i tenanten
-* Mappen 'Scripts': Inneholder scripts som brukes av installasjonsskriptet. Inneholder også et eget oppgraderingsskript som kjøres on-demand.
-* Mappen 'SharePointPnPPowerShellOnline': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
-* Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
-* Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt en egen pakke for taksonomi
-* Filen Install.ps1: PowerShell-skriptet som installerer løsningen
-* Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
-
 ## Steg 1: Oppgrader løsningen med PowerShell
 
 Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor. I hovedsak er forskjellen at oppgradering kjøres med -Upgrade parameteren. Dette sikrer at man unngår endringer på taksonomi, overskriving av standarddata, duplikater og andre problemer som kan oppstå dersom installasjonen kjøres flere ganger.
 
 ### Eksempel på script for oppgradering
 
-Oppgrader Prosjektportalen 365 til /sites/prosjektportalen og bruker weblogin for å autentisere (i tilfelle MFA).
+Oppgrader Prosjektportalen 365 til /sites/prosjektportalen.
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Interactive -Upgrade
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Upgrade
 ```
 
 ## Steg 2 (optional): Oppgrader eksisterende prosjekter med PowerShell
@@ -44,12 +34,6 @@ Kjør skriptet Scripts/UpgradeAllSitesToLatest.ps1. Dette kjøres med parametere
 ```PowerShell
 .\UpgradeAllSitesToLatest.ps1 -PortfolioUrl "https://tenant.sharepoint.com/sites/prosjektportalen"
 ```
-
-### Oversikt over endringer som blir lagt til i eksisterende prosjekter
-
-| Introdusert  | Funksjonalitet  | Detaljer  |
-|---|---|---|
-| 1.3.0 | Prosjekttidslinje  | Legger til side, app og navigasjonssnarvei til Prosjekttidslinje-siden.  |
 
 # Hva blir påvirket ved oppgradering
 
