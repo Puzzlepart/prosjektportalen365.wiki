@@ -73,7 +73,7 @@ vi har også sett dette endre seg over tid.
 Når tjenesten er ferdig deployet bør det se ut som noe lignende dette.
 For å gå videre med steg 2, se pilene i rødt.
 
-<img src="./media/media/image1.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image1.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
 
 ## Steg 2: Deployment av modeller
 
@@ -97,7 +97,7 @@ ganger:
 Etter at du er ferdig vil du se dine modeller i oversikten. Dette
 skjermbildet viser flere modeller satt opp:
 
-<img src="./media/media/image2.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image2.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
 
 ## Steg 3: Oppsett av key vault
 
@@ -112,10 +112,10 @@ Navnet på keyvaulten skal du referere til i et senere steg. Ellers må
 man ikke gjøre noe spesielt med innstillingene, du kan la alt stå på
 standardinnstillinger for assistenten sin del.
 
-<img src="./media/media/image3.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
-<img src="./media/media/image4.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
-<img src="./media/media/image5.png" alt="Et bilde som inneholder tekst, skjermbilde, Font, nummer KI-generert innhold kan være feil." width="600"/>
-<img src="./media/media/image6.png" alt="Et bilde som inneholder tekst, skjermbilde, dokument, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image3.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image4.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image5.png" alt="Et bilde som inneholder tekst, skjermbilde, Font, nummer KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image6.png" alt="Et bilde som inneholder tekst, skjermbilde, dokument, Font KI-generert innhold kan være feil." width="600"/>
 
 ## Steg 4: Oppsett av nøkler i keyvault
 
@@ -124,7 +124,7 @@ API-informasjonen fra model deployments lagres i keyvaulten som nettopp
 ble satt opp. Først åpner du et vindu med informasjon om deploymenten,
 som bør se ut omtrent som på følgende skjermbilde.
 
-<img src="./media/media/image7.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Multimedieprogramvare KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image7.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Multimedieprogramvare KI-generert innhold kan være feil." width="600"/>
 
 Deretter åpner du keyvaulten du nettopp har opprettet, naviger til
 Objects 🡪 Secrets. Der skal du velge «Generate/Import». Du kan nå fylle
@@ -132,12 +132,12 @@ inn keyen «apiBase» og angi URL til apibase, f.eks.
 «https://minkommunedeployment.openai..azure.com». Slik fortsetter du for
 alle nødvendige nøkler.
 
-<img src="./media/media/image8.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image8.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
 
 Når du er ferdig med å sette opp alle nøkler ser det omtrent ut som
 dette.
 
-<img src="./media/media/image9.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, programvare KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image9.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, programvare KI-generert innhold kan være feil." width="600"/>
 
 ## Steg 5: Konfigurasjon av PP Assistenten i Prosjektportalen
 
@@ -148,15 +148,15 @@ derfor per porteføljeområde.
 Gå til konfigurasjon av Prosjektportalen, og velg Globale
 innstillinger.
 
-<img src="./media/media/image10.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
-<img src="./media/media/image11.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image10.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image11.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
 
 Under kategorien Assistent, rediger elementet «Konfigurasjonsoppsett for
 assistenten». Der skal du angi en verdi som inneholder TenantId og
 KeyVaultName. TenantId finner du i Azure, f.eks. ved å gå til Microsoft
 Entra Id. KeyVaultName får du fra Steg 2 i denne guiden.
 
-<img src="./media/media/image12.png" alt="Et bilde som inneholder tekst, Font, skjermbilde KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image12.png" alt="Et bilde som inneholder tekst, Font, skjermbilde KI-generert innhold kan være feil." width="600"/>
 
 Etter at du har oppdatert konfigurasjonen og satt «Ta i bruk
 Prosjektportalen assistenten» til «1» må du enten vente en stund, eller
@@ -173,9 +173,9 @@ nettstedssamlinger. NB: Appen ber om delegerte rettigheter, altså
 utføres alle operasjoner basert på tilgangene til brukeren som er logget
 inn.
 
-<img src="./media/media/image13.png" alt="Et bilde som inneholder tekst, Font, line, skjermbilde KI-generert innhold kan være feil." width="600"/>
-<img src="./media/media/image14.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, datamaskin KI-generert innhold kan være feil." width="600"/>
-<img src="./media/media/image15.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image13.png" alt="Et bilde som inneholder tekst, Font, line, skjermbilde KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image14.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, datamaskin KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image15.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
 
 ## Steg 7: Gi PP Assistenten tilgang på key vaulten
 
@@ -183,12 +183,12 @@ I Azure, gå til Enterprise applications og søk opp Prosjektportalen
 Assistent som nå skal være tilgjengelig etter at du utførte forrige
 steg. Merk deg Object ID til appen.
 
-<img src="./media/media/image16.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image16.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
 
 Naviger til Permissions, og velg «Grant admin consent for organization»
 (den blå knappen).
 
-<img src="./media/media/image17.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, nummer KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image17.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, nummer KI-generert innhold kan være feil." width="600"/>
 
 Ta en kopi av Object ID til appen. Naviger deg deretter til Key Vaulten
 som du har satt opp tidligere. For å gi tilgang på key vaulten må man ha
@@ -197,7 +197,7 @@ rollen «Key Vault Secrets User». Velg «select members» og bruk Object ID
 til Prosjektportalen Assistent for å søke opp appen. Da ser det ut
 omtrent som dette.
 
-<img src="./media/media/image18.png" alt="Et bilde som inneholder tekst, skjermbilde, Font, nummer KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image18.png" alt="Et bilde som inneholder tekst, skjermbilde, Font, nummer KI-generert innhold kan være feil." width="600"/>
 
 ## Steg 8: Verifisering
 
@@ -206,7 +206,7 @@ Assistenten. For å verifisere at alt fungerer kan du trykke på
 assistent-knappen og se at du får opp kommandoene i sidepanelet slik som
 dette.
 
-<img src="./media/media/image19.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Dataikon KI-generert innhold kan være feil." width="600"/>
+<img src="./media/image19.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Dataikon KI-generert innhold kan være feil." width="600"/>
 
 NB: Assistenten er utviklet først og fremst for å fungere i et prosjekt
 og ikke på porteføljeområdet, så det er der du bør teste den.
