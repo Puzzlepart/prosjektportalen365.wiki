@@ -22,6 +22,8 @@ gi tilgang til Azure-ressurser. I mange organisasjoner vil dette være en
 global administrator eller applikasjonsforvalter i Microsoft 365, eller
 noen med eier-tilgang på virksomhetens Azure Subscription(s).
 
+![image](https://github.com/user-attachments/assets/b225acba-8b8d-44f1-b6be-b3ad3ff73278)
+
 Flere av elementene vi setter opp i denne guiden må tilhøre en
 ressursgruppe («Resource group») -- vi anbefaler å sette opp en egen
 ressursgruppe for Prosjektportalen. Hva man kaller de ulike ressursene
