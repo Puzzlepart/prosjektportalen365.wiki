@@ -1,7 +1,7 @@
 _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._
 
 ## Egne prosjektegenskaper
-Det er mulig å legge til sine egne prosjektegenskaper i tillegg til de som kommer med når man installerer Prosjektportalen 365.
+Det er mulig å legge til sine egne prosjektegenskaper i tillegg til de som kommer med når man installerer Prosjektportalen.
 
 ![image-20210317221642891](assets/image-20210317221642891.png)
 

@@ -1,10 +1,10 @@
-Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
+Prosjektportalen er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
 
 1. Se om problemet du opplever er beskrevet på denne siden
 2. Se om problemet er beskrevet blant [aktive issues](https://github.com/Puzzlepart/prosjektportalen365/issues)
 3. Se om problemet er beskrevet blant [lukkede issues](https://github.com/Puzzlepart/prosjektportalen365/issues?q=is%3Aissue+is%3Aclosed). Dersom det er tilfellet må du kanskje oppgradere til siste versjon.
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
-5. Eventuelt send en e-post til [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com)
+5. Eventuelt send en e-post til [tarjei.ormestoyl@crayon.no](mailto:tarjei.ormestoyl@crayon.no)
 
 ## Du ser ikke 'Opprett område'-knappen på porteføljeområdet
 
@@ -19,7 +19,7 @@ Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse
 3. Brukere får tilgang til å bestille rom fra en liste, IT oppretter basert på bestillingen. Det opprettes en bestillingsliste på prosjektporteføljeområdet som gir brukere tilgang til å "bestille" prosjektområder. Det settes opp en Flow som sender en e-post til O365/SP administrator med informasjon om bestillingen. O365/SP admin oppretter manuelt området.
 4. Brukere får tilgang til å bestille rom fra en liste, rommet blir opprettet vha. en automatisert rutine. Det må settes opp en liste og Logic App som oppretter området og legger på hub-tilknytning.
 
-Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com) dersom dere ønsker bistand eller råd knyttet til dette.
+Ta gjerne kontakt med oss på [tarjei.ormestoyl@crayon.no](mailto:tarjei.ormestoyl@crayon.no) dersom dere ønsker bistand eller råd knyttet til dette.
 
 ## Du ser ikke alle prosjektene i porteføljeområdet
 

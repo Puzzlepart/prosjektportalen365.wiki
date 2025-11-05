@@ -1,7 +1,7 @@
 <!-- ⚠️ This README has been generated from the file(s) ".HOME" ⚠️--><p align="center">
   <img src="https://github.com/Puzzlepart/prosjektportalen365/blob/main/assets/PP365%20Piktogram%20Flat%20DIGITAL.png" alt="Logo" width="119" height="119" />
 </p> <p align="center">
-  <b>Prosjektportalen 365 er en samhandlingsløsning for Microsoft 365. Prosjektportalen er basert på Difis Prosjektveiviser. Dette er en implementasjon av Prosjektportalen for Microsoft 365, der porteføljeområdet settes opp som et hub-område og hvert prosjekt opprettes som en Microsoft 365 gruppe.  </b></br>
+  <b>Prosjektportalen er en samhandlingsløsning for Microsoft 365. Prosjektportalen er basert på Difis Prosjektveiviser. Dette er en implementasjon av Prosjektportalen for Microsoft 365, der porteføljeområdet settes opp som et hub-område og hvert prosjekt opprettes som en Microsoft 365 gruppe.  </b></br>
   <sub><sub>
 </p>
 
@@ -492,7 +492,7 @@ _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer div
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#egne-prosjektegenskaper)
 
 ## ➤ Egne prosjektegenskaper
-Det er mulig å legge til sine egne prosjektegenskaper i tillegg til de som kommer med når man installerer Prosjektportalen 365.
+Det er mulig å legge til sine egne prosjektegenskaper i tillegg til de som kommer med når man installerer Prosjektportalen.
 
 ![image-20210317221642891](assets/image-20210317221642891.png)
 
@@ -584,4 +584,4 @@ Det finnes 2 typer 'medlemmer' som kan legges til:
 
 [Tilbake til hovedsiden for tilpasninger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)
 
-[_[Tilpasninger i Prosjektportalen 365](Tilpasninger-i-Prosjektportalen-365)_]
+[_[Tilpasninger i Prosjektportalen](Tilpasninger-i-Prosjektportalen-365)_]

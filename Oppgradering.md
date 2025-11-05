@@ -12,7 +12,7 @@ Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
 ### Eksempel på script for oppgradering
 
-Oppgrader Prosjektportalen 365 til /sites/prosjektportalen.
+Oppgrader Prosjektportalen til /sites/prosjektportalen.
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Upgrade

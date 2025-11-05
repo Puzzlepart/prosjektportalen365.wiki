@@ -4,7 +4,7 @@ Det er greit å være klar over at dersom du har flere instanser av Prosjektport
 
 ### Om kanaler
 
-Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere versjon 1.11 i et område i test-kanal, mens produksjon kjører versjon 1.10. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
+Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere versjon 1.12 i et område i test-kanal, mens produksjon kjører versjon 1.10. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
 
 ### Hente siste pakke
 
@@ -15,11 +15,12 @@ Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases]
 I denne installasjonspakken finner du følgende filer
 
 * Mappen 'Apps': Inneholder apper som installeres til app-katalogen i tenanten
+* Mappen 'PnP.PowerShell': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
 * Mappen 'Scripts': Inneholder scripts som brukes av installasjonsskriptet. Inneholder også et eget oppgraderingsskript som kjøres on-demand.
-* Mappen 'SharePointPnPPowerShellOnline': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
 * Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
-* Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt en egen pakke for taksonomi
+* Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt andre støttepakker som brukes av installasjonsskriptet
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
+* Filene Resources.en-US.resx og Resources.nb-NO.resx: Ressursfiler for språkvariasjoner av løsningen
 * Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
 ### Forutsetninger
@@ -28,12 +29,13 @@ I denne installasjonspakken finner du følgende filer
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
+* En global admin kan godkjenne Prosjektportalen Multi-tenant appen før installasjon (se steg 3a under)
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
 
 ### Steg 1: Verifiser termlager
 
-I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
+I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
 
 PS: For å endre språk må man først sette administrator og lagre siden.
 
@@ -57,11 +59,11 @@ eller
 Set-ExecutionPolicy Unrestricted
 ```
 
-Merk at oppdateringer og installasjoner nå må gjøres med PowerShell 7.
+Merk at oppdateringer og installasjoner må gjøres med PowerShell 7.
 
 ### Steg 3a: Oppsett av PnP Prosjektportalen app for installasjon
 
-Fra 9. september 2024 kreves det godkjenning av en ny app-registrering ved installasjon eller oppgradering av Prosjektportalen 365. Dette skyldes at den tidligere PnP Management Shell-appen ikke lenger er tilgjengelig. PnP Prosjektportalen-appen må godkjennes av en Global Administrator eller Application Administrator. Godkjenningsprosessen vil automatisk starte ved installasjon. 
+Fra 9. september 2024 kreves det godkjenning av en ny app-registrering ved installasjon eller oppgradering av Prosjektportalen. Dette skyldes at den tidligere PnP Management Shell-appen ikke lenger er tilgjengelig. PnP Prosjektportalen-appen må godkjennes av en Global Administrator eller Application Administrator. Godkjenningsprosessen vil automatisk starte ved installasjon. 
 
 ![image](./apppermissionsrequested.png)
 
@@ -88,11 +90,11 @@ Deretter må man gjennom en consent-runde for å først logge inn med en global/
 
 ### Steg 3b: Installer løsningen med PowerShell
 
-Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
+Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor. 
 
 **Eksempel 1**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen.
+Installerer Prosjektportalen til /sites/prosjektportalen.
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
@@ -100,7 +102,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 
 **Eksempel 2**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker en egen App Registrering for å autentisere.
+Installerer Prosjektportalen til /sites/prosjektportalen og bruker en egen App Registrering for å autentisere.
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "da6c31a6-b557-4ac3-9994-7315da06ea3a"
@@ -108,7 +110,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker en egen A
 
 **Eksempel 3**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen. Skipper loading av PnP PowerShell fordi det allerede er installert på maskinen
+Installerer Prosjektportalen til /sites/prosjektportalen. Skipper loading av PnP PowerShell fordi det allerede er installert på maskinen
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle
@@ -116,7 +118,15 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen. Skipper loading av
 
 **Eksempel 4**
 
-Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen)
+Installerer Prosjektportalen til /sites/pp-eng. Installerer engelsk versjon av Prosjektportalen
+
+```PowerShell
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/pp-eng" -Language English
+```
+
+**Eksempel 5**
+
+Oppgraderer Prosjektportalen (/sites/prosjektportalen)
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Upgrade
@@ -129,6 +139,7 @@ Install.ps1 [-Url <String>]
             [-Title <String>]
             [-GenericCredential <String>]
             [-ClientId <switch>]
+            [-Language <String>]
             [-SkipTemplate <switch>]
             [-SkipSiteDesign <switch>]
             [-SkipAppPackages <switch>]
@@ -146,18 +157,28 @@ Install.ps1 [-Url <String>]
 Parameter|Type|Required|Description
 ---------|----|--------|-----------
 |Url|String|True|URL for portalområdet.|
-|Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.||GenericCredential|String|False|Angi navnet på en generell legitimasjon hvis du har konfigurert en.|
-|ClientId|switch|False|Bruk en egen appregistrering for å connecte med PnP PowerShell|
+|Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.|
+|ClientId|String|False|Client ID av Entra ID applikasjonen brukt for interactive logins. Default brukes multi-tenant Prosjektportalen appen.|
 |SkipTemplate|switch|False|Ikke installer malverk. Brukes gjerne om du allerede har lagt på malverket.|
+|SkipTaxonomy|switch|False|Ikke installer taksonomi. Brukes gjerne om du allerede har lagt på taksonomien.|
 |SkipSiteDesign|switch|False|Ikke installer site design og site scripts. Brukes gjerne om du allerede har installert disse.|
+|SkipDefaultSiteDesignAssociation|switch|False|Ikke sett standard site design association.|
 |SkipAppPackages|switch|False|Ikke installert app-pakker. Brukes gjerne om du allerede har installert disse.|
 |SkipSiteCreation|switch|False|Ikke opprett området. Brukes om du har opprettet dette selv.|
 |SkipSearchConfiguration|switch|False|Ikke importer søkekonfigurasjon.|
 |SkipLoadingBundle|switch|False|Hvis du har PnP-PowerShell installert på maskinen allerede, kan du droppe å laste PnP-PowerShell fra installasjonspakken.|
 |Upgrade|switch|False|Hvis du skal oppgradere en eksisterende installasjon.|
 |SiteDesignName|String|False|Navn på Site Design. Om ingenting spesifiseres, brukes 'Prosjektområde'.|
+|SiteDesignDescription|String|False|Beskrivelse for Site Design.|
+|SiteDesignDescriptionChannel|String|False|Beskrivelse for Site Design for kanal-installasjoner.|
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
 |TenantAppCatalogUrl|String|False|URL til app-katalogen. Kan være grei å bruke dersom du nettopp har opprettet en app-katalog.|
+|Language|String|False|Definer English eller Norwegian. Default Norwegian.|
+|CI|switch|False|Brukt av Continuous Integration.|
+|Tenant|String|False|Tenant i tilfelle sertifikat-basert autentisering.|
+|CertificateBase64Encoded|String|False|Base64 encoded sertifikat.|
+|IncludeBAContent|switch|False|Inkluder Bygg & Anlegg innhold (kun ved oppgradering).|
+|UpgradeExcludeHandlers|String[]|False|Hvilke handlers som skal ekskluderes ved oppgradering.|
 
 ### Steg 4: Manuelle steg etter installasjonen
 

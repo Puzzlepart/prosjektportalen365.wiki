@@ -1,14 +1,14 @@
 API-godkjenninger er tillatelser som en app må ha for å kunne aksessere og bruke spesifikke API-er. I dette tilfellet er det snakk om Microsoft Graph API, som er et API som gir tilgang til data og funksjonalitet i Microsoft 365-tjenester.
 
-Under finner du en oversikt over de appene og de ulike API-godkjenningene som blir forespurt for at Prosjektportalen 365 skal kunne fungere som forventet.
+Under finner du en oversikt over de appene og de ulike API-godkjenningene som blir forespurt for at Prosjektportalen skal kunne fungere som forventet.
 
-### Prosjektportalen 365 - Portfolio Web Parts
+### Prosjektportalen - Portfolio Web Parts
 
 I dette prosjektet er det en spesifikk tillatelse som er forespurt:
 
 #### `Directory.Read.All`
 
-Denne tillatelsen ble lagt til i versjon [1.0.0](https://github.com/Puzzlepart/prosjektportalen365/releases/tag/v1.0.0) av Prosjektportalen 365 (30.08.2019). Denne tillatelsen gir appen lesetilgang til all bruker- og gruppeinformasjon i organisasjonens katalog. Denne tillatelsen er nødvendig for å hente informasjon om hvilke grupper en bruker er medlem av.
+Denne tillatelsen gir appen lesetilgang til all bruker- og gruppeinformasjon i organisasjonens katalog. Denne tillatelsen er nødvendig for å hente informasjon om hvilke grupper en bruker er medlem av.
 
 **Hvorfor trenger appen denne tillatelsen?**
 Appen trenger tillatelsen `Directory.Read.All` for å kunne hente informasjon om grupper som den nåværende brukeren er medlem. Dette er nødvendig for å, eksempelvis, kunne vise prosjekter basert på hvilke grupper brukeren er medlem av.
@@ -16,13 +16,13 @@ Appen trenger tillatelsen `Directory.Read.All` for å kunne hente informasjon om
 **Hvor brukes dette?**
 Tillatelsen brukes i funksjonen `fetchMemberGroups` i koden tilhørende data-adapteret for portefølje-webdelene `fetchMemberGroups` brukes i `fetchEnrichedProjects` metoden i `DataAdapter` klassen. Denne metoden henter en liste over prosjekter beriket med tilleggsinformasjon som brukergrupper, brukere og prosjekter. Denne informasjonen behandles deretter videre og brukes i for eksempel Prosjektutlisting-webdelen.
 
-### Prosjektportalen 365 - Project Extensions
+### Prosjektportalen - Project Extensions
 
-I dette prosjektet er det to spesifikke tillatelser som er forespurt:
+I dette prosjektet er det spesifikke tillatelser som er forespurt:
 
 #### `User.Read.All`
 
-Denne tillatelsen ble lagt til i versjon [1.9.0](https://github.com/Puzzlepart/prosjektportalen365/releases/tag/v1.9.0) av Prosjektportalen 365 (03.10.2023). Denne tillatelsen lar appen lese data om alle brukere i organisasjonen. Dette er for å hente informasjon om brukere som er tildelt oppgaver i Microsoft Planner.
+Denne tillatelsen lar appen lese data om alle brukere i organisasjonen. Dette er for å hente informasjon om brukere som er tildelt oppgaver i Microsoft Planner.
 
 **Hvorfor trenger appen denne tillatelsen?**
 Fordi appen trenger å vite hvilke brukere som er tildelt oppgaver i Microsoft Planner for å kunne vise denne informasjonen.
@@ -32,7 +32,7 @@ I data-adapteret for tiltakshåndtering som brukes i Usikkerhetslisten importere
 
 #### `Group.ReadWrite.All`
 
-Denne tillatelsen ble lagt til i versjon [1.0.0](https://github.com/Puzzlepart/prosjektportalen365/releases/tag/v1.0.0) av Prosjektportalen 365 (30.08.2019).  Denne tillatelsen lar appen lese, oppdatere og slette grupper i organisasjonen, noe som er nødvendig for å opprette nye planer i Microsoft Planner som er knyttet til en bestemt gruppe.
+Denne tillatelsen lar appen lese, oppdatere og slette grupper i organisasjonen, noe som er nødvendig for å opprette nye planer i Microsoft Planner som er knyttet til en bestemt gruppe.
 
 **Hvorfor trenger appen denne tillatelsen?**
 
