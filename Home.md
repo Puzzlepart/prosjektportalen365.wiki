@@ -1,5 +1,5 @@
 <!-- ⚠️ This README has been generated from the file(s) ".HOME" ⚠️--><p align="center">
-  <img src="https://github.com/Puzzlepart/prosjektportalen365/blob/main/assets/PP365%20Piktogram%20Flat%20DIGITAL.png" alt="Logo" width="119" height="119" />
+  <img src="https://github.com/Puzzlepart/prosjektportalen365/blob/main/assets/pp365_logo.png" alt="Logo" width="119" height="119" />
 </p> <p align="center">
   <b>Prosjektportalen er en samhandlingsløsning for Microsoft 365. Prosjektportalen er basert på Difis Prosjektveiviser. Dette er en implementasjon av Prosjektportalen for Microsoft 365, der porteføljeområdet settes opp som et hub-område og hvert prosjekt opprettes som en Microsoft 365 gruppe.  </b></br>
   <sub><sub>
