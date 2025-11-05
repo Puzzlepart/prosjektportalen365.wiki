@@ -16,7 +16,7 @@
 
 ## ➤ Table of Contents
 
-* [➤ Om Prosjektportalen 365](#-om-prosjektportalen-365)
+* [➤ Om Prosjektportalen](#-om-prosjektportalen)
 * [➤ Fotavtrykk i Microsoft 365](#-fotavtrykk-i-microsoft-365)
 	* [➤ Oppsett i Microsoft 365](#-oppsett-i-microsoft-365)
 * [➤ Om datatilgjengelighet, rettigheter og tilganger](#-om-datatilgjengelighet-rettigheter-og-tilganger)
@@ -60,7 +60,7 @@
 	* [➤ Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
 	* [➤ Du ser ikke alle prosjektene i porteføljeområdet](#-du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
-* [➤ Tilpasninger i Prosjektportalen 365](#-tilpasninger-i-prosjektportalen-365)
+* [➤ Tilpasninger i Prosjektportalen](#-tilpasninger-i-prosjektportalen)
 	* [➤ Egne prosjektegenskaper](#-egne-prosjektegenskaper)
 	* [➤ Tillatelseskonfigurasjon](#-tillatelseskonfigurasjon)
 	* [➤ Funksjonalitet](#-funksjonalitet)
@@ -72,22 +72,23 @@
 </details>
 
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-prosjektportalen-365)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-prosjektportalen)
 
-# ➤ Om Prosjektportalen 365
+# ➤ Om Prosjektportalen
 
-Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Puzzlepart tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com).
+Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Vi tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [tarjei.ormestoyl@crayon.no](mailto:tarjei.ormestoyl@crayon.no).
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fotavtrykk-i-microsoft-365)
 
 # ➤ Fotavtrykk i Microsoft 365
-Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Flow. 
+Løsningen settes opp i kundens egen tenant, og har ikke avhengigheter til eksterne tjenester utenfor Microsoft 365. Løsningen bruker heller ikke Azure eller Power Automate som standard.
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppsett-i-microsoft-365)
 
 ## ➤ Oppsett i Microsoft 365
+
 Følgende blir installert i Microsoft 365-tenanten:
 1. En Microsoft 365 gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en AD-gruppe med PowerShell-konfigurasjon.
@@ -100,7 +101,7 @@ Følgende blir installert i Microsoft 365-tenanten:
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#om-datatilgjengelighet-rettigheter-og-tilganger)
 
 # ➤ Om datatilgjengelighet, rettigheter og tilganger
-Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjektet blir tilhørende området. Teams-samtaler, dokumenter, Planner-oppgaver, listelementer osv. er kun tilgjengelig for personer som har tilgang til prosjektet. Videre er det ikke mulig med "lesetilgang" til Teams og Planner, derfor krever dette medlemstilgang i prosjektet. Prosjektegenskaper lagres også i prosjektet, men synkroniseres opp til en skjult, sentral liste på porteføljeområdet. Dette gjøres automatisk i bakgrunnen av en bruker med tilgang. Prosjektstatuser lagres også i en skjult liste på porteføljeområdet. På grunn av dette anbefaler vi at brukere av Prosjektportalen 365 som skal rapportere prosjektegenskaper og prosjektstatus også får medlemstilgang på porteføljeområdet.
+Prosjektområder settes opp som egne Microsoft 365 grupper, og dataene i prosjektet blir tilhørende området. Teams-samtaler, dokumenter, Planner-oppgaver, listelementer osv. er kun tilgjengelig for personer som har tilgang til prosjektet. Videre er det ikke mulig med "lesetilgang" til Teams og Planner, derfor krever dette medlemstilgang i prosjektet. Prosjektegenskaper lagres også i prosjektet, men synkroniseres opp til en sentral liste på porteføljeområdet. Dette gjøres automatisk i bakgrunnen av en bruker med tilgang. Prosjektstatuser lagres også i en liste på porteføljeområdet. På grunn av dette anbefaler vi at brukere av Prosjektportalen som skal rapportere prosjektegenskaper og prosjektstatus også får medlemstilgang på porteføljeområdet. Av samme grunn bør man ikke skrive sensitiv informasjon i Prosjektinformasjon eller Prosjektstatus, da dette vil være tilgjengelig for alle som har tilgang på porteføljeområdet.
 
 [_[Om datatilgjengelighet, rettigheter og tilganger](Datatilgjengelighet-rettigheter-og-tilganger)_]
 
@@ -135,7 +136,7 @@ Det er greit å være klar over at dersom du har flere instanser av Prosjektport
 
 ### Om kanaler
 
-Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere versjon 1.11 i et område i test-kanal, mens produksjon kjører versjon 1.10. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
+Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere versjon 1.12 i et område i test-kanal, mens produksjon kjører versjon 1.10. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
 
 ### Hente siste pakke
 
@@ -146,11 +147,12 @@ Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases]
 I denne installasjonspakken finner du følgende filer
 
 * Mappen 'Apps': Inneholder apper som installeres til app-katalogen i tenanten
+* Mappen 'PnP.PowerShell': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
 * Mappen 'Scripts': Inneholder scripts som brukes av installasjonsskriptet. Inneholder også et eget oppgraderingsskript som kjøres on-demand.
-* Mappen 'SharePointPnPPowerShellOnline': PnP PowerShell filene som brukes for å kommunisere med SharePoint Online
 * Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
-* Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt en egen pakke for taksonomi
+* Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt andre støttepakker som brukes av installasjonsskriptet
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
+* Filene Resources.en-US.resx og Resources.nb-NO.resx: Ressursfiler for språkvariasjoner av løsningen
 * Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
 ### Forutsetninger
@@ -159,12 +161,13 @@ I denne installasjonspakken finner du følgende filer
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
+* En global admin kan godkjenne Prosjektportalen Multi-tenant appen før installasjon (se steg 3a under)
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
 
 ### Steg 1: Verifiser termlager
 
-I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk - default er engelsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
+I SharePoint admin-senteret, sjekk at termlageret er på riktig språk (sannsynligvis bør standardspråk være på norsk. Organisasjonen bør selv vurdere hva som er riktig). Verifiser også at brukeren som skal installere løsningen er Administrator for termlager.
 
 PS: For å endre språk må man først sette administrator og lagre siden.
 
@@ -188,11 +191,11 @@ eller
 Set-ExecutionPolicy Unrestricted
 ```
 
-Merk at oppdateringer og installasjoner nå må gjøres med PowerShell 7.
+Merk at oppdateringer og installasjoner må gjøres med PowerShell 7.
 
 ### Steg 3a: Oppsett av PnP Prosjektportalen app for installasjon
 
-Fra 9. september 2024 kreves det godkjenning av en ny app-registrering ved installasjon eller oppgradering av Prosjektportalen 365. Dette skyldes at den tidligere PnP Management Shell-appen ikke lenger er tilgjengelig. PnP Prosjektportalen-appen må godkjennes av en Global Administrator eller Application Administrator. Godkjenningsprosessen vil automatisk starte ved installasjon. 
+Fra 9. september 2024 kreves det godkjenning av en ny app-registrering ved installasjon eller oppgradering av Prosjektportalen. Dette skyldes at den tidligere PnP Management Shell-appen ikke lenger er tilgjengelig. PnP Prosjektportalen-appen må godkjennes av en Global Administrator eller Application Administrator. Godkjenningsprosessen vil automatisk starte ved installasjon. 
 
 ![image](./apppermissionsrequested.png)
 
@@ -219,11 +222,11 @@ Deretter må man gjennom en consent-runde for å først logge inn med en global/
 
 ### Steg 3b: Installer løsningen med PowerShell
 
-Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
+Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor. 
 
 **Eksempel 1**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen.
+Installerer Prosjektportalen til /sites/prosjektportalen.
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
@@ -231,7 +234,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen.
 
 **Eksempel 2**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker en egen App Registrering for å autentisere.
+Installerer Prosjektportalen til /sites/prosjektportalen og bruker en egen App Registrering for å autentisere.
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "da6c31a6-b557-4ac3-9994-7315da06ea3a"
@@ -239,7 +242,7 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen og bruker en egen A
 
 **Eksempel 3**
 
-Installerer Prosjektportalen 365 til /sites/prosjektportalen. Skipper loading av PnP PowerShell fordi det allerede er installert på maskinen
+Installerer Prosjektportalen til /sites/prosjektportalen. Skipper loading av PnP PowerShell fordi det allerede er installert på maskinen
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -SkipLoadingBundle
@@ -247,7 +250,15 @@ Installerer Prosjektportalen 365 til /sites/prosjektportalen. Skipper loading av
 
 **Eksempel 4**
 
-Oppgraderer Prosjektportalen 365 (/sites/prosjektportalen)
+Installerer Prosjektportalen til /sites/pp-eng. Installerer engelsk versjon av Prosjektportalen
+
+```PowerShell
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/pp-eng" -Language English
+```
+
+**Eksempel 5**
+
+Oppgraderer Prosjektportalen (/sites/prosjektportalen)
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Upgrade
@@ -260,6 +271,7 @@ Install.ps1 [-Url <String>]
             [-Title <String>]
             [-GenericCredential <String>]
             [-ClientId <switch>]
+            [-Language <String>]
             [-SkipTemplate <switch>]
             [-SkipSiteDesign <switch>]
             [-SkipAppPackages <switch>]
@@ -277,18 +289,28 @@ Install.ps1 [-Url <String>]
 Parameter|Type|Required|Description
 ---------|----|--------|-----------
 |Url|String|True|URL for portalområdet.|
-|Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.||GenericCredential|String|False|Angi navnet på en generell legitimasjon hvis du har konfigurert en.|
-|ClientId|switch|False|Bruk en egen appregistrering for å connecte med PnP PowerShell|
+|Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.|
+|ClientId|String|False|Client ID av Entra ID applikasjonen brukt for interactive logins. Default brukes multi-tenant Prosjektportalen appen.|
 |SkipTemplate|switch|False|Ikke installer malverk. Brukes gjerne om du allerede har lagt på malverket.|
+|SkipTaxonomy|switch|False|Ikke installer taksonomi. Brukes gjerne om du allerede har lagt på taksonomien.|
 |SkipSiteDesign|switch|False|Ikke installer site design og site scripts. Brukes gjerne om du allerede har installert disse.|
+|SkipDefaultSiteDesignAssociation|switch|False|Ikke sett standard site design association.|
 |SkipAppPackages|switch|False|Ikke installert app-pakker. Brukes gjerne om du allerede har installert disse.|
 |SkipSiteCreation|switch|False|Ikke opprett området. Brukes om du har opprettet dette selv.|
 |SkipSearchConfiguration|switch|False|Ikke importer søkekonfigurasjon.|
 |SkipLoadingBundle|switch|False|Hvis du har PnP-PowerShell installert på maskinen allerede, kan du droppe å laste PnP-PowerShell fra installasjonspakken.|
 |Upgrade|switch|False|Hvis du skal oppgradere en eksisterende installasjon.|
 |SiteDesignName|String|False|Navn på Site Design. Om ingenting spesifiseres, brukes 'Prosjektområde'.|
+|SiteDesignDescription|String|False|Beskrivelse for Site Design.|
+|SiteDesignDescriptionChannel|String|False|Beskrivelse for Site Design for kanal-installasjoner.|
 |SiteDesignSecurityGroupId|String|False|Sikkerhetsgruppe ID om du vil styre hvem som skal kunne opprette prosjektområder.|
 |TenantAppCatalogUrl|String|False|URL til app-katalogen. Kan være grei å bruke dersom du nettopp har opprettet en app-katalog.|
+|Language|String|False|Definer English eller Norwegian. Default Norwegian.|
+|CI|switch|False|Brukt av Continuous Integration.|
+|Tenant|String|False|Tenant i tilfelle sertifikat-basert autentisering.|
+|CertificateBase64Encoded|String|False|Base64 encoded sertifikat.|
+|IncludeBAContent|switch|False|Inkluder Bygg & Anlegg innhold (kun ved oppgradering).|
+|UpgradeExcludeHandlers|String[]|False|Hvilke handlers som skal ekskluderes ved oppgradering.|
 
 ### Steg 4: Manuelle steg etter installasjonen
 
@@ -338,7 +360,7 @@ Kjør Install.ps1 med riktige parametere, se eksempler og mer detaljer nedenfor.
 
 ### Eksempel på script for oppgradering
 
-Oppgrader Prosjektportalen 365 til /sites/prosjektportalen.
+Oppgrader Prosjektportalen til /sites/prosjektportalen.
 
 ```PowerShell
 .\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -Upgrade
@@ -446,13 +468,13 @@ Risiko- og mulighetsmatrise oppsett `standard-konfigurasjon.json` filen vil bli 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjon)
 
 # ➤ Feilsøking av løsningen etter installasjon
-Prosjektportalen 365 (PP365) er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
+Prosjektportalen er installert, men du har noen utfordringer eller opplever problemer. Dette kan du da gjøre:
 
 1. Se om problemet du opplever er beskrevet på denne siden
 2. Se om problemet er beskrevet blant [aktive issues](https://github.com/Puzzlepart/prosjektportalen365/issues)
 3. Se om problemet er beskrevet blant [lukkede issues](https://github.com/Puzzlepart/prosjektportalen365/issues?q=is%3Aissue+is%3Aclosed). Dersom det er tilfellet må du kanskje oppgradere til siste versjon.
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
-5. Eventuelt send en e-post til [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com)
+5. Eventuelt send en e-post til [tarjei.ormestoyl@crayon.no](mailto:tarjei.ormestoyl@crayon.no)
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
@@ -470,7 +492,7 @@ Det finnes noen alternativer for å tilgjengeligjøre prosjektområdeopprettelse
 3. Brukere får tilgang til å bestille rom fra en liste, IT oppretter basert på bestillingen. Det opprettes en bestillingsliste på prosjektporteføljeområdet som gir brukere tilgang til å "bestille" prosjektområder. Det settes opp en Flow som sender en e-post til O365/SP administrator med informasjon om bestillingen. O365/SP admin oppretter manuelt området.
 4. Brukere får tilgang til å bestille rom fra en liste, rommet blir opprettet vha. en automatisert rutine. Det må settes opp en liste og Logic App som oppretter området og legger på hub-tilknytning.
 
-Ta gjerne kontakt med oss på [prosjektportalen@puzzlepart.com](mailto:prosjektportalen@puzzlepart.com) dersom dere ønsker bistand eller råd knyttet til dette.
+Ta gjerne kontakt med oss på [tarjei.ormestoyl@crayon.no](mailto:tarjei.ormestoyl@crayon.no) dersom dere ønsker bistand eller råd knyttet til dette.
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
@@ -483,9 +505,9 @@ Du ser bare prosjektene du selv har tilgang til, enten som medlem eller eier. Av
 [_[Feilsøking av løsningen etter installasjon](Feilsøking-etter-installasjon)_]
 
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tilpasninger-i-prosjektportalen-365)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#tilpasninger-i-prosjektportalen)
 
-# ➤ Tilpasninger i Prosjektportalen 365
+# ➤ Tilpasninger i Prosjektportalen
 _Det er mulig å gjøre en rekke tilpasninger i Prosjektportalen. Her kommer diverse guider på det som kan konfigureres og skrues på._
 
 
