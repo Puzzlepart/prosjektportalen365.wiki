@@ -53,7 +53,7 @@ Det er en rekke lister som blir påvirket ved oppgradering. Dette er lister som 
 
 ### Maloppsett
 
-Malene: `Standardmal`, `Overordnet mal`, `Programmal`, `Byggprosjekt`, `Anleggsprosjekt` blir resatt til standard. Hvis noen av disse malene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Dette vil også medføre at `Standardmal` blir satt som standard mal i listen.
+Malene: `Standardmal`, `Overordnet mal`, `Programmal`, `Byggprosjekt`, `Anleggsprosjekt` blir resatt til standard. Hvis noen av disse malene er fjernet eller har endret `Tittel` vil de bli gjenopprettet. Dersom ingen av deres maler er satt til standard, vil `Standardmal` blir satt som standard mal i listen.
 
 ### Planneroppgaver
 
@@ -78,10 +78,6 @@ Prosjektkolonner, hvor `Internt feltnavn` er lik oppsettet som følger med Prosj
 ### Tillatelseskonfigurasjon
 
 Tillatelseskonfigurasjon, hvor `SharePoint gruppenavn` er lik oppsettet som følger med Prosjektportalen, blir tilbakestilt til standardverdier. Hvis noen av disse elementene er fjernet eller har endret `SharePoint gruppenavn`, vil de bli gjenopprettet. Dette gjøres for å inkludere eventuelle endringer som er gjort på tilgangene.
-
-### Malbibliotek
-
-Dokumentene som følger med Prosjektportalen vil lagt på igjen eller overskrevet. Dette gjelder følgende dokumenter: `Gevinstrealiseringsplan.docx`, `Gevinstverktøy.xlsx`, `Mandat for konseptfasen.docx`, `Prosjektbegrunnelse.docx`, `Prosjektforslag.docx`, `Sluttrapport.docx`, `Styringsdokument.docx`
 
 ## Områdekolonner
 
