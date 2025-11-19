@@ -51,6 +51,10 @@ Faktisk har vi fra dag 1 inkludert oversettelser for både norsk og engelsk i te
 
 Dette vil være en naturlig prioritering fremover, og vi har dialog med en kundesponsor. Mer informasjon kommer.
 
+### Hva med engelsk versjon av PP Assistenten?
+
+Vi har ikke støtte for engelsk versjon av PP Assistenten, men trolig er dette et behov som vil melde seg.
+
 ### Kommer Prosjektportalen på flere språk? Svensk, dansk, samisk, portugisisk?
 
 Vi har ingen umiddelbare planer om å støtte flere språkvarianter, men nå har vi rammeverket for å kunne gjøre det. Meld gjerne interesse - kanskje finnes det noen ressurspersoner der ute som har lyst til å hjelpe å oversette ressursfilene til flere språk?
