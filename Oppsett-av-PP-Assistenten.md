@@ -9,8 +9,10 @@ avslått. Dette har bakgrunn i to viktige poenger
   sette opp Assistenten. Disse stegene kan ikke gjøres som en del av
   installasjonen uten videre.
 
-- Assistenten er fortsatt «eksperimentell», derfor har vi gjort det mulig
-  å begrense bruk av den til utvalgte porteføljer og brukergrupper.
+- Assistenten er fortsatt relativt ny, og mange virksomheter er i gang
+  med å prøve den ut. Erfaringene så langt er gode, og Assistenten
+  leverer pålitelige resultater. Vi har likevel gjort det mulig å
+  begrense bruk av den til utvalgte porteføljer og brukergrupper.
 
 Denne guiden beskriver fremgangsmåten for å sette opp Assistenten i en
 Prosjektportalen-installasjon. Noen av stegene krever en god del
