@@ -106,7 +106,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektport
 - Uten bildemodell: dropp de tre `-Images*`-parametrene (logo-generering blir da utilgjengelig).
 - Vil du se hva skriptet kommer til å gjøre først: legg til `-WhatIf`.
 
-![Skriptets oppsummering](./setup-ai/media/image20.png)
+![Skriptets oppsummering](./setup-ai/media/image21.png)
 
 Kan du ikke kjøre skriptet? Se [Vedlegg: manuelt oppsett](#vedlegg-manuelt-oppsett-uten-skript).
 
@@ -127,14 +127,14 @@ Gjøres per porteføljeområde, av en eier av hub-siten.
    }
    ```
 
+   ![UseAssistant](./setup-ai/media/image11.png)
+
    Har du allerede andre nøkler der (f.eks. `PortfolioAccessGroups`), behold dem og legg til `TenantId` og `ApiScope`.
    Feltet `KeyVaultName` fra eldre oppsett kan stå, men brukes ikke lenger.
 
    ![AssistantConfig](./setup-ai/media/image12.png)
 
 3. Sett **«Ta i bruk Prosjektportalen assistenten»** til `1`.
-
-   ![UseAssistant](./setup-ai/media/image11.png)
 
 > Innstillingene caches i nettleseren. Vent noen minutter eller tøm nettleserens applikasjonsbuffer før du tester.
 
@@ -161,6 +161,10 @@ Du får bekreftelse på e-post når registreringen er gjort.
 4. Har du bildemodell: generer et logoforslag.
 
 ![Verifisering](./setup-ai/media/image19.png)
+
+Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å legges inn:
+
+![Opprett listeinnhold](./setup-ai/media/image20.png)
 
 ## Tilgangsstyring i Prosjektportalen
 
@@ -235,8 +239,6 @@ https://login.microsoftonline.com/<tenant-id>/adminconsent?client_id=b999a3f6-a8
 
 Godkjenn. Du lander på en side som bekrefter at godkjenningen er fullført.
 Dette gir consent til både «Prosjektportalen Assistent» og API-appens SharePoint-tilgang.
-
-![Admin-consent](./setup-ai/media/image21.png)
 
 Tenant-id finner du i Entra ID → Overview, eller via `https://login.microsoftonline.com/<tenant>.onmicrosoft.com/v2.0/.well-known/openid-configuration` (`issuer`-feltet).
 
