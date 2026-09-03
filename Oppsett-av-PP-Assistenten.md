@@ -24,8 +24,7 @@ resten er to innstillinger i Prosjektportalen og én e-post til oss.
 | Steg | Hvem / rolle |
 | --- | --- |
 | Azure AI Foundry-ressurs med modell-deployments | Eier av Azure-abonnement (opprett, eller bruk eksisterende) |
-| Key Vault: skrive secrets | **Key Vault Secrets Officer** på vaulten (RBAC) – eller Contributor på ressursgruppen hvis vaulten skal opprettes |
-| Key Vault: gi appen lesetilgang | **Owner** eller **User Access Administrator** på vaulten |
+| Key Vault (opprette, skrive secrets, gi appen lesetilgang) | **Owner** eller **User Access Administrator** på abonnementet/ressursgruppen. Skriptet oppretter vault og ressursgruppe ved behov og tildeler deg selv *Key Vault Secrets Officer* før det skriver secrets. Bruker du en eksisterende vault, må du ha *Key Vault Secrets Officer* på den. |
 | Admin-consent for «Prosjektportalen Assistent» | **Global Administrator**, **Privileged Role Administrator** eller **Cloud Application Administrator** i Entra ID |
 | Innstillinger i Prosjektportalen | Eier av porteføljeområdet (hub-siten) |
 | Arbeidsstasjon | PowerShell 7 + modulene `Az.Accounts`, `Az.KeyVault`, `Az.Resources` |
@@ -80,7 +79,8 @@ gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som 
 4. Skriver secretene `apiKey`, `apiBase`, `modelName` (og `apiKeyImages`, `apiBaseImages`, `modelNameImages`) til
    din Key Vault. Finnes ikke vaulten, opprettes den (standardnavn `pp365-<tenant>-kv`, ressursgruppe
    `rg-prosjektportalen` – opprettes også ved behov). Oppgi `-KeyVaultName` for å bruke en eksisterende.
-5. Gir «Prosjektportalen Assistent» rollen **Key Vault Secrets User** på vaulten.
+5. Gir deg selv **Key Vault Secrets Officer** (for å kunne skrive) og «Prosjektportalen Assistent» rollen
+   **Key Vault Secrets User** (for å kunne lese) på vaulten. RBAC-propagering kan ta noen minutter – skriptet venter.
 6. Gir appen `AllSites.FullControl` (kun nødvendig for «sett som prosjektlogo»; hopp over med `-SkipSharePointFullControl`).
 7. Skriver ut konfigurasjonen du skal lime inn i Prosjektportalen (steg 3) og informasjonen du sender oss (steg 4).
 
