@@ -25,7 +25,9 @@
 .PARAMETER HubUrl
   URL til portefoeljeomraadet (hub-siten) i Prosjektportalen, f.eks. https://kontoso.sharepoint.com/sites/pp365
 .PARAMETER KeyVaultName
-  Navn paa Key Vault (eksisterende, eller ny med -CreateKeyVault).
+  Navn paa Key Vault (eksisterende eller ny). Standard: pp365-<tenantnavn>-kv. Opprettes automatisk hvis den
+  mangler (i -ResourceGroupName, standard rg-prosjektportalen, som ogsaa opprettes ved behov). Bruk -NoCreate for aa
+  nekte opprettelse.
 .PARAMETER ChatApiBase
   Ressurs-roten til Azure AI Foundry/OpenAI, f.eks. https://<ressurs>.services.ai.azure.com (UTEN /openai/v1).
 .PARAMETER ChatApiKey
@@ -42,15 +44,15 @@
     -ImagesApiKey (Read-Host -AsSecureString "Bilde-noekkel") -ImagesDeployment gpt-image-1.5 -CustomerName "Kontoso AS"
 
 .EXAMPLE
-  ./Setup-PPAssistant.ps1 -HubUrl ... -KeyVaultName kv-ny -CreateKeyVault -ResourceGroupName rg-pp365 -Location swedencentral ... -WhatIf
+  ./Setup-PPAssistant.ps1 -HubUrl ... -ResourceGroupName rg-pp365 -Location swedencentral ... -WhatIf   # oppretter vault + RG ved behov
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
   [Parameter(Mandatory)] [ValidatePattern('^https://[^/]+\.sharepoint\.com/sites/[^/?#]+/?$')] [string] $HubUrl,
-  [Parameter(Mandatory)] [ValidatePattern('^[A-Za-z][A-Za-z0-9-]{1,22}[A-Za-z0-9]$')] [string] $KeyVaultName,
-  [switch] $CreateKeyVault,
-  [string] $ResourceGroupName,
+  [ValidatePattern('^[A-Za-z][A-Za-z0-9-]{1,22}[A-Za-z0-9]$')] [string] $KeyVaultName,   # default: pp365-<tenant>-kv
+  [string] $ResourceGroupName = 'rg-prosjektportalen',
   [string] $Location = 'norwayeast',
+  [switch] $NoCreate,                      # ikke opprett vault/ressursgruppe som mangler
   [string] $SubscriptionId,
 
   [Parameter(Mandatory)] [string] $ChatApiBase,
@@ -75,7 +77,7 @@ $ErrorActionPreference = 'Stop'
 $AssistantAppId  = 'b999a3f6-a817-41f9-a2ec-f695f59151f5'   # «Prosjektportalen Assistent» (klient)
 $ApiAppId        = '1bf9aa43-3416-493d-8709-b222cf5ac32a'   # «Prosjektportalen Assistent API»
 $ApiScope        = "api://$ApiAppId/Assistant.Access"
-$ConsentRedirect = 'https://pp365-ai-d2dge4fqc2bhbba9.norwayeast-01.azurewebsites.net/'
+$ConsentRedirect = 'https://pp365-ai-d2dge4fqc2bhbba9.norwayeast-01.azurewebsites.net/consent-done'
 $SharePointAppId = '00000003-0000-0ff1-ce00-000000000000'
 $HandoffMail     = 'setup@prosjektportalen.no'
 $Graph           = 'https://graph.microsoft.com/v1.0'
@@ -86,22 +88,25 @@ function Write-Info([string] $Text) { Write-Host "   $Text" }
 
 function Test-PPPrerequisites {
   Write-Step 'Forutsetninger'
+  $hasImages = [bool]$ImagesApiBase -or [bool]$ImagesApiKey -or [bool]$ImagesDeployment
+  if ($hasImages -and -not ($ImagesApiBase -and $ImagesApiKey -and $ImagesDeployment)) {
+    throw 'Bildemodell: -ImagesApiBase, -ImagesApiKey og -ImagesDeployment maa gis sammen (eller ingen av dem).'
+  }
   $missing = @('Az.Accounts', 'Az.KeyVault', 'Az.Resources') | Where-Object { -not (Get-Module -ListAvailable -Name $_) }
   if ($missing) {
     throw "Mangler PowerShell-moduler: $($missing -join ', '). Installer med: Install-Module $($missing -join ', ') -Scope CurrentUser"
   }
+  Write-Ok 'Parametre OK, Az-moduler installert'
+  return $hasImages
+}
+
+function Import-PPAzModules {
+  # Lastes foerst naar Azure trengs, slik at parameterfeil rapporteres foer tunge moduler.
   try {
     Import-Module Az.Accounts, Az.KeyVault, Az.Resources -ErrorAction Stop -WarningAction SilentlyContinue
   } catch {
     throw "Klarte ikke aa laste Az-modulene ($($_.Exception.Message)). Proev en ny pwsh-sesjon, eller oppdater: Update-Module Az.Accounts, Az.KeyVault, Az.Resources -Force"
   }
-  $hasImages = [bool]$ImagesApiBase -or [bool]$ImagesApiKey -or [bool]$ImagesDeployment
-  if ($hasImages -and -not ($ImagesApiBase -and $ImagesApiKey -and $ImagesDeployment)) {
-    throw 'Bildemodell: -ImagesApiBase, -ImagesApiKey og -ImagesDeployment maa gis sammen (eller ingen av dem).'
-  }
-  if ($CreateKeyVault -and -not $ResourceGroupName) { throw '-CreateKeyVault krever -ResourceGroupName.' }
-  Write-Ok 'Moduler og parametre OK'
-  return $hasImages
 }
 
 function Assert-PPApiBase([string] $Value, [string] $Name) {
@@ -207,22 +212,25 @@ function Request-PPAdminConsent([string] $Tenant) {
 }
 
 function Set-PPKeyVault {
-  Write-Step "Key Vault '$KeyVaultName'"
-  $vault = Get-AzKeyVault -VaultName $KeyVaultName -ErrorAction SilentlyContinue
+  Write-Step "Key Vault '$script:VaultName'"
+  $vault = Get-AzKeyVault -VaultName $script:VaultName -ErrorAction SilentlyContinue
   if (-not $vault) {
-    if (-not $CreateKeyVault) { throw "Key Vault '$KeyVaultName' finnes ikke. Bruk en eksisterende, eller legg til -CreateKeyVault -ResourceGroupName <rg>." }
-    if (Get-AzKeyVault -VaultName $KeyVaultName -InRemovedState -ErrorAction SilentlyContinue) {
-      throw "Navnet '$KeyVaultName' er opptatt av en slettet (soft-deleted) vault. Gjenopprett den eller velg et annet navn."
+    if ($NoCreate) { throw "Key Vault '$script:VaultName' finnes ikke, og -NoCreate er angitt." }
+    if (Get-AzKeyVault -VaultName $script:VaultName -InRemovedState -ErrorAction SilentlyContinue) {
+      throw "Navnet '$script:VaultName' er opptatt av en slettet (soft-deleted) vault. Gjenopprett den eller velg et annet navn med -KeyVaultName."
     }
     if (-not (Get-AzResourceGroup -Name $ResourceGroupName -ErrorAction SilentlyContinue)) {
-      throw "Ressursgruppen '$ResourceGroupName' finnes ikke i abonnementet '$((Get-AzContext).Subscription.Name)'. Opprett den, eller bruk -SubscriptionId/-ResourceGroupName for riktig plassering."
+      if ($PSCmdlet.ShouldProcess($ResourceGroupName, "Opprette ressursgruppe i $Location")) {
+        New-AzResourceGroup -Name $ResourceGroupName -Location $Location | Out-Null
+        Write-Ok "Ressursgruppe '$ResourceGroupName' opprettet"
+      }
     }
-    if ($PSCmdlet.ShouldProcess($KeyVaultName, "Opprette Key Vault (RBAC) i $ResourceGroupName/$Location")) {
+    if ($PSCmdlet.ShouldProcess($script:VaultName, "Opprette Key Vault (RBAC) i $ResourceGroupName/$Location")) {
       try {
-        $vault = New-AzKeyVault -Name $KeyVaultName -ResourceGroupName $ResourceGroupName -Location $Location -EnableRbacAuthorization -Sku Standard
+        $vault = New-AzKeyVault -Name $script:VaultName -ResourceGroupName $ResourceGroupName -Location $Location -EnableRbacAuthorization -Sku Standard
       } catch {
         if ($_.Exception.Message -match 'VaultAlreadyExists|already in use|is already taken') {
-          throw "Key Vault-navnet '$KeyVaultName' er opptatt (navn er globalt unike i Azure). Velg et annet navn - og husk aa oppgi det nye navnet til Prosjektportalen-teamet."
+          throw "Key Vault-navnet '$script:VaultName' er opptatt (navn er globalt unike i Azure). Velg et annet med -KeyVaultName - og oppgi det til Prosjektportalen-teamet."
         }
         throw
       }
@@ -336,6 +344,13 @@ if ($ChatDeployment -notmatch 'gpt-5') { Write-Warning "Chat-deployment '$ChatDe
 if (-not $SkipModelTest) { Test-PPChatDeployment $script:ChatBase $ChatApiKey $ChatDeployment }
 
 $tenant = Resolve-PPTenantId $HubUrl
+$script:VaultName = if ($KeyVaultName) { $KeyVaultName } else {
+  # Globalt unikt, 3-24 tegn, bokstaver/tall/bindestrek: pp365-<tenant>-kv (tenantnavn kuttes ved behov)
+  $t = ($tenant.Name -replace '[^A-Za-z0-9]', '').Substring(0, [Math]::Min(($tenant.Name -replace '[^A-Za-z0-9]', '').Length, 15))
+  "pp365-$t-kv"
+}
+Write-Info "Key Vault-navn: $script:VaultName (ressursgruppe: $ResourceGroupName, region: $Location)"
+Import-PPAzModules
 Connect-PPAzure $tenant.Id
 
 $assistantSp = if ($SkipConsent) { Get-AzADServicePrincipal -ApplicationId $AssistantAppId -ErrorAction SilentlyContinue } else { Request-PPAdminConsent $tenant.Id }
@@ -345,4 +360,4 @@ if ($vault) {
   Grant-PPKeyVaultAccess $vault $assistantSp
 }
 if (-not $SkipSharePointFullControl) { Grant-PPSharePointFullControl $assistantSp }
-Write-PPResult $tenant.Id $tenant.Name ($vault ?? @{ VaultName = $KeyVaultName }) $hasImages $assistantSp
+Write-PPResult $tenant.Id $tenant.Name ($vault ?? @{ VaultName = $script:VaultName }) $hasImages $assistantSp

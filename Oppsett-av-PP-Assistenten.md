@@ -70,10 +70,11 @@ gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som 
 
 1. Validerer endepunktet og tester chatmodellen med ett lite kall.
 2. Finner tenant-id fra hub-URL-en.
-3. Gir **admin-consent** for «Prosjektportalen Assistent» – nettleseren åpnes én gang, du godkjenner som administrator.
-   (Landingssiden etter godkjenning kan vise en feil; det er ufarlig.)
+3. Gir **admin-consent** for «Prosjektportalen Assistent» – nettleseren åpnes én gang, du godkjenner som administrator
+   og lander på en bekreftelsesside.
 4. Skriver secretene `apiKey`, `apiBase`, `modelName` (og `apiKeyImages`, `apiBaseImages`, `modelNameImages`) til
-   din Key Vault – eksisterende eller ny med `-CreateKeyVault`.
+   din Key Vault. Finnes ikke vaulten, opprettes den (standardnavn `pp365-<tenant>-kv`, ressursgruppe
+   `rg-prosjektportalen` – opprettes også ved behov). Oppgi `-KeyVaultName` for å bruke en eksisterende.
 5. Gir «Prosjektportalen Assistent» rollen **Key Vault Secrets User** på vaulten.
 6. Gir appen `AllSites.FullControl` (kun nødvendig for «sett som prosjektlogo»; hopp over med `-SkipSharePointFullControl`).
 7. Skriver ut konfigurasjonen du skal lime inn i Prosjektportalen (steg 3) og informasjonen du sender oss (steg 4).
@@ -85,7 +86,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektport
 
 ./Setup-PPAssistant.ps1 `
   -HubUrl https://<tenant>.sharepoint.com/sites/<hub> `
-  -KeyVaultName <vault-navn> `
+  -KeyVaultName <vault-navn> `              # valgfri – utelat for standardnavn
   -ChatApiBase https://<ressurs>.services.ai.azure.com `
   -ChatApiKey (Read-Host -AsSecureString "Chat-nøkkel") `
   -ChatDeployment gpt-5.6 `
@@ -95,7 +96,8 @@ Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektport
   -CustomerName "<Virksomhet>"
 ```
 
-- Skal vaulten opprettes: legg til `-CreateKeyVault -ResourceGroupName <rg> -Location swedencentral`.
+- Egen ressursgruppe/region for ny vault: `-ResourceGroupName <rg> -Location <region>`. Vil du *ikke* at skriptet
+  skal opprette noe: `-NoCreate`.
 - Uten bildemodell: dropp de tre `-Images*`-parametrene (logo-generering blir da utilgjengelig).
 - Vil du se hva skriptet kommer til å gjøre først: legg til `-WhatIf`.
 
@@ -222,10 +224,10 @@ Gjør steg 1 og 3–5 over som beskrevet. Skriptets del (steg 2) gjøres slik:
 **c) Admin-consent.** Som Entra-administrator, åpne (bytt inn din tenant-id):
 
 ```
-https://login.microsoftonline.com/<tenant-id>/adminconsent?client_id=b999a3f6-a817-41f9-a2ec-f695f59151f5&redirect_uri=https://pp365-ai-d2dge4fqc2bhbba9.norwayeast-01.azurewebsites.net/
+https://login.microsoftonline.com/<tenant-id>/adminconsent?client_id=b999a3f6-a817-41f9-a2ec-f695f59151f5&redirect_uri=https://pp365-ai-d2dge4fqc2bhbba9.norwayeast-01.azurewebsites.net/consent-done
 ```
 
-Godkjenn. `admin_consent=True` i adressefeltet etterpå betyr suksess (siden kan vise en feil – det er ufarlig).
+Godkjenn. Du lander på en side som bekrefter at godkjenningen er fullført.
 Dette gir consent til både «Prosjektportalen Assistent» og API-appens SharePoint-tilgang.
 
 ![Admin-consent](./setup-ai/media/image21.png)
