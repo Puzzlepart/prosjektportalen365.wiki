@@ -214,8 +214,18 @@ function Set-PPKeyVault {
     if (Get-AzKeyVault -VaultName $KeyVaultName -InRemovedState -ErrorAction SilentlyContinue) {
       throw "Navnet '$KeyVaultName' er opptatt av en slettet (soft-deleted) vault. Gjenopprett den eller velg et annet navn."
     }
+    if (-not (Get-AzResourceGroup -Name $ResourceGroupName -ErrorAction SilentlyContinue)) {
+      throw "Ressursgruppen '$ResourceGroupName' finnes ikke i abonnementet '$((Get-AzContext).Subscription.Name)'. Opprett den, eller bruk -SubscriptionId/-ResourceGroupName for riktig plassering."
+    }
     if ($PSCmdlet.ShouldProcess($KeyVaultName, "Opprette Key Vault (RBAC) i $ResourceGroupName/$Location")) {
-      $vault = New-AzKeyVault -Name $KeyVaultName -ResourceGroupName $ResourceGroupName -Location $Location -EnableRbacAuthorization -Sku Standard
+      try {
+        $vault = New-AzKeyVault -Name $KeyVaultName -ResourceGroupName $ResourceGroupName -Location $Location -EnableRbacAuthorization -Sku Standard
+      } catch {
+        if ($_.Exception.Message -match 'VaultAlreadyExists|already in use|is already taken') {
+          throw "Key Vault-navnet '$KeyVaultName' er opptatt (navn er globalt unike i Azure). Velg et annet navn - og husk aa oppgi det nye navnet til Prosjektportalen-teamet."
+        }
+        throw
+      }
       Write-Ok 'Opprettet'
     } else { return $null }
   } else { Write-Ok "Finnes (RBAC: $($vault.EnableRbacAuthorization))" }
