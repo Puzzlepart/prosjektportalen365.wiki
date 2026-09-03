@@ -42,8 +42,8 @@ kostnadene er beskjedne og avhenger av antall brukere og bruksmønster. Ingentin
 
 ## Steg 1: Klargjør Azure AI Foundry (modeller)
 
-Du kan bruke en eksisterende Foundry-/Azure OpenAI-ressurs, eller opprette en ny etter
-[Microsofts veiledning](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource?pivots=web-portal).
+Du kan bruke en eksisterende Foundry-ressurs, eller opprette en ny etter
+[Microsofts veiledning](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry).
 
 ![Foundry-ressurs](./setup-ai/media/image1.png)
 
@@ -55,6 +55,11 @@ Du trenger:
 | **Bildemodell** (valgfri) | Kun for generering av prosjektlogo. `gpt-image-1.x` eller `gpt-image-2`. | Sweden Central har bildemodellene; Norway East har det ikke. Bildemodellen kan ligge på en egen ressurs i en annen region. |
 
 ![Deployments](./setup-ai/media/image2.png)
+
+> **«Insufficient quota» ved deployment?** Kvote tildeles per abonnement, region og modell, og nye abonnement starter ofte
+> på null for de nyeste modellene. Prøv deployment-typen **Global Standard** (egen, større kvote), sjekk
+> **Management → Quota** i Foundry for en region med ledig kvote (Sweden Central / West Europe), velg en mindre modell i
+> samme familie (`gpt-5-mini`), eller be om kvoteøkning i Quota-bladet.
 
 Noter fra Foundry-portalen, for chat (og eventuelt bilder):
 
@@ -191,6 +196,7 @@ Uten den vises meldingen *«Applikasjonen mangler nødvendige tillatelser (AllSi
 | Skript: 403 ved skriving av secret | Du mangler *Key Vault Secrets Officer* på vaulten. | Gi deg selv rollen, vent noen minutter, kjør igjen. |
 | Skript: vault-navnet er «opptatt» | En slettet (soft-deleted) vault har samme navn. | Gjenopprett den eller velg nytt navn. |
 | Skript: `Get-AzContext` ikke gjenkjent | Az-modulene lastet ikke (versjonskonflikt). | Ny `pwsh`-sesjon, ev. `Update-Module Az.Accounts, Az.KeyVault, Az.Resources -Force`. |
+| Foundry: «Insufficient quota» ved deployment | Ingen TPM-kvote for modellen i valgt region/abonnement. | Global Standard-deployment, annen region (se Quota-bladet), mindre modell i gpt-5-familien, eller be om kvoteøkning. |
 
 ## Vedlikehold
 
