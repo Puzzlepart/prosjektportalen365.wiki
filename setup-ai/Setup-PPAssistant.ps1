@@ -227,7 +227,10 @@ function Set-PPKeyVault {
     }
     if ($PSCmdlet.ShouldProcess($script:VaultName, "Opprette Key Vault (RBAC) i $ResourceGroupName/$Location")) {
       try {
-        $vault = New-AzKeyVault -Name $script:VaultName -ResourceGroupName $ResourceGroupName -Location $Location -EnableRbacAuthorization -Sku Standard
+        # Az.KeyVault >= 6 bruker RBAC som standard og har fjernet -EnableRbacAuthorization; eldre versjoner trenger flagget.
+        $kvParams = @{ Name = $script:VaultName; ResourceGroupName = $ResourceGroupName; Location = $Location; Sku = 'Standard' }
+        if ((Get-Command New-AzKeyVault).Parameters.ContainsKey('EnableRbacAuthorization')) { $kvParams.EnableRbacAuthorization = $true }
+        $vault = New-AzKeyVault @kvParams
       } catch {
         if ($_.Exception.Message -match 'VaultAlreadyExists|already in use|is already taken') {
           throw "Key Vault-navnet '$script:VaultName' er opptatt (navn er globalt unike i Azure). Velg et annet med -KeyVaultName - og oppgi det til Prosjektportalen-teamet."
