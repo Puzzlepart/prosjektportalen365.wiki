@@ -1,214 +1,246 @@
 # Oppsett av PP Assistenten
 
-Fra versjon 1.11 av Prosjektportalen er det mulig å ta i bruk
-Prosjektportalen Assistent som er drevet av kunstig intelligens. Ved
-installasjon eller oppgradering til 1.11 er Assistenten som standard
-avslått. Dette har bakgrunn i to viktige poenger
+Fra versjon 1.11 av Prosjektportalen kan du ta i bruk **Prosjektportalen Assistenten** – en KI-assistent som er
+integrert i Prosjektportalen. Assistenten er **avslått som standard** ved installasjon og oppgradering, og slås på
+per porteføljeområde etter oppsettet under.
 
-- Det kreves noen manuelle steg i virksomhetens eget Azure-miljø for å
-  sette opp Assistenten. Disse stegene kan ikke gjøres som en del av
-  installasjonen uten videre.
+Assistenten driftes av Prosjektportalen-teamet. Du trenger ikke hoste noe selv – men du **tar med dine egne
+KI-modeller og din egen Key Vault** (nye eller eksisterende). Et PowerShell-skript gjør Azure- og Entra-delen for deg;
+resten er to innstillinger i Prosjektportalen og én e-post til oss.
 
-- Assistenten er fortsatt «eksperimentell», og selv om den har noen
-  interessante bruksområder har den fortsatt noe ustabilitet og noen
-  svakheter som ikke gjør den egnet for eksponering til alle brukere i
-  et produksjonsmiljø
+## Slik henger det sammen
 
-Denne guiden beskriver fremgangsmåten for å sette opp Assistenten i en
-Prosjektportalen-installasjon. Noen av stegene krever en god del
-rettigheter for å gjennomføre, det betyr at de må gjennomføres av noen
-med mulighet til å godkjenne appregistreringer i Azure og sette opp og
-gi tilgang til Azure-ressurser. I mange organisasjoner vil dette være en
-global administrator eller applikasjonsforvalter i Microsoft 365, eller
-noen med eier-tilgang på virksomhetens Azure Subscription(s).
+![Arkitektur](./setup-ai/media/image22.png)
 
-![image](https://github.com/user-attachments/assets/b225acba-8b8d-44f1-b6be-b3ad3ff73278)
+- Assistenten vises i Prosjektportalen (footer) og kjører i en ramme fra Prosjektportalen-teamets webapp.
+- Alle kall til Prosjektportalen-teamets API autentiseres med **den påloggede brukerens** Entra-token. Alt som hentes fra
+  SharePoint, hentes med brukerens egne rettigheter – assistenten gir ingen ekstra tilgang.
+- KI-konfigurasjonen (endepunkt, nøkler, modellnavn) ligger i **din** Key Vault. API-et leser den som appen
+  «Prosjektportalen Assistent» i din tenant – derfor må den appen få lesetilgang til vaulten.
+- KI-kallene går til **dine** Azure AI Foundry-deployments. Ingen prosjektdata lagres hos Prosjektportalen-teamet.
 
-Flere av elementene vi setter opp i denne guiden må tilhøre en
-ressursgruppe («Resource group») -- vi anbefaler å sette opp en egen
-ressursgruppe for Prosjektportalen. Hva man kaller de ulike ressursene
-og ressursgruppene i de ulike stegene spiller ingen rolle. Noen
-foretrekker å benytte en navnekonvensjon for ressurser som settes opp i
-Azure, et tiltak vi kan stille oss bak.
+## Forutsetninger og roller
 
-NB: Oppsett av ressurser i Azure og bruk av disse vil utløse noen
-kostnader. Vår erfaring er at disse kostnadene er svært beskjedne, men
-avhengig av antall brukere og bruksmønstre kan det være verdt å følge
-med på. Virksomheten må selv etablere en Azure Subscription og sette opp
-en betalingsmetode før stegene i denne guiden kan gjennomføres.
+| Steg | Hvem / rolle |
+| --- | --- |
+| Azure AI Foundry-ressurs med modell-deployments | Eier av Azure-abonnement (opprett, eller bruk eksisterende) |
+| Key Vault: skrive secrets | **Key Vault Secrets Officer** på vaulten (RBAC) – eller Contributor på ressursgruppen hvis vaulten skal opprettes |
+| Key Vault: gi appen lesetilgang | **Owner** eller **User Access Administrator** på vaulten |
+| Admin-consent for «Prosjektportalen Assistent» | **Global Administrator**, **Privileged Role Administrator** eller **Cloud Application Administrator** i Entra ID |
+| Innstillinger i Prosjektportalen | Eier av porteføljeområdet (hub-siten) |
+| Arbeidsstasjon | PowerShell 7 + modulene `Az.Accounts`, `Az.KeyVault`, `Az.Resources` |
 
-Denne guiden gjennomgår følgende steg
+Ofte er dette to personer: én med Azure/Entra-rettigheter (kjører skriptet) og én Prosjektportalen-eier (limer inn
+konfigurasjonen). Skriptet kan kjøres av begge i fellesskap.
 
-1.  Oppsett av Azure OpenAI Service
+## Kostnader
 
-2.  Deployment av modeller
+Du betaler for eget forbruk i Azure AI Foundry (tokens/bilder) og for Key Vault (ubetydelig). Erfaringen er at
+kostnadene er beskjedne og avhenger av antall brukere og bruksmønster. Ingenting hostes av deg utover dette.
 
-3.  Oppsett av Key Vault for lagring av API-informasjon
+---
 
-4.  Oppsett av nøkler i Key Vault
+## Steg 1: Klargjør Azure AI Foundry (modeller)
 
-5.  Konfigurasjon av PP Assistenten i Prosjektportalen
+Du kan bruke en eksisterende Foundry-/Azure OpenAI-ressurs, eller opprette en ny etter
+[Microsofts veiledning](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource?pivots=web-portal).
 
-6.  Godkjenning av PP Assistent appen
+![Foundry-ressurs](./setup-ai/media/image1.png)
 
-7.  Gi tilgang til at PP Assistent appen kan lese fra keyvault
+Du trenger:
 
-8.  Verifisering
+| | Krav | Anbefaling |
+| --- | --- | --- |
+| **Chatmodell** (påkrevd) | Deployment i **gpt-5-familien**. Deployment-navnet må inneholde `gpt-5` for at filvedlegg (PDF) skal virke i assistenten. | f.eks. `gpt-5.6` |
+| **Bildemodell** (valgfri) | Kun for generering av prosjektlogo. `gpt-image-1.x` eller `gpt-image-2`. | Sweden Central har bildemodellene; Norway East har det ikke. Bildemodellen kan ligge på en egen ressurs i en annen region. |
 
-## Steg 1: Oppsett av Azure OpenAI
+![Deployments](./setup-ai/media/image2.png)
 
-Microsoft har en god guide som går gjennom oppsettet steg for steg, og
-dette er fremgangsmåten vi anbefaler. Det er ikke noe spesielt ved
-oppsett av dette for Prosjektportalen, så dersom din virksomhet allerede
-har en Azure OpenAI tjeneste satt opp fra før kan denne gjerne brukes.
-Guiden finner man her: [How-to: Create and deploy an Azure OpenAI
-Service resource - Azure OpenAI \| Microsoft
-Learn](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource?pivots=web-portal)
+Noter fra Foundry-portalen, for chat (og eventuelt bilder):
 
-NB: Ulike modeller er tilgjengelige i ulike regioner. Dersom man velger
-Norge som region så er (per 1. mai 2025) ingen tekst-til-bilde
-genereringsmodeller tilgjengelig. Vi anbefaler å sette opp Azure OpenAI
-tjenesten i region Sverige eller Nord-Europa av denne grunn.
-Tilgjengelige generative modeller vil variere fra region til region, og
-vi har også sett dette endre seg over tid.
+- **Endepunkt-roten** – f.eks. `https://<ressurs>.services.ai.azure.com` eller `https://<ressurs>.openai.azure.com`.
+  **Ikke** ta med `/openai/v1`, `deployments` eller `api-version` – skriptet avviser det.
+- **API-nøkkelen**
+- **Deployment-navnet**
 
-Når tjenesten er ferdig deployet bør det se ut som noe lignende dette.
-For å gå videre med steg 2, se pilene i rødt.
+## Steg 2: Kjør oppsettsskriptet
 
-<img src="./setup-ai/media/image1.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
+Skriptet [`Setup-PPAssistant.ps1`](https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1)
+gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som avviker, og skriver aldri ut nøkler):
 
-## Steg 2: Deployment av modeller
+1. Validerer endepunktet og tester chatmodellen med ett lite kall.
+2. Finner tenant-id fra hub-URL-en.
+3. Gir **admin-consent** for «Prosjektportalen Assistent» – nettleseren åpnes én gang, du godkjenner som administrator.
+   (Landingssiden etter godkjenning kan vise en feil; det er ufarlig.)
+4. Skriver secretene `apiKey`, `apiBase`, `modelName` (og `apiKeyImages`, `apiBaseImages`, `modelNameImages`) til
+   din Key Vault – eksisterende eller ny med `-CreateKeyVault`.
+5. Gir «Prosjektportalen Assistent» rollen **Key Vault Secrets User** på vaulten.
+6. Gir appen `AllSites.FullControl` (kun nødvendig for «sett som prosjektlogo»; hopp over med `-SkipSharePointFullControl`).
+7. Skriver ut konfigurasjonen du skal lime inn i Prosjektportalen (steg 3) og informasjonen du sender oss (steg 4).
 
-Deployment av modeller foregår i selve Azure OpenAI tjenesten, og
-portalen for å konfigurere dette heter «Azure AI Foundry portal». Gå til
-Foundry portal.
+Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`):
 
-I Foundry portal velger du «Deployments» i venstremenyen. Da vil du få
-opp en oversikt over deployments, og dersom du satte opp en nye instans
-så er det ingen deployments der. Velg deploy model, og gjør dette to
-ganger:
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
 
-1.  Opprett en deployment model for «chat completion". Det er mange
-    ulike å velge på, og ingen er mer riktig eller feil. Modellene har
-    litt ulike kvaliteter, hastighet og pris. Du kan for eksempel velge
-    «gpt-4o»
+./Setup-PPAssistant.ps1 `
+  -HubUrl https://<tenant>.sharepoint.com/sites/<hub> `
+  -KeyVaultName <vault-navn> `
+  -ChatApiBase https://<ressurs>.services.ai.azure.com `
+  -ChatApiKey (Read-Host -AsSecureString "Chat-nøkkel") `
+  -ChatDeployment gpt-5.6 `
+  -ImagesApiBase https://<bilderessurs>.services.ai.azure.com `
+  -ImagesApiKey (Read-Host -AsSecureString "Bilde-nøkkel") `
+  -ImagesDeployment gpt-image-1.5 `
+  -CustomerName "<Virksomhet>"
+```
 
-2.  Opprett en deployment for «text to image». Her er det ikke så mange
-    å velge på. Du kan for eksempel velge «dall-e3».
+- Skal vaulten opprettes: legg til `-CreateKeyVault -ResourceGroupName <rg> -Location swedencentral`.
+- Uten bildemodell: dropp de tre `-Images*`-parametrene (logo-generering blir da utilgjengelig).
+- Vil du se hva skriptet kommer til å gjøre først: legg til `-WhatIf`.
 
-Etter at du er ferdig vil du se dine modeller i oversikten. Dette
-skjermbildet viser flere modeller satt opp:
+![Skriptets oppsummering](./setup-ai/media/image20.png)
 
-<img src="./setup-ai/media/image2.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
+Kan du ikke kjøre skriptet? Se [Vedlegg: manuelt oppsett](#vedlegg-manuelt-oppsett-uten-skript).
 
-## Steg 3: Oppsett av key vault
+## Steg 3: Legg inn konfigurasjonen i Prosjektportalen
 
-Oppsett av en egen key vault er nødvendig, for her vil vi lagre
-informasjon om hvordan vi kan koble oss til model deploymentene fra
-stegene over. Det er beste praksis å ikke lagre API-informasjon
-inkludert API-nøkler i klartekst, selv om det selvsagt ville vært
-enklere.
+Gjøres per porteføljeområde, av en eier av hub-siten.
 
-Følgende skjermbilder illustrerer hvordan man setter opp en key vault.
-Navnet på keyvaulten skal du referere til i et senere steg. Ellers må
-man ikke gjøre noe spesielt med innstillingene, du kan la alt stå på
-standardinnstillinger for assistenten sin del.
+1. Gå til Prosjektportalen-konfigurasjonen → **Globale innstillinger**.
 
-<img src="./setup-ai/media/image3.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, Font KI-generert innhold kan være feil." width="600"/>
-<img src="./setup-ai/media/image4.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
-<img src="./setup-ai/media/image5.png" alt="Et bilde som inneholder tekst, skjermbilde, Font, nummer KI-generert innhold kan være feil." width="600"/>
-<img src="./setup-ai/media/image6.png" alt="Et bilde som inneholder tekst, skjermbilde, dokument, Font KI-generert innhold kan være feil." width="600"/>
+   ![Globale innstillinger](./setup-ai/media/image10.png)
 
-## Steg 4: Oppsett av nøkler i keyvault
+2. Under kategorien **Assistent**, rediger **«Konfigurasjonsoppsett for assistenten»** og lim inn JSON-en fra skriptet:
 
-Dette steget er noe tungvint, men svært nødvendig. Nå skal
-API-informasjonen fra model deployments lagres i keyvaulten som nettopp
-ble satt opp. Først åpner du et vindu med informasjon om deploymenten,
-som bør se ut omtrent som på følgende skjermbilde.
+   ```json
+   {
+     "TenantId": "<din tenant-id>",
+     "ApiScope": "api://1bf9aa43-3416-493d-8709-b222cf5ac32a/Assistant.Access"
+   }
+   ```
 
-<img src="./setup-ai/media/image7.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Multimedieprogramvare KI-generert innhold kan være feil." width="600"/>
+   Har du allerede andre nøkler der (f.eks. `PortfolioAccessGroups`), behold dem og legg til `TenantId` og `ApiScope`.
+   Feltet `KeyVaultName` fra eldre oppsett kan stå, men brukes ikke lenger.
 
-Deretter åpner du keyvaulten du nettopp har opprettet, naviger til
-Objects 🡪 Secrets. Der skal du velge «Generate/Import». Du kan nå fylle
-inn keyen «apiBase» og angi URL til apibase, f.eks.
-«https://minkommunedeployment.openai..azure.com». Slik fortsetter du for
-alle nødvendige nøkler.
+   ![AssistantConfig](./setup-ai/media/image12.png)
 
-<img src="./setup-ai/media/image8.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
+3. Sett **«Ta i bruk Prosjektportalen assistenten»** til `1`.
 
-Når du er ferdig med å sette opp alle nøkler ser det omtrent ut som
-dette.
+   ![UseAssistant](./setup-ai/media/image11.png)
 
-<img src="./setup-ai/media/image9.png" alt="Et bilde som inneholder tekst, skjermbilde, nummer, programvare KI-generert innhold kan være feil." width="600"/>
+> Innstillingene caches i nettleseren. Vent noen minutter eller tøm nettleserens applikasjonsbuffer før du tester.
 
-## Steg 5: Konfigurasjon av PP Assistenten i Prosjektportalen
+## Steg 4: Send informasjon til Prosjektportalen-teamet
 
-Følgende steg utføres i porteføljeområdet til
-Prosjektportalen-installasjonen. Aktivering av PP Assistenten gjøres
-derfor per porteføljeområde.
+Prosjektportalen-teamet må registrere tenanten din før assistenten svarer (til da får brukerne meldingen
+`tenant_not_onboarded`). Send blokken skriptet skrev ut til **setup@prosjektportalen.no** med emne
+**`Assistent: <Virksomhet>`**. Den inneholder:
 
-Gå til konfigurasjon av Prosjektportalen, og velg Globale
-innstillinger.
+- virksomhetsnavn
+- tenant-id og tenantnavn (`<tenant>.onmicrosoft.com`)
+- hub-URL
+- navn på Key Vault
+- om bildemodell er satt opp
 
-<img src="./setup-ai/media/image10.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
-<img src="./setup-ai/media/image11.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
+Du får bekreftelse på e-post når registreringen er gjort.
 
-Under kategorien Assistent, rediger elementet «Konfigurasjonsoppsett for
-assistenten». Der skal du angi en verdi som inneholder TenantId og
-KeyVaultName. TenantId finner du i Azure, f.eks. ved å gå til Microsoft
-Entra Id. KeyVaultName får du fra Steg 2 i denne guiden.
+## Steg 5: Verifiser
 
-<img src="./setup-ai/media/image12.png" alt="Et bilde som inneholder tekst, Font, skjermbilde KI-generert innhold kan være feil." width="600"/>
+1. Åpne et **prosjektområde** i Prosjektportalen (assistenten er laget for prosjekter, ikke porteføljeområdet).
+2. Trykk på Assistent-knappen i footeren. Første gang kommer et innloggingsvindu – tillat popup for
+   `sharepoint.com` hvis nettleseren blokkerer det.
+3. Kjør en KI-handling, f.eks. analyse av statusrapport. Versjonsinformasjonen i assistenten viser modellnavnet.
+4. Har du bildemodell: generer et logoforslag.
 
-Etter at du har oppdatert konfigurasjonen og satt «Ta i bruk
-Prosjektportalen assistenten» til «1» må du enten vente en stund, eller
-fjerne/resette application cache i browser, da disse innstillingene er
-cachet i browser en periode.
+![Verifisering](./setup-ai/media/image19.png)
 
-## Steg 6: Godkjenning av PP Assistent appen
+## Tilgangsstyring i Prosjektportalen
 
-Etter at du har angitt innstillingene vil det dukke opp en
-«Assistent-knapp» i fotmenyen. Ved å trykke på den åpnes det et
-popup-vindu (pass på at det ikke blir blokkert i browseren!). Her må du
-samtykke til at Prosjektportalen Assistent kan redigere elementer i alle
-nettstedssamlinger. NB: Appen ber om delegerte rettigheter, altså
-utføres alle operasjoner basert på tilgangene til brukeren som er logget
-inn.
+| Innstilling (Globale innstillinger) | Betydning |
+| --- | --- |
+| `UseAssistant` («Ta i bruk Prosjektportalen assistenten») | `1` viser Assistent-knappen. |
+| `RequireAssistantAccess` | `1` begrenser assistenten til brukere med tilgang. |
+| `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tillatelsen *Assistentbrukere*) eller `both`. |
+| `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Standard: `["Porteføljeadministratorer"]`. |
 
-<img src="./setup-ai/media/image13.png" alt="Et bilde som inneholder tekst, Font, line, skjermbilde KI-generert innhold kan være feil." width="600"/>
-<img src="./setup-ai/media/image14.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, datamaskin KI-generert innhold kan være feil." width="600"/>
-<img src="./setup-ai/media/image15.png" alt="Et bilde som inneholder tekst, skjermbilde, Font KI-generert innhold kan være feil." width="600"/>
+## Valgfritt: sette prosjektlogo (AllSites.FullControl)
 
-## Steg 7: Gi PP Assistenten tilgang på key vaulten
+Assistenten kan generere logoforslag og sette valgt logo på prosjektområdet. Det siste krever at appen
+«Prosjektportalen Assistent» har den delegerte SharePoint-tillatelsen `AllSites.FullControl` (fortsatt begrenset av
+brukerens egne rettigheter). Skriptet gir denne som standard; kjør med `-SkipSharePointFullControl` for å la være.
+Uten den vises meldingen *«Applikasjonen mangler nødvendige tillatelser (AllSites.FullControl) for å angi prosjektlogo»*
+– resten av assistenten virker som normalt.
 
-I Azure, gå til Enterprise applications og søk opp Prosjektportalen
-Assistent som nå skal være tilgjengelig etter at du utførte forrige
-steg. Merk deg Object ID til appen.
+## Feilsøking
 
-<img src="./setup-ai/media/image16.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Nettside KI-generert innhold kan være feil." width="600"/>
+| Melding | Sannsynlig årsak | Løsning |
+| --- | --- | --- |
+| `tenant_not_onboarded` | Prosjektportalen-teamet har ikke registrert tenanten ennå (eller feil tenant-id). | Fullfør steg 4 og vent på bekreftelse. |
+| `tenant_disabled` | Registreringen er deaktivert. | Kontakt setup@prosjektportalen.no. |
+| `ai_configuration_incomplete` | En av de seks secretene mangler – **eller** API-et får ikke lest vaulten i det hele tatt: manglende rolletildeling, RBAC-propagering (opptil ~10 min), vault med nettverksbegrensning, feil vault-navn sendt til oss, eller slettet vault. | Kjør skriptet igjen. Sjekk at «Prosjektportalen Assistent» har *Key Vault Secrets User* på vaulten. Vent 10 min. Sjekk vaultens nettverksinnstillinger. Bekreft vault-navnet i steg 4. |
+| `ApiScope mangler i assistent-konfigurasjonen` | AssistantConfig mangler `ApiScope` (eldre oppsett). | Legg inn JSON-en fra steg 3 og tøm nettleserbufferen. |
+| `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. | Kjør skriptet igjen med `-ForceConsent`, eller åpne consent-lenken skriptet skriver ut. |
+| `AADSTS50194` | `TenantId` i AssistantConfig stemmer ikke med tenanten. | Rett `TenantId` (skriptet skriver ut riktig verdi). |
+| `missing_bearer_token` / `invalid_token` | Ikke pålogget, popup blokkert, eller feil `TenantId`. | Tillat popup, last siden på nytt, sjekk `TenantId`. |
+| «Applikasjonen mangler nødvendige tillatelser (AllSites.FullControl) …» | Valgfri tillatelse for logo ikke gitt. | Kjør skriptet uten `-SkipSharePointFullControl`, eller lev med begrensningen. |
+| Assistent-knappen vises ikke | `UseAssistant` ≠ `1`, buffer i nettleser, eller tilgangsstyring slår inn. | Sjekk innstillingene over; tøm buffer; sjekk gruppemedlemskap/rolle. |
+| Skript: `Chat-deploymenten svarte ikke (401/404)` | Feil nøkkel (401) eller feil deployment-navn/endepunkt (404). | Kontroller verdiene fra steg 1. |
+| Skript: 403 ved skriving av secret | Du mangler *Key Vault Secrets Officer* på vaulten. | Gi deg selv rollen, vent noen minutter, kjør igjen. |
+| Skript: vault-navnet er «opptatt» | En slettet (soft-deleted) vault har samme navn. | Gjenopprett den eller velg nytt navn. |
+| Skript: `Get-AzContext` ikke gjenkjent | Az-modulene lastet ikke (versjonskonflikt). | Ny `pwsh`-sesjon, ev. `Update-Module Az.Accounts, Az.KeyVault, Az.Resources -Force`. |
 
-Naviger til Permissions, og velg «Grant admin consent for organization»
-(den blå knappen).
+## Vedlikehold
 
-<img src="./setup-ai/media/image17.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, nummer KI-generert innhold kan være feil." width="600"/>
+- **Rotere nøkkel / bytte modell:** kjør skriptet igjen med nye verdier – det oppdaterer kun det som er endret.
+- **Slå av assistenten:** sett `UseAssistant` til `0`.
+- **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
+  enterprise-appen «Prosjektportalen Assistent» i Entra ID.
 
-Ta en kopi av Object ID til appen. Naviger deg deretter til Key Vaulten
-som du har satt opp tidligere. For å gi tilgang på key vaulten må man ha
-rollen Key Vault User Administrator. Velg «Add role assignment» og velg
-rollen «Key Vault Secrets User». Velg «select members» og bruk Object ID
-til Prosjektportalen Assistent for å søke opp appen. Da ser det ut
-omtrent som dette.
+## Vedlegg: manuelt oppsett uten skript
 
-<img src="./setup-ai/media/image18.png" alt="Et bilde som inneholder tekst, skjermbilde, Font, nummer KI-generert innhold kan være feil." width="600"/>
+<details>
+<summary>Vis stegene</summary>
 
-## Steg 8: Verifisering
+Gjør steg 1 og 3–5 over som beskrevet. Skriptets del (steg 2) gjøres slik:
 
-Vi er nå gjennom alle stegene for å ta i bruk Prosjektportalen
-Assistenten. For å verifisere at alt fungerer kan du trykke på
-assistent-knappen og se at du får opp kommandoene i sidepanelet slik som
-dette.
+**a) Key Vault.** Opprett (eller bruk) en Key Vault med RBAC-tilgangsmodell. Noter navnet.
 
-<img src="./setup-ai/media/image19.png" alt="Et bilde som inneholder tekst, skjermbilde, programvare, Dataikon KI-generert innhold kan være feil." width="600"/>
+![Key Vault](./setup-ai/media/image3.png)
 
-NB: Assistenten er utviklet først og fremst for å fungere i et prosjekt
-og ikke på porteføljeområdet, så det er der du bør teste den.
+**b) Secrets.** Legg inn disse secretene (navnene må være eksakt slik):
+
+| Navn | Verdi |
+| --- | --- |
+| `apiBase` | Endepunkt-roten, f.eks. `https://<ressurs>.services.ai.azure.com` (uten `/openai/v1`) |
+| `apiKey` | API-nøkkelen |
+| `modelName` | Deployment-navnet for chatmodellen |
+| `apiBaseImages`, `apiKeyImages`, `modelNameImages` | Tilsvarende for bildemodellen (valgfritt) |
+
+![Secret](./setup-ai/media/image8.png) ![Secret-liste](./setup-ai/media/image9.png)
+
+**c) Admin-consent.** Som Entra-administrator, åpne (bytt inn din tenant-id):
+
+```
+https://login.microsoftonline.com/<tenant-id>/adminconsent?client_id=b999a3f6-a817-41f9-a2ec-f695f59151f5&redirect_uri=https://pp365-ai-d2dge4fqc2bhbba9.norwayeast-01.azurewebsites.net/
+```
+
+Godkjenn. `admin_consent=True` i adressefeltet etterpå betyr suksess (siden kan vise en feil – det er ufarlig).
+Dette gir consent til både «Prosjektportalen Assistent» og API-appens SharePoint-tilgang.
+
+![Admin-consent](./setup-ai/media/image21.png)
+
+Tenant-id finner du i Entra ID → Overview, eller via `https://login.microsoftonline.com/<tenant>.onmicrosoft.com/v2.0/.well-known/openid-configuration` (`issuer`-feltet).
+
+**d) Lesetilgang til vaulten.** Entra ID → Enterprise applications → **Prosjektportalen Assistent** → noter *Object ID*.
+Key Vault → Access control (IAM) → Add role assignment → **Key Vault Secrets User** → velg appen via Object ID.
+
+![Enterprise app](./setup-ai/media/image16.png) ![Rolletildeling](./setup-ai/media/image18.png)
+
+**e) (Valgfritt) AllSites.FullControl** for «sett som prosjektlogo»: gis som en delegert tillatelse på appen
+«Prosjektportalen Assistent» mot *Office 365 SharePoint Online* med tenant-omfattende consent. Enklest via skriptet;
+manuelt via Graph (`oauth2PermissionGrants`) eller be Prosjektportalen-teamet om bistand.
+
+**f) Send informasjon til Prosjektportalen-teamet** (steg 4) med tenant-id, tenantnavn, hub-URL, vault-navn og virksomhetsnavn.
+
+</details>
