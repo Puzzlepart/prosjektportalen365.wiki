@@ -246,15 +246,48 @@ function Set-PPKeyVault {
   return $vault
 }
 
+function Grant-PPSelfSecretsOfficer($Vault) {
+  # RBAC-vaults gir INGEN dataplan-tilgang som standard - heller ikke til den som opprettet den.
+  if (-not $Vault.EnableRbacAuthorization) { return }
+  $ctx = Get-AzContext
+  $me = $null
+  try {
+    $me = if ($ctx.Account.Type -eq 'User') { (Get-AzADUser -SignedIn -ErrorAction Stop).Id }
+          else { (Get-AzADServicePrincipal -ApplicationId $ctx.Account.Id -ErrorAction Stop).Id }
+  } catch { Write-Warning "Fant ikke egen identitet ($($_.Exception.Message)) - hopper over selvtildeling."; return }
+  if (-not $me) { return }
+  $has = Get-AzRoleAssignment -ObjectId $me -Scope $Vault.ResourceId -RoleDefinitionName 'Key Vault Secrets Officer' -ErrorAction SilentlyContinue
+  if ($has) { return }
+  if ($PSCmdlet.ShouldProcess($Vault.VaultName, 'Tildele Key Vault Secrets Officer til deg selv (for aa skrive secrets)')) {
+    try {
+      New-AzRoleAssignment -ObjectId $me -Scope $Vault.ResourceId -RoleDefinitionName 'Key Vault Secrets Officer' | Out-Null
+      Write-Ok 'Key Vault Secrets Officer: tildelt deg selv (RBAC-propagering kan ta noen minutter - skriptet venter)'
+      $script:SelfRoleJustAssigned = $true
+    } catch {
+      Write-Warning "Kunne ikke tildele deg selv Key Vault Secrets Officer ($($_.Exception.Message)). Krever Owner/User Access Administrator paa vaulten."
+    }
+  }
+}
+
 function Set-PPSecret($Vault, [string] $Name, [string] $Value) {
   $current = Get-AzKeyVaultSecret -VaultName $Vault.VaultName -Name $Name -AsPlainText -ErrorAction SilentlyContinue
   if ($current -eq $Value) { Write-Info "$Name : uendret"; return }
-  if ($PSCmdlet.ShouldProcess("$($Vault.VaultName)/$Name", 'Skrive secret')) {
+  if (-not $PSCmdlet.ShouldProcess("$($Vault.VaultName)/$Name", 'Skrive secret')) { return }
+  $attempt = 0
+  while ($true) {
     try {
       Set-AzKeyVaultSecret -VaultName $Vault.VaultName -Name $Name -SecretValue (ConvertTo-SecureString $Value -AsPlainText -Force) | Out-Null
       Write-Ok "$Name : $(if ($null -eq $current) { 'opprettet' } else { 'oppdatert' })"
+      return
     } catch {
-      if ($_.Exception.Message -match 'Forbidden|403') { throw "Ingen skrivetilgang til vaulten. Gi deg selv rollen 'Key Vault Secrets Officer' paa '$($Vault.VaultName)', vent noen minutter og kjoer igjen." }
+      $isForbidden = $_.Exception.Message -match 'Forbidden|403'
+      if ($isForbidden -and $attempt -lt 8) {
+        $attempt++
+        if ($attempt -eq 1) { Write-Info 'Venter paa at Key Vault-rollen skal propagere ...' }
+        Start-Sleep -Seconds 15
+        continue
+      }
+      if ($isForbidden) { throw "Ingen skrivetilgang til vaulten etter venting. Gi deg selv rollen 'Key Vault Secrets Officer' paa '$($Vault.VaultName)' og kjoer igjen." }
       throw
     }
   }
@@ -262,6 +295,7 @@ function Set-PPSecret($Vault, [string] $Name, [string] $Value) {
 
 function Set-PPKeyVaultSecrets($Vault, [bool] $HasImages) {
   Write-Step 'Secrets'
+  Grant-PPSelfSecretsOfficer $Vault
   Set-PPSecret $Vault 'apiBase'   $script:ChatBase
   Set-PPSecret $Vault 'apiKey'    ([System.Net.NetworkCredential]::new('', $ChatApiKey).Password)
   Set-PPSecret $Vault 'modelName' $ChatDeployment
