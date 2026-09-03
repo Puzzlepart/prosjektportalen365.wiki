@@ -191,7 +191,7 @@ function Request-PPAdminConsent([string] $Tenant) {
   if ($ok -and -not $ForceConsent) { Write-Ok 'Consent finnes allerede for begge apper'; return $assistantSp }
 
   $url = "https://login.microsoftonline.com/$Tenant/adminconsent?client_id=$AssistantAppId&redirect_uri=$ConsentRedirect"
-  Write-Info 'Godkjenn som administrator i nettleseren (landingssiden etter godkjenning kan vise en feil - det er ufarlig):'
+  Write-Info 'Godkjenn som administrator i nettleseren. Etter godkjenning vises en bekreftelsesside:'
   Write-Host "   $url" -ForegroundColor Yellow
   if (-not $PSCmdlet.ShouldProcess($Tenant, 'Aapne admin-consent i nettleser og vente paa godkjenning')) { return $assistantSp }
   Start-Process $url
@@ -216,7 +216,7 @@ function Set-PPKeyVault {
   $vault = Get-AzKeyVault -VaultName $script:VaultName -ErrorAction SilentlyContinue
   if (-not $vault) {
     if ($NoCreate) { throw "Key Vault '$script:VaultName' finnes ikke, og -NoCreate er angitt." }
-    if (Get-AzKeyVault -VaultName $script:VaultName -InRemovedState -ErrorAction SilentlyContinue) {
+    if (Get-AzKeyVault -VaultName $script:VaultName -Location $Location -InRemovedState -ErrorAction SilentlyContinue) {
       throw "Navnet '$script:VaultName' er opptatt av en slettet (soft-deleted) vault. Gjenopprett den eller velg et annet navn med -KeyVaultName."
     }
     if (-not (Get-AzResourceGroup -Name $ResourceGroupName -ErrorAction SilentlyContinue)) {
