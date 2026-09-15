@@ -290,13 +290,8 @@ Assistenten kan generere logoforslag og sette valgt logo på prosjektområdet. *
 **Å sette** logoen krever at appen «Prosjektportalen Assistent» har den delegerte SharePoint-tillatelsen
 `AllSites.FullControl`.
 
-Den deles **ikke ut som standard**, og det er et bevisst valg: `AllSites.FullControl` gjelder alle områder i tenanten,
-og er den bredeste delegerte SharePoint-tillatelsen som finnes. Vi mener den er for vid å gi automatisk for én
-funksjon. `AllSites.Manage` ville vært et bedre nivå, men den dekker kun lister og biblioteker – å endre logoen er en
-egenskap på selve nettstedet, og krever `ManageWeb`, som bare `FullControl` gir.
-
-Tillatelsen er fortsatt **delegert**: assistenten får aldri mer tilgang enn den påloggede brukeren selv har, og bare
-områdeeiere kan faktisk endre logoen.
+Den deles **ikke ut som standard** – dere velger selv om dere vil ha den. Tillatelsen er **delegert**: assistenten
+får aldri mer tilgang enn den påloggede brukeren selv har, og bare områdeeiere kan endre logoen.
 
 Vil dere ha funksjonen:
 
