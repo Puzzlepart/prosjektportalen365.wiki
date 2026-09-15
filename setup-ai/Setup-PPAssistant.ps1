@@ -5,17 +5,21 @@
   admin-consent og ferdig konfigurasjon til Prosjektportalen.
 
 .DESCRIPTION
-  Kilde: https://github.com/Puzzlepart/prosjektportalen365-assistent (scripts/Setup-PPAssistant.ps1). Versjon 1.0.
+  Kilde: https://github.com/Puzzlepart/prosjektportalen365-assistent (scripts/Setup-PPAssistant.ps1). Versjon 1.1.
   Publisert kopi: https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1
 
   Prosjektportalen Assistenten driftes av Prosjektportalen-teamet. Du tar med deg egne Azure AI Foundry-
   modeller (BYO) og egen Key Vault (eksisterende eller ny). Skriptet:
     1. validerer Foundry-endepunktet og tester chat-deploymenten (ett lite kall)
     2. finner tenant-id fra hub-URL-en (via <navn>.onmicrosoft.com - aldri e-postdomenet)
-    3. gir admin-consent for «Prosjektportalen Assistent» (aapner nettleseren ved behov)
+    3. gir admin-consent for «Prosjektportalen Assistent» (aapner nettleseren ved behov). Samme godkjenning
+       dekker API-appens SharePoint-tilgang og Graph-tillatelsen Tasks.Read (Planner-oppgaver i prosjektet);
+       mangler Tasks.Read-grantet hos en tidligere onboardet tenant, ber skriptet om consent paa nytt
     4. skriver secretene apiKey/apiBase/modelName (+ *Images) til Key Vault - kun ved endring
     5. gir assistent-appen rollen Key Vault Secrets User paa vaulten
-    6. (valgfritt) gir assistent-appen AllSites.FullControl - kreves kun for «sett som prosjektlogo»
+    6. rapporterer SharePoint-tilgangen. «Sett som prosjektlogo» krever AllSites.FullControl, som
+       IKKE deles ut som standard - bruk -GrantSharePointFullControl om dere vil ha funksjonen.
+       Det er det eneste delegerte scopet som gir ManageWeb; AllSites.Manage dekker bare lister.
     7. skriver ut AssistantConfig-JSON du limer inn i «Globale innstillinger», og informasjonen
        Prosjektportalen-teamet trenger for aa registrere tenanten din.
 
@@ -67,6 +71,14 @@ param(
   [string] $CustomerName,
   [switch] $SkipConsent,
   [switch] $ForceConsent,
+  # AllSites.FullControl er OPT-IN. Uten denne bryteren gir skriptet ingen SharePoint-tilgang
+  # utover det consenten allerede dekker, og «sett som prosjektlogo» er utilgjengelig. Se
+  # SIKKERHETSGJENNOMGANG.md F4: FullControl er det eneste delegerte scopet som gir ManageWeb,
+  # og det er for bredt til aa dele ut som standard for én funksjon.
+  [switch] $GrantSharePointFullControl,
+  # Utgaatt: aa hoppe over er naa standard. Beholdt slik at eksisterende onboarding-skript ikke
+  # feiler paa en ukjent parameter. Settes den, vinner den over -GrantSharePointFullControl.
+  [Alias('SkipSharePointManage')]
   [switch] $SkipSharePointFullControl,
   [switch] $SkipModelTest
 )
@@ -79,6 +91,7 @@ $ApiAppId        = '1bf9aa43-3416-493d-8709-b222cf5ac32a'   # «Prosjektportalen
 $ApiScope        = "api://$ApiAppId/Assistant.Access"
 $ConsentRedirect = 'https://pp365-ai-d2dge4fqc2bhbba9.norwayeast-01.azurewebsites.net/consent-done'
 $SharePointAppId = '00000003-0000-0ff1-ce00-000000000000'
+$GraphAppId      = '00000003-0000-0000-c000-000000000000'   # Microsoft Graph (Tasks.Read for Planner-oppgaver)
 $HandoffMail     = 'setup@prosjektportalen.no'
 $Graph           = 'https://graph.microsoft.com/v1.0'
 
@@ -106,6 +119,15 @@ function Import-PPAzModules {
     Import-Module Az.Accounts, Az.KeyVault, Az.Resources -ErrorAction Stop -WarningAction SilentlyContinue
   } catch {
     throw "Klarte ikke aa laste Az-modulene ($($_.Exception.Message)). Proev en ny pwsh-sesjon, eller oppdater: Update-Module Az.Accounts, Az.KeyVault, Az.Resources -Force"
+  }
+
+  # `Import-Module -ErrorAction Stop` fanger ikke alt. Er en modul installert, men har en
+  # oedelagt avhengighet, kommer feilen som en ikke-terminerende assembly-lastefeil - og
+  # skriptet ville ellers fortsatt helt til en forvirrende «Get-AzContext finnes ikke».
+  foreach ($c in 'Get-AzContext', 'Get-AzADServicePrincipal', 'Invoke-AzRestMethod', 'Get-AzKeyVault') {
+    if (-not (Get-Command $c -ErrorAction SilentlyContinue)) {
+      throw "Az-modulene ser installerte ut, men $c finnes ikke - installasjonen er sannsynligvis oedelagt. Proev: Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Force -Scope CurrentUser"
+    }
   }
 }
 
@@ -151,6 +173,12 @@ function Resolve-PPTenantId([string] $Url) {
 
 function Connect-PPAzure([string] $Tenant) {
   Write-Step 'Logger inn i Azure'
+  # Innlogging skal skje ogsaa under -WhatIf. `Connect-AzAccount` støtter selv ShouldProcess,
+  # saa uten dette ble innloggingen bare simulert - og skriptet leste videre paa en gammel
+  # kontekst mot en annen tenant og avbrøt. AA logge inn endrer ingenting i tenanten; det er
+  # forutsetningen for i det hele tatt aa kunne lese status. Vi nuller preferansen i funksjonens
+  # eget scope framfor aa sende -WhatIf:$false, som ville feilet om cmdleten manglet parameteren.
+  $WhatIfPreference = $false
   $ctx = Get-AzContext -ErrorAction SilentlyContinue
   if (-not $ctx -or $ctx.Tenant.Id -ne $Tenant -or ($SubscriptionId -and $ctx.Subscription.Id -ne $SubscriptionId)) {
     $p = @{ Tenant = $Tenant }; if ($SubscriptionId) { $p.Subscription = $SubscriptionId }
@@ -162,6 +190,10 @@ function Connect-PPAzure([string] $Tenant) {
 }
 
 function Invoke-PPGraph([string] $Method, [string] $Uri, $Body) {
+  # Samme grunn som i Connect-PPAzure: alle skrivende kall er allerede gated av ShouldProcess
+  # hos kalleren, saa det eneste som når hit under -WhatIf er GET-ene statusrapporten bygger
+  # på. Uten dette ville -WhatIf ikke fått lest noe, og rapporten meldt «MANGLER» paa alt.
+  $WhatIfPreference = $false
   $p = @{ Method = $Method; Uri = $Uri }
   if ($Body) { $p.Payload = ($Body | ConvertTo-Json -Depth 5) }
   $r = Invoke-AzRestMethod @p
@@ -178,17 +210,23 @@ function Request-PPAdminConsent([string] $Tenant) {
   $assistantSp = Get-AzADServicePrincipal -ApplicationId $AssistantAppId -ErrorAction SilentlyContinue
   $apiSp       = Get-AzADServicePrincipal -ApplicationId $ApiAppId -ErrorAction SilentlyContinue
   $spSp        = Get-AzADServicePrincipal -ApplicationId $SharePointAppId
+  $graphSp     = Get-AzADServicePrincipal -ApplicationId $GraphAppId
 
+  # Tre grants maa finnes: klient -> API (Assistant.Access), API -> SharePoint (OBO) og
+  # API -> Graph med Tasks.Read (Planner-oppgaver, lagt til 2026-09-09). Det siste mangler hos
+  # tenanter som ble onboardet foer det, og fanges her saa de faar re-consent i stedet for «alt ok».
   $ok = $false
   if ($assistantSp -and $apiSp) {
     $clientGrants = Get-PPGrants $assistantSp.Id
     $apiGrants    = Get-PPGrants $apiSp.Id
     $hasScope = $clientGrants | Where-Object { $_.resourceId -eq $apiSp.Id -and ($_.scope -split ' ') -contains 'Assistant.Access' }
     $hasObo   = $apiGrants    | Where-Object { $_.resourceId -eq $spSp.Id }
-    $ok = [bool]$hasScope -and [bool]$hasObo
+    $hasGraph = $apiGrants    | Where-Object { $_.resourceId -eq $graphSp.Id -and ($_.scope -split ' ') -contains 'Tasks.Read' }
+    $ok = [bool]$hasScope -and [bool]$hasObo -and [bool]$hasGraph
+    if ($hasScope -and $hasObo -and -not $hasGraph) { Write-Info 'Consent finnes, men mangler Graph Tasks.Read (Planner-oppgaver) - ber om godkjenning paa nytt.' }
   }
 
-  if ($ok -and -not $ForceConsent) { Write-Ok 'Consent finnes allerede for begge apper'; return $assistantSp }
+  if ($ok -and -not $ForceConsent) { Write-Ok 'Consent finnes allerede for begge apper (inkl. Tasks.Read)'; return $assistantSp }
 
   $url = "https://login.microsoftonline.com/$Tenant/adminconsent?client_id=$AssistantAppId&redirect_uri=$ConsentRedirect"
   Write-Info 'Godkjenn som administrator i nettleseren. Etter godkjenning vises en bekreftelsesside:'
@@ -202,9 +240,11 @@ function Request-PPAdminConsent([string] $Tenant) {
     $assistantSp = Get-AzADServicePrincipal -ApplicationId $AssistantAppId -ErrorAction SilentlyContinue
     $apiSp       = Get-AzADServicePrincipal -ApplicationId $ApiAppId -ErrorAction SilentlyContinue
     if ($assistantSp -and $apiSp) {
+      $apiGrants = Get-PPGrants $apiSp.Id
       $hasScope = Get-PPGrants $assistantSp.Id | Where-Object { $_.resourceId -eq $apiSp.Id -and ($_.scope -split ' ') -contains 'Assistant.Access' }
-      $hasObo   = Get-PPGrants $apiSp.Id | Where-Object { $_.resourceId -eq $spSp.Id }
-      if ($hasScope -and $hasObo) { Write-Ok 'Consent registrert'; return $assistantSp }
+      $hasObo   = $apiGrants | Where-Object { $_.resourceId -eq $spSp.Id }
+      $hasGraph = $apiGrants | Where-Object { $_.resourceId -eq $graphSp.Id -and ($_.scope -split ' ') -contains 'Tasks.Read' }
+      if ($hasScope -and $hasObo -and $hasGraph) { Write-Ok 'Consent registrert'; return $assistantSp }
     }
     Write-Host '   venter paa consent ...'
   } while ((Get-Date) -lt $deadline)
@@ -329,16 +369,41 @@ function Grant-PPKeyVaultAccess($Vault, $AssistantSp) {
   }
 }
 
+# «Sett som prosjektlogo» skriver SiteLogoUrl via `web.update()`. Det er en WEB-egenskap, ikke en
+# liste, og krever ManageWeb. Av de delegerte SharePoint-scopene er det bare AllSites.FullControl
+# som gir ManageWeb: AllSites.Manage dekker ifoelge SharePoint selv «document libraries and lists».
+# Verifisert 2026-09-14 i puzzlepart - med Write + Manage gir `web.update()` 403 E_ACCESSDENIED.
+#
+# Det betyr at nedgraderingen SIKKERHETSGJENNOMGANG.md F4 foreslaar ikke er gratis: den koster
+# logo-funksjonen. Vi ber derfor fortsatt om FullControl, og avveiningen ligger som en aapen
+# beslutning i F4. Nedgrader ikke dette til Manage uten aa fjerne funksjonen samtidig.
 function Grant-PPSharePointFullControl($AssistantSp) {
   Write-Step 'Valgfritt: AllSites.FullControl (for «sett som prosjektlogo»)'
   if (-not $AssistantSp) { Write-Warning 'Hopper over - assistent-appen finnes ikke ennaa.'; return }
   try {
     $spSp = Get-AzADServicePrincipal -ApplicationId $SharePointAppId
     $grant = Get-PPGrants $AssistantSp.Id | Where-Object { $_.resourceId -eq $spSp.Id } | Select-Object -First 1
-    if ($grant -and (($grant.scope -split ' ') -contains 'AllSites.FullControl')) { Write-Ok 'AllSites.FullControl: finnes'; return }
+    # @(...) rundt HELE if-en. Uten den enumereres output-stroemmen ved tilordning, og en
+    # ettelements liste kollapser til en String - da blir `+` strengkonkatenering framfor
+    # array-append. Det skrev 'AllSites.WriteAllSites.FullControl' til en tenant.
+    $existing = @(if ($grant) { ($grant.scope -split ' ') | Where-Object { $_ } })
+
+    if ($existing -contains 'AllSites.FullControl') { Write-Ok 'AllSites.FullControl: finnes'; return }
     if (-not $PSCmdlet.ShouldProcess($AssistantSp.DisplayName, 'Gi AllSites.FullControl (AllPrincipals)')) { return }
+
     if ($grant) {
-      $scopes = (($grant.scope -split ' ') + 'AllSites.FullControl' | Where-Object { $_ } | Select-Object -Unique) -join ' '
+      # @(...) rundt lista: uten den ville ETT element blitt pakket ut til en skalar streng, og
+      # `+` blitt strengkonkatenering framfor array-append - det skrev en gang den ugyldige
+      # scopen 'AllSites.WriteAllSites.Manage' til en tenant.
+      $want = @($existing + 'AllSites.FullControl') | Where-Object { $_ } | Select-Object -Unique
+      # Valider mot scopene SharePoint faktisk publiserer. En ren formsjekk fanger ikke en
+      # sammenskrevet verdi som 'AllSites.WriteAllSites.FullControl', for den er ETT element.
+      $published = (Invoke-PPGraph GET "$Graph/servicePrincipals/$($spSp.Id)?`$select=oauth2PermissionScopes").oauth2PermissionScopes.value
+      $unknown = @($want | Where-Object { $_ -notin $published })
+      if ($unknown.Count -gt 0) {
+        throw "Ukjent SharePoint-scope: $($unknown -join ', '). Avbryter uten aa endre noe."
+      }
+      $scopes = $want -join ' '
       Invoke-PPGraph PATCH "$Graph/oauth2PermissionGrants/$($grant.id)" @{ scope = $scopes } | Out-Null
     } else {
       Invoke-PPGraph POST "$Graph/oauth2PermissionGrants" @{ clientId = $AssistantSp.Id; consentType = 'AllPrincipals'; resourceId = $spSp.Id; scope = 'AllSites.FullControl' } | Out-Null
@@ -347,6 +412,31 @@ function Grant-PPSharePointFullControl($AssistantSp) {
   } catch {
     Write-Warning "Kunne ikke gi AllSites.FullControl automatisk ($($_.Exception.Message)). Uten den virker alt unntatt «sett som prosjektlogo». Kan gjoeres senere av en Global Administrator."
   }
+}
+
+# Standardveien: rapporter hva appen har, endre ingenting. «Sett som prosjektlogo» krever
+# AllSites.FullControl, og den deles bare ut naar noen ber om det med -GrantSharePointFullControl.
+function Show-PPSharePointScopeStatus($AssistantSp) {
+  Write-Step 'SharePoint-tilgang for «sett som prosjektlogo»'
+  if (-not $AssistantSp) { return }
+  try {
+    $spSp = Get-AzADServicePrincipal -ApplicationId $SharePointAppId
+    $grant = Get-PPGrants $AssistantSp.Id | Where-Object { $_.resourceId -eq $spSp.Id } | Select-Object -First 1
+    # @(...) rundt HELE if-en. Uten den enumereres output-stroemmen ved tilordning, og en
+    # ettelements liste kollapser til en String - da blir `+` strengkonkatenering framfor
+    # array-append. Det skrev 'AllSites.WriteAllSites.FullControl' til en tenant.
+    $existing = @(if ($grant) { ($grant.scope -split ' ') | Where-Object { $_ } })
+    Write-Info "Naavaerende scope: $(if ($existing) { $existing -join ' ' } else { '(ingen)' })"
+    if ($existing -contains 'AllSites.FullControl') {
+      Write-Ok '«Sett som prosjektlogo» er tilgjengelig.'
+      return
+    }
+  } catch {
+    Write-Info "Kunne ikke lese naavaerende scope ($($_.Exception.Message))."
+  }
+  Write-Info '«Sett som prosjektlogo» er ikke aktivert. Alt annet i assistenten virker.'
+  Write-Info 'Vil du ha den: kjoer paa nytt med -GrantSharePointFullControl. Merk at FullControl er'
+  Write-Info 'tenant-bredt og gjelder som den innloggede brukeren - se SIKKERHETSGJENNOMGANG.md F4.'
 }
 
 function Write-PPResult($Tenant, [string] $TenantName, $Vault, [bool] $HasImages, $AssistantSp) {
@@ -396,5 +486,9 @@ if ($vault) {
   Set-PPKeyVaultSecrets $vault $hasImages
   Grant-PPKeyVaultAccess $vault $assistantSp
 }
-if (-not $SkipSharePointFullControl) { Grant-PPSharePointFullControl $assistantSp }
+if ($GrantSharePointFullControl -and -not $SkipSharePointFullControl) {
+  Grant-PPSharePointFullControl $assistantSp
+} else {
+  Show-PPSharePointScopeStatus $assistantSp
+}
 Write-PPResult $tenant.Id $tenant.Name ($vault ?? @{ VaultName = $script:VaultName }) $hasImages $assistantSp
