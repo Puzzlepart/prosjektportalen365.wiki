@@ -269,6 +269,7 @@ Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å 
 | `RequireAssistantAccess` | `1` begrenser assistenten til brukere med tilgang. |
 | `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tillatelsen *Assistentbrukere*) eller `both`. |
 | `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Standard: `["Porteføljeadministratorer"]`. |
+| `DisabledOperations` (i AssistantConfig) | Operasjoner som skjules for alle, i begge scope, f.eks. `["ProjectLogo", "PortfolioEarlyWarning"]`. Tom eller manglende = alt på. Nøklene står i [vedlegget](#vedlegg-operasjonsnøkler-for-disabledoperations). |
 
 ## Allerede satt opp fra før?
 
@@ -343,6 +344,44 @@ Angrer dere: `-RemoveSharePointFullControl`.
 - **Slå av assistenten:** sett `UseAssistant` til `0`.
 - **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
   enterprise-appen «Prosjektportalen Assistent» i Entra ID.
+
+## Vedlegg: operasjonsnøkler for DisabledOperations
+
+Hver operasjon i assistenten har et teknisk navn. Fører du navnet opp i `DisabledOperations` i AssistantConfig,
+forsvinner operasjonen fra menyen for alle brukere — uavhengig av hvem som har tilgang til assistenten. Store og
+små bokstaver spiller ingen rolle. En feilstavet nøkkel ignoreres og varsles i nettleserens konsoll.
+
+```json
+{
+  "TenantId": "…",
+  "ApiScope": "…",
+  "DisabledOperations": ["ProjectLogo", "ShareExperience", "PortfolioEarlyWarning"]
+}
+```
+
+| Nøkkel | Operasjon | Vises |
+| --- | --- | --- |
+| `ListContent` | Opprett listeinnhold | Prosjekt og portefølje |
+| `ProjectLogo` | Foreslå logo for prosjektet | Prosjekt |
+| `ProjectStatus` | Oppsummer prosjektstatus | Prosjekt |
+| `ProjectIndicators` | Prosjektindikatorer | Prosjekt |
+| `ProjectAsk` | Spør om prosjektet | Prosjekt |
+| `PhaseTransition` | Forbered faseovergang | Prosjekt |
+| `FinalReport` | Lag sluttrapport | Prosjekt |
+| `ProjectExperiences` | Finn relevante erfaringer | Prosjekt |
+| `ShareExperience` | Del erfaring | Prosjekt |
+| `PortfolioProjects` | Vis prosjektportefølje | Portefølje |
+| `PortfolioSummary` | Lag styringsrapport | Portefølje |
+| `PortfolioEarlyWarning` | Tidligvarsel | Portefølje |
+| `PortfolioReportingFollowUp` | Rapporteringsoppfølging | Portefølje |
+| `PortfolioPhaseGates` | Faseoverganger | Portefølje |
+| `PortfolioDataQuality` | Datakvalitet i porteføljen | Portefølje |
+| `PortfolioAsk` | Spør porteføljen | Portefølje |
+| `IdeaPrioritization` | Prioritering av idéer | Portefølje |
+| `IdeaGeneration` | Opprett idéer fra dokument | Portefølje |
+
+Vil dere la én portefølje prøve før resten, er dette mekanismen: hver Prosjektportalen-installasjon har sin egen
+AssistantConfig.
 
 ## Vedlegg: manuelt oppsett uten skript
 
