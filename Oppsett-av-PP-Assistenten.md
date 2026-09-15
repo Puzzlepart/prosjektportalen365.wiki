@@ -1,8 +1,21 @@
 # Oppsett av PP Assistenten
 
+> ### Kom du hit fra meldingen «virksomheten deres er ikke registrert»?
+>
+> Da er ingenting ødelagt. Assistenten ble oppdatert til **versjon 2.0** 15. september 2026, og hver virksomhet må
+> registreres én gang før KI-handlingene virker. Resten av Prosjektportalen er upåvirket.
+>
+> Jobben tar under en halvtime og krever en Microsoft 365-administrator. Start på
+> [Forutsetninger og roller](#forutsetninger-og-roller), og ta gjerne kontakt med
+> **setup@prosjektportalen.no** – vi blir med på Teams mens det gjøres.
+
 Fra versjon 1.11 av Prosjektportalen kan du ta i bruk **Prosjektportalen Assistenten** – en KI-assistent som er
 integrert i Prosjektportalen. Assistenten er **avslått som standard** ved installasjon og oppgradering, og slås på
 per porteføljeområde etter oppsettet under.
+
+**Nytt i 2.0:** hvert API-kall autentiseres nå med den påloggede brukerens egen Entra-pålogging, i stedet for en delt
+nøkkel. Det er en sikkerhetsforbedring, men den forutsetter at virksomheten registreres hos Prosjektportalen-teamet
+(steg 4). Var assistenten satt opp før 2.0, se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
 
 Assistenten driftes av Prosjektportalen-teamet. Du trenger ikke hoste noe selv – men du **tar med dine egne
 KI-modeller og din egen Key Vault** (nye eller eksisterende). Et PowerShell-skript gjør Azure- og Entra-delen for deg;
@@ -69,25 +82,31 @@ Noter fra Foundry-portalen, for chat (og eventuelt bilder):
 
 ## Steg 2: Kjør oppsettsskriptet
 
-Skriptet [`Setup-PPAssistant.ps1`](https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1)
+Skriptet [`Setup-PPAssistant.ps1`](https://github.com/Puzzlepart/prosjektportalen365/blob/main/Install/Scripts/Setup-PPAssistant.ps1)
 gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som avviker, og skriver aldri ut nøkler):
 
 1. Validerer endepunktet og tester chatmodellen med ett lite kall.
 2. Finner tenant-id fra hub-URL-en.
 3. Gir **admin-consent** for «Prosjektportalen Assistent» – nettleseren åpnes én gang, du godkjenner som administrator
-   og lander på en bekreftelsesside.
+   og lander på en bekreftelsesside. Samme godkjenning dekker API-appens SharePoint-tilgang og Microsoft Graph
+   `Tasks.Read`, som brukes til å vise Planner-oppgaver i prosjektet.
 4. Skriver secretene `apiKey`, `apiBase`, `modelName` (og `apiKeyImages`, `apiBaseImages`, `modelNameImages`) til
    din Key Vault. Finnes ikke vaulten, opprettes den (standardnavn `pp365-<tenant>-kv`, ressursgruppe
    `rg-prosjektportalen` – opprettes også ved behov). Oppgi `-KeyVaultName` for å bruke en eksisterende.
 5. Gir deg selv **Key Vault Secrets Officer** (for å kunne skrive) og «Prosjektportalen Assistent» rollen
    **Key Vault Secrets User** (for å kunne lese) på vaulten. RBAC-propagering kan ta noen minutter – skriptet venter.
-6. Gir appen `AllSites.FullControl` (kun nødvendig for «sett som prosjektlogo»; hopp over med `-SkipSharePointFullControl`).
+6. Rapporterer hvilken SharePoint-tillatelse appen har. `AllSites.FullControl` – som kun trengs for
+   «sett som prosjektlogo» – deles **ikke** ut automatisk; be om den med `-GrantSharePointFullControl`
+   (se [Valgfritt: sette prosjektlogo](#valgfritt-sette-prosjektlogo-allsitesfullcontrol)).
+
+Utelater du AI-parametrene, gjør skriptet **kun** punkt 3 og 6. Det er modusen for en virksomhet som allerede er
+satt opp – se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
 7. Skriver ut konfigurasjonen du skal lime inn i Prosjektportalen (steg 3) og informasjonen du sender oss (steg 4).
 
 Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`):
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen365/main/Install/Scripts/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
 
 ./Setup-PPAssistant.ps1 `
   -HubUrl https://<tenant>.sharepoint.com/sites/<hub> `
@@ -175,26 +194,70 @@ Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å 
 | `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tillatelsen *Assistentbrukere*) eller `both`. |
 | `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Standard: `["Porteføljeadministratorer"]`. |
 
+## Allerede satt opp fra før?
+
+Var assistenten i bruk før 2.0, mangler du sannsynligvis bare to ting: registreringen hos oss (steg 4) og en fornyet
+admin-consent. Du trenger **ikke** sette opp Key Vault og modeller på nytt.
+
+Kjør samme skript som over, men **uten** AI-parametrene. Da hopper det over Key Vault, secrets og modelltest, og gjør
+kun godkjenninger og tilgangsomfang:
+
+```powershell
+# Se hva som mangler, uten å endre noe
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -WhatIf
+
+# Kjør for ekte
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub>
+```
+
+Skriptet skriver ut hvilken modus det kjører i, kontrollerer de tre godkjenningene – klientapp → API,
+API → SharePoint, og API → Graph `Tasks.Read` – og åpner consent-siden bare hvis noe mangler.
+
+Tenanter som ble satt opp før september 2026 mangler typisk `Tasks.Read`. Da svarer Planner-oppgaver
+`consent_required` mens alt annet virker.
+
+Er ikke virksomheten registrert hos oss ennå, gjør [steg 4](#steg-4-send-informasjon-til-prosjektportalen-teamet).
+
 ## Valgfritt: sette prosjektlogo (AllSites.FullControl)
 
-Assistenten kan generere logoforslag og sette valgt logo på prosjektområdet. Det siste krever at appen
-«Prosjektportalen Assistent» har den delegerte SharePoint-tillatelsen `AllSites.FullControl` (fortsatt begrenset av
-brukerens egne rettigheter). Skriptet gir denne som standard; kjør med `-SkipSharePointFullControl` for å la være.
-Uten den vises meldingen *«Applikasjonen mangler nødvendige tillatelser (AllSites.FullControl) for å angi prosjektlogo»*
-– resten av assistenten virker som normalt.
+Assistenten kan generere logoforslag og sette valgt logo på prosjektområdet. **Å generere** forslag virker alltid.
+**Å sette** logoen krever at appen «Prosjektportalen Assistent» har den delegerte SharePoint-tillatelsen
+`AllSites.FullControl`.
+
+Den deles **ikke ut som standard**, og det er et bevisst valg: `AllSites.FullControl` gjelder alle områder i tenanten,
+og er den bredeste delegerte SharePoint-tillatelsen som finnes. Vi mener den er for vid å gi automatisk for én
+funksjon. `AllSites.Manage` ville vært et bedre nivå, men den dekker kun lister og biblioteker – å endre logoen er en
+egenskap på selve nettstedet, og krever `ManageWeb`, som bare `FullControl` gir.
+
+Tillatelsen er fortsatt **delegert**: assistenten får aldri mer tilgang enn den påloggede brukeren selv har, og bare
+områdeeiere kan faktisk endre logoen.
+
+Vil dere ha funksjonen:
+
+```powershell
+# ved førstegangsoppsett
+./Setup-PPAssistant.ps1 ... -GrantSharePointFullControl
+
+# eller senere, uten AI-parametrene – da røres verken Key Vault eller secrets
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -GrantSharePointFullControl
+```
+
+Uten den er knappen «Angi logo for prosjektet» deaktivert, med en forklaring i assistenten. Resten virker som normalt.
+Angrer dere: `-RemoveSharePointFullControl`.
 
 ## Feilsøking
 
 | Melding | Sannsynlig årsak | Løsning |
 | --- | --- | --- |
-| `tenant_not_onboarded` | Prosjektportalen-teamet har ikke registrert tenanten ennå (eller feil tenant-id). | Fullfør steg 4 og vent på bekreftelse. |
+| «Virksomheten deres er ikke registrert …» / `tenant_not_onboarded` | Prosjektportalen-teamet har ikke registrert tenanten ennå (eller feil tenant-id). Dette er den vanligste meldingen etter oppgraderingen til 2.0. | Fullfør steg 4 og vent på bekreftelse. Er dere allerede satt opp fra før, se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før). |
 | `tenant_disabled` | Registreringen er deaktivert. | Kontakt setup@prosjektportalen.no. |
 | `ai_configuration_incomplete` | En av de seks secretene mangler – **eller** API-et får ikke lest vaulten i det hele tatt: manglende rolletildeling, RBAC-propagering (opptil ~10 min), vault med nettverksbegrensning, feil vault-navn sendt til oss, eller slettet vault. | Kjør skriptet igjen. Sjekk at «Prosjektportalen Assistent» har *Key Vault Secrets User* på vaulten. Vent 10 min. Sjekk vaultens nettverksinnstillinger. Bekreft vault-navnet i steg 4. |
 | `ApiScope mangler i assistent-konfigurasjonen` | AssistantConfig mangler `ApiScope` (eldre oppsett). | Legg inn JSON-en fra steg 3 og tøm nettleserbufferen. |
-| `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. | Kjør skriptet igjen med `-ForceConsent`, eller åpne consent-lenken skriptet skriver ut. |
+| `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. Gjelder ofte kun Planner-oppgaver: tenanter satt opp før september 2026 mangler Graph `Tasks.Read`, og da virker alt annet. | Kjør skriptet uten AI-parametrene, eller med `-ForceConsent`. |
 | `AADSTS50194` | `TenantId` i AssistantConfig stemmer ikke med tenanten. | Rett `TenantId` (skriptet skriver ut riktig verdi). |
 | `missing_bearer_token` / `invalid_token` | Ikke pålogget, popup blokkert, eller feil `TenantId`. | Tillat popup, last siden på nytt, sjekk `TenantId`. |
-| «Applikasjonen mangler nødvendige tillatelser (AllSites.FullControl) …» | Valgfri tillatelse for logo ikke gitt. | Kjør skriptet uten `-SkipSharePointFullControl`, eller lev med begrensningen. |
+| «Å sette logoen krever tillatelsen `AllSites.FullControl` …» | Tillatelsen er av som standard i 2.0. | Kjør med `-GrantSharePointFullControl`, eller lev med begrensningen – resten virker. |
+| «Vi finner ikke rettigheten Behandle nettsted …» | Appen har `AllSites.FullControl`, men du er ikke eier av prosjektområdet. | Be en områdeeier sette logoen, eller om å bli lagt til som eier. |
 | Assistent-knappen vises ikke | `UseAssistant` ≠ `1`, buffer i nettleser, eller tilgangsstyring slår inn. | Sjekk innstillingene over; tøm buffer; sjekk gruppemedlemskap/rolle. |
 | Skript: `Chat-deploymenten svarte ikke (401/404)` | Feil nøkkel (401) eller feil deployment-navn/endepunkt (404). | Kontroller verdiene fra steg 1. |
 | Skript: 403 ved skriving av secret | Du mangler *Key Vault Secrets Officer* på vaulten. | Gi deg selv rollen, vent noen minutter, kjør igjen. |
@@ -204,7 +267,8 @@ Uten den vises meldingen *«Applikasjonen mangler nødvendige tillatelser (AllSi
 
 ## Vedlikehold
 
-- **Rotere nøkkel / bytte modell:** kjør skriptet igjen med nye verdier – det oppdaterer kun det som er endret.
+- **Rotere nøkkel / bytte modell:** kjør oppsettsskriptet igjen med nye verdier – det oppdaterer kun det som er endret.
+- **Fornye godkjenninger:** kjør skriptet uten AI-parametrene – da røres verken Key Vault eller secrets.
 - **Slå av assistenten:** sett `UseAssistant` til `0`.
 - **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
   enterprise-appen «Prosjektportalen Assistent» i Entra ID.
@@ -248,8 +312,9 @@ Key Vault → Access control (IAM) → Add role assignment → **Key Vault Secre
 ![Enterprise app](./setup-ai/media/image16.png) ![Rolletildeling](./setup-ai/media/image18.png)
 
 **e) (Valgfritt) AllSites.FullControl** for «sett som prosjektlogo»: gis som en delegert tillatelse på appen
-«Prosjektportalen Assistent» mot *Office 365 SharePoint Online* med tenant-omfattende consent. Enklest via skriptet;
-manuelt via Graph (`oauth2PermissionGrants`) eller be Prosjektportalen-teamet om bistand.
+«Prosjektportalen Assistent» mot *Office 365 SharePoint Online* med tenant-omfattende consent. Den er av som standard –
+enklest via `-GrantSharePointFullControl` på skriptet; manuelt via Graph (`oauth2PermissionGrants`) eller be
+Prosjektportalen-teamet om bistand.
 
 **f) Send informasjon til Prosjektportalen-teamet** (steg 4) med tenant-id, tenantnavn, hub-URL, vault-navn og virksomhetsnavn.
 
