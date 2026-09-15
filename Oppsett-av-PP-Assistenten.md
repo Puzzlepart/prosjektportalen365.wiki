@@ -82,7 +82,7 @@ Noter fra Foundry-portalen, for chat (og eventuelt bilder):
 
 ## Steg 2: Kjør oppsettsskriptet
 
-Skriptet [`Setup-PPAssistant.ps1`](https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1)
+Skriptet [`Setup-PPAssistant.ps1`](https://github.com/Puzzlepart/prosjektportalen365/blob/main/Install/Scripts/Setup-PPAssistant.ps1)
 gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som avviker, og skriver aldri ut nøkler):
 
 1. Validerer endepunktet og tester chatmodellen med ett lite kall.
@@ -103,7 +103,7 @@ gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som 
 Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`):
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen365/main/Install/Scripts/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
 
 ./Setup-PPAssistant.ps1 `
   -HubUrl https://<tenant>.sharepoint.com/sites/<hub> `
@@ -196,11 +196,11 @@ Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å 
 Var assistenten i bruk før 2.0, mangler du sannsynligvis bare to ting: registreringen hos oss (steg 4) og en fornyet
 admin-consent. Du trenger **ikke** kjøre hele oppsettet på nytt – Key Vault, secrets og AssistantConfig står som de er.
 
-Bruk [`Update-PPAssistantConsent.ps1`](https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Update-PPAssistantConsent.ps1).
+Bruk [`Update-PPAssistantConsent.ps1`](https://github.com/Puzzlepart/prosjektportalen365/blob/main/Install/Scripts/Update-PPAssistantConsent.ps1).
 Det rører verken Key Vault, secrets eller SharePoint-innhold:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/wiki/Puzzlepart/prosjektportalen365/setup-ai/Update-PPAssistantConsent.ps1 -OutFile Update-PPAssistantConsent.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen365/main/Install/Scripts/Update-PPAssistantConsent.ps1 -OutFile Update-PPAssistantConsent.ps1
 
 # Se status uten å endre noe
 ./Update-PPAssistantConsent.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -WhatIf
