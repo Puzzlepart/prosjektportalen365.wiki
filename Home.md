@@ -68,6 +68,7 @@
 		* [Opprett SharePoint gruppe på Porteføljeområdet](#opprett-sharepoint-gruppe-p-portefljeomrdet)
 		* [Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'](#legge-til-et-tilhrende-element-i-listen-tillatelseskonfigurasjon)
 		* [Legge til brukere i SharePoint gruppen](#legge-til-brukere-i-sharepoint-gruppen)
+* [➤ PP Assistenten](#-pp-assistenten)
 </details>
 
 
@@ -602,3 +603,16 @@ Det finnes 2 typer 'medlemmer' som kan legges til:
 [Tilbake til hovedsiden for tilpasninger](https://github.com/Puzzlepart/prosjektportalen365/wiki/Tilpasninger-i-Prosjektportalen-365)
 
 [_[Tilpasninger i Prosjektportalen](Tilpasninger-i-Prosjektportalen-365)_]
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#pp-assistenten)
+
+# ➤ PP Assistenten
+
+PP Assistenten er en KI-assistent integrert i Prosjektportalen. Den hjelper prosjektledere og porteføljeansvarlige med å få oversikt, skrive utkast og finne mønstre i egne data — direkte fra prosjekt- eller porteføljeområdet. Den lager blant annet utkast til sluttrapport etter Prosjektveiviserens mal, samler status og fasesjekkliste i ett dypdykk, forbereder faseoverganger, og svarer på spørsmål stilt med egne ord. På porteføljenivå følger den opp rapportering, varsler om prosjekter på vei feil vei og finner hull i datakvaliteten.
+
+Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Den er en opt-in-funksjon på toppen av Prosjektportalen: virksomheten tar med sine egne KI-modeller i Azure AI Foundry og sin egen Key Vault, og alt bygger på virksomhetens egne data. Assistenten opererer med **delegerte tilganger** — den ser og endrer kun det den påloggede brukeren selv har tilgang til.
+
+[_[Om PP Assistenten — hva den er og hva den kan](PP-Assistenten)_]
+
+[_[Oppsett av PP Assistenten — teknisk veiledning](Oppsett-av-PP-Assistenten)_]
