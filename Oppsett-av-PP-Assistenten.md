@@ -98,6 +98,9 @@ gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som 
 6. Rapporterer hvilken SharePoint-tillatelse appen har. `AllSites.FullControl` – som kun trengs for
    «sett som prosjektlogo» – deles **ikke** ut automatisk; be om den med `-GrantSharePointFullControl`
    (se [Valgfritt: sette prosjektlogo](#valgfritt-sette-prosjektlogo-allsitesfullcontrol)).
+
+Utelater du AI-parametrene, gjør skriptet **kun** punkt 3 og 6. Det er modusen for en virksomhet som allerede er
+satt opp – se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
 7. Skriver ut konfigurasjonen du skal lime inn i Prosjektportalen (steg 3) og informasjonen du sender oss (steg 4).
 
 Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`):
@@ -194,31 +197,24 @@ Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å 
 ## Allerede satt opp fra før?
 
 Var assistenten i bruk før 2.0, mangler du sannsynligvis bare to ting: registreringen hos oss (steg 4) og en fornyet
-admin-consent. Du trenger **ikke** kjøre hele oppsettet på nytt – Key Vault, secrets og AssistantConfig står som de er.
+admin-consent. Du trenger **ikke** sette opp Key Vault og modeller på nytt.
 
-Bruk [`Update-PPAssistantConsent.ps1`](https://github.com/Puzzlepart/prosjektportalen365/blob/main/Install/Scripts/Update-PPAssistantConsent.ps1).
-Det rører verken Key Vault, secrets eller SharePoint-innhold:
+Kjør samme skript som over, men **uten** AI-parametrene. Da hopper det over Key Vault, secrets og modelltest, og gjør
+kun godkjenninger og tilgangsomfang:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen365/main/Install/Scripts/Update-PPAssistantConsent.ps1 -OutFile Update-PPAssistantConsent.ps1
-
-# Se status uten å endre noe
-./Update-PPAssistantConsent.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -WhatIf
+# Se hva som mangler, uten å endre noe
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -WhatIf
 
 # Kjør for ekte
-./Update-PPAssistantConsent.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub>
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub>
 ```
 
-Skriptet viser status for de tre godkjenningene – klientapp → API, API → SharePoint, og API → Graph `Tasks.Read` – og
-åpner consent-siden bare hvis noe mangler. Tenanter som ble satt opp før september 2026 mangler typisk `Tasks.Read`,
-og får da `consent_required` på Planner-oppgaver mens alt annet virker.
+Skriptet skriver ut hvilken modus det kjører i, kontrollerer de tre godkjenningene – klientapp → API,
+API → SharePoint, og API → Graph `Tasks.Read` – og åpner consent-siden bare hvis noe mangler.
 
-Det rapporterer også hvilken SharePoint-tillatelse appen har, og kan slå «sett som prosjektlogo» av og på:
-
-| | |
-| --- | --- |
-| `-GrantSharePointFullControl` | Gir `AllSites.FullControl` og slår på logo-funksjonen |
-| `-RemoveSharePointFullControl` | Fjerner den igjen |
+Tenanter som ble satt opp før september 2026 mangler typisk `Tasks.Read`. Da svarer Planner-oppgaver
+`consent_required` mens alt annet virker.
 
 Er ikke virksomheten registrert hos oss ennå, gjør [steg 4](#steg-4-send-informasjon-til-prosjektportalen-teamet).
 
@@ -242,8 +238,8 @@ Vil dere ha funksjonen:
 # ved førstegangsoppsett
 ./Setup-PPAssistant.ps1 ... -GrantSharePointFullControl
 
-# eller senere, uten å kjøre hele oppsettet på nytt
-./Update-PPAssistantConsent.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -GrantSharePointFullControl
+# eller senere, uten AI-parametrene – da røres verken Key Vault eller secrets
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -GrantSharePointFullControl
 ```
 
 Uten den er knappen «Angi logo for prosjektet» deaktivert, med en forklaring i assistenten. Resten virker som normalt.
@@ -257,7 +253,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
 | `tenant_disabled` | Registreringen er deaktivert. | Kontakt setup@prosjektportalen.no. |
 | `ai_configuration_incomplete` | En av de seks secretene mangler – **eller** API-et får ikke lest vaulten i det hele tatt: manglende rolletildeling, RBAC-propagering (opptil ~10 min), vault med nettverksbegrensning, feil vault-navn sendt til oss, eller slettet vault. | Kjør skriptet igjen. Sjekk at «Prosjektportalen Assistent» har *Key Vault Secrets User* på vaulten. Vent 10 min. Sjekk vaultens nettverksinnstillinger. Bekreft vault-navnet i steg 4. |
 | `ApiScope mangler i assistent-konfigurasjonen` | AssistantConfig mangler `ApiScope` (eldre oppsett). | Legg inn JSON-en fra steg 3 og tøm nettleserbufferen. |
-| `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. Gjelder ofte kun Planner-oppgaver: tenanter satt opp før september 2026 mangler Graph `Tasks.Read`, og da virker alt annet. | Kjør `Update-PPAssistantConsent.ps1`, eller oppsettsskriptet med `-ForceConsent`. |
+| `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. Gjelder ofte kun Planner-oppgaver: tenanter satt opp før september 2026 mangler Graph `Tasks.Read`, og da virker alt annet. | Kjør skriptet uten AI-parametrene, eller med `-ForceConsent`. |
 | `AADSTS50194` | `TenantId` i AssistantConfig stemmer ikke med tenanten. | Rett `TenantId` (skriptet skriver ut riktig verdi). |
 | `missing_bearer_token` / `invalid_token` | Ikke pålogget, popup blokkert, eller feil `TenantId`. | Tillat popup, last siden på nytt, sjekk `TenantId`. |
 | «Å sette logoen krever tillatelsen `AllSites.FullControl` …» | Tillatelsen er av som standard i 2.0. | Kjør med `-GrantSharePointFullControl`, eller lev med begrensningen – resten virker. |
@@ -272,7 +268,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
 ## Vedlikehold
 
 - **Rotere nøkkel / bytte modell:** kjør oppsettsskriptet igjen med nye verdier – det oppdaterer kun det som er endret.
-- **Fornye godkjenninger:** `Update-PPAssistantConsent.ps1` – rører ikke Key Vault eller secrets.
+- **Fornye godkjenninger:** kjør skriptet uten AI-parametrene – da røres verken Key Vault eller secrets.
 - **Slå av assistenten:** sett `UseAssistant` til `0`.
 - **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
   enterprise-appen «Prosjektportalen Assistent» i Entra ID.
@@ -317,7 +313,7 @@ Key Vault → Access control (IAM) → Add role assignment → **Key Vault Secre
 
 **e) (Valgfritt) AllSites.FullControl** for «sett som prosjektlogo»: gis som en delegert tillatelse på appen
 «Prosjektportalen Assistent» mot *Office 365 SharePoint Online* med tenant-omfattende consent. Den er av som standard –
-enklest via `-GrantSharePointFullControl` på ett av skriptene; manuelt via Graph (`oauth2PermissionGrants`) eller be
+enklest via `-GrantSharePointFullControl` på skriptet; manuelt via Graph (`oauth2PermissionGrants`) eller be
 Prosjektportalen-teamet om bistand.
 
 **f) Send informasjon til Prosjektportalen-teamet** (steg 4) med tenant-id, tenantnavn, hub-URL, vault-navn og virksomhetsnavn.
