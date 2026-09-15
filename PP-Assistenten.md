@@ -92,9 +92,11 @@ Tilgangen til selve assistenten kan i tillegg begrenses til bestemte SharePoint-
 
 ## Hva det koster
 
-Ingenting fra Prosjektportalen-teamet. Virksomheten betaler for eget forbruk i Azure AI Foundry og for Key Vault (ubetydelig).
+Selve assistenten koster ingenting fra Prosjektportalen-teamet. Virksomheten betaler for eget forbruk i Azure AI Foundry og for Key Vault (ubetydelig).
 
 Merk at 2.0 har seks ganger så mange operasjoner som 1.0, så forbruket vil øke. Har dere stram kvote, ta kontakt.
+
+Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Ønsker dere at vi gjør oppsettet for dere eller bistår utover dette, er det en konsulenttjeneste vi fakturerer etter avtale — kontakt **info@prosjektportalen.no**.
 
 ## Teknisk oppsett
 

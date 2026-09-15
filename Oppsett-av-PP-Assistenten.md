@@ -5,9 +5,11 @@
 > Da er ingenting ødelagt. Assistenten ble oppdatert til **versjon 2.0** 15. september 2026, og hver virksomhet må
 > registreres én gang før KI-handlingene virker. Resten av Prosjektportalen er upåvirket.
 >
-> Jobben tar under en halvtime og krever en Microsoft 365-administrator. Start på
-> [Forutsetninger og roller](#forutsetninger-og-roller), og ta gjerne kontakt med
-> **setup@prosjektportalen.no** – vi blir med på Teams mens det gjøres.
+> Jobben tar under en halvtime og krever en Microsoft 365-administrator. Veiledningen under er alt dere trenger,
+> og selve registreringen hos oss er gratis – send opplysningene til **setup@prosjektportalen.no**.
+>
+> Vil dere at vi gjør jobben sammen med dere, er det en konsulenttjeneste vi fakturerer.
+> Kontakt **info@prosjektportalen.no** for avtale.
 
 **Prosjektportalen Assistenten** er en KI-assistent integrert i Prosjektportalen. Den er **avslått som standard**
 ved installasjon og oppgradering, og slås på per porteføljeområde etter oppsettet under.
@@ -48,6 +50,15 @@ konfigurasjonen). Skriptet kan kjøres av begge i fellesskap.
 
 Du betaler for eget forbruk i Azure AI Foundry (tokens/bilder) og for Key Vault (ubetydelig). Erfaringen er at
 kostnadene er beskjedne og avhenger av antall brukere og bruksmønster. Ingenting hostes av deg utover dette.
+
+**Bistand fra oss.** Denne veiledningen, skriptet og selve registreringen av virksomheten er gratis. Trenger dere at vi
+gjør oppsettet for dere, feilsøker i deres miljø eller bistår utover dette, er det en konsulenttjeneste vi fakturerer
+etter avtale.
+
+| Hva | Hvor |
+| --- | --- |
+| Registrering av virksomheten, og spørsmål om selve oppsettet | setup@prosjektportalen.no |
+| Avtale om bistand, priser og konsulenttimer | **info@prosjektportalen.no** |
 
 ---
 
