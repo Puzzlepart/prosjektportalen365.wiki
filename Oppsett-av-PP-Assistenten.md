@@ -224,11 +224,26 @@ Du får bekreftelse på e-post når registreringen er gjort.
 
 ## Steg 5: Verifiser
 
-1. Åpne et **prosjektområde** i Prosjektportalen (assistenten er laget for prosjekter, ikke porteføljeområdet).
+Assistenten virker både i **prosjektområder** og på **porteføljeområdet**, men tilbyr ulike operasjoner de to
+stedene. Verifiser derfor begge.
+
+**I et prosjektområde:**
+
+1. Åpne et prosjektområde i Prosjektportalen.
 2. Trykk på Assistent-knappen i footeren. Første gang kommer et innloggingsvindu – tillat popup for
    `sharepoint.com` hvis nettleseren blokkerer det.
-3. Kjør en KI-handling, f.eks. analyse av statusrapport. Versjonsinformasjonen i assistenten viser modellnavnet.
-4. Har du bildemodell: generer et logoforslag.
+3. Kjør en KI-handling, f.eks. **Oppsummer prosjektstatus**. Versjonsinformasjonen i assistenten viser modellnavnet.
+4. Har du bildemodell: generer et logoforslag under **Foreslå logo for prosjektet**.
+
+**På porteføljeområdet (hub-siten):**
+
+5. Åpne porteføljeområdet og trykk på Assistent-knappen. Du skal nå se porteføljeoperasjonene —
+   **Vis prosjektportefølje**, **Lag styringsrapport**, **Tidligvarsel**, **Spør porteføljen** med flere.
+6. Kjør **Vis prosjektportefølje**. Den henter prosjektene med siste status.
+
+> Ser du ingen porteføljeoperasjoner, er det tilgangsstyring og ikke oppsettet. De krever medlemskap i
+> **Porteføljeadministratorer** eller **Portfolio Managers** — se [Tilgangsstyring](#tilgangsstyring-i-prosjektportalen)
+> for hvordan `PortfolioAccessGroups` overstyrer det.
 
 ![Verifisering](./setup-ai/media/image19.png)
 
