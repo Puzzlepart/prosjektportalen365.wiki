@@ -123,7 +123,58 @@ Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen3
 - Egen ressursgruppe/region for ny vault: `-ResourceGroupName <rg> -Location <region>`. Vil du *ikke* at skriptet
   skal opprette noe: `-NoCreate`.
 - Uten bildemodell: dropp de tre `-Images*`-parametrene (logo-generering blir da utilgjengelig).
-- Vil du se hva skriptet kommer til å gjøre først: legg til `-WhatIf`.
+- Vil du bare se om alt er på plass, uten å endre noe: `-Preflight`.
+
+### Skriptet spør før det gjør noe
+
+Alt før bekreftelsen er lesing. Først kjøres en forhåndssjekk som samler **alle** funn i én kjøring — mangler både
+nøkkelen og en rolle, ser du begge med én gang, i stedet for å rette én ting av gangen:
+
+```
+#################### FORHAANDSSJEKK ####################
+  [OK         ] Tenant fra hub-URL - kontoso.onmicrosoft.com (8b7dc686-...)
+  [OK         ] Azure-innlogging - anne@kontoso.no i riktig tenant
+  [ADVARSEL   ] Chat-deployment - 'gpt-4o' inneholder ikke «gpt-5»
+               Fiks: Filvedlegg (PDF) i assistenten blir utilgjengelig.
+  [MANGLER    ] Chatmodellen svarer - 401 fra endepunktet
+               Fiks: Kontroller endepunkt, nøkkel og deployment-navn i Azure AI Foundry.
+
+  1 mangler, 1 advarsler, 2 ok
+```
+
+Deretter en oppsummering med de **oppløste** verdiene — ikke det du skrev, men det skriptet faktisk fant:
+
+```
+#################### OPPSUMMERING ####################
+
+  Modus:                FULLT OPPSETT (Key Vault, secrets, godkjenninger)
+
+  Koblet til:
+    Hub-URL:            https://kontoso.sharepoint.com/sites/pp365
+    Entra-tenant:       kontoso.onmicrosoft.com (8b7dc686-...)
+    Innlogget som:      anne@kontoso.no
+    Abonnement:         Kontoso Produksjon (9f2c...-e41a)
+
+  Naavaerende tilstand:
+    Admin-consent:      appen finnes ikke i tenanten ennaa (foerstegangsoppsett)
+    SharePoint-scope:   (ingen)
+
+  Dette blir gjort:
+    Admin-consent:      Kun hvis noe mangler
+    Key Vault:          pp365-kontoso-kv (rg-prosjektportalen/norwayeast) - OPPRETTES
+    Secrets:            apiKey, apiBase, modelName
+    Chatmodell:         https://kontoso-ai.services.ai.azure.com -> gpt-5.6
+    Vault-tilgang:      Key Vault Secrets User til «Prosjektportalen Assistent»
+    SharePoint:         Ingen endring - rapporteres bare
+
+Kontroller spesielt tenant, konto og Key Vault-navn over.
+Fortsett? ( j / n ):
+```
+
+**Les de tre linjene om tenant, konto og Key Vault.** Det er der du oppdager at du er logget inn i feil tenant, eller
+er i ferd med å skrive secrets til en annen vault enn den dere mente. Svarer du noe annet enn `j`, er ingenting endret.
+
+Kjører du uovervåket, hopp over spørsmålet med `-SkipConfirmation` — men ikke første gang mot en ny tenant.
 
 ![Skriptets oppsummering](./setup-ai/media/image21.png)
 
