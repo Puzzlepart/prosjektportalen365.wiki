@@ -9,9 +9,8 @@
 > [Forutsetninger og roller](#forutsetninger-og-roller), og ta gjerne kontakt med
 > **setup@prosjektportalen.no** – vi blir med på Teams mens det gjøres.
 
-Fra versjon 1.11 av Prosjektportalen kan du ta i bruk **Prosjektportalen Assistenten** – en KI-assistent som er
-integrert i Prosjektportalen. Assistenten er **avslått som standard** ved installasjon og oppgradering, og slås på
-per porteføljeområde etter oppsettet under.
+**Prosjektportalen Assistenten** er en KI-assistent integrert i Prosjektportalen. Den er **avslått som standard**
+ved installasjon og oppgradering, og slås på per porteføljeområde etter oppsettet under.
 
 **Nytt i 2.0:** hvert API-kall autentiseres nå med den påloggede brukerens egen Entra-pålogging, i stedet for en delt
 nøkkel. Det er en sikkerhetsforbedring, men den forutsetter at virksomheten registreres hos Prosjektportalen-teamet

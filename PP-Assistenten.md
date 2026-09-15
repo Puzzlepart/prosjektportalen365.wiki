@@ -1,6 +1,6 @@
 # PP Assistenten
 
-> **Merk:** PP Assistenten er under aktiv utvikling, og nye funksjoner legges til fortløpende. Funksjonen er tilgjengelig fra Prosjektportalen versjon 1.11. Denne siden beskriver **versjon 2.0**, satt i produksjon 15. september 2026.
+> **Merk:** PP Assistenten er under aktiv utvikling, og nye funksjoner legges til fortløpende. Denne siden beskriver **versjon 2.0**, satt i produksjon 15. september 2026.
 
 Denne siden forklarer hva assistenten er og hva den kan. Skal du sette den opp, gå til
 [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten).
