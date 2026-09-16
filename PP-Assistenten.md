@@ -1,7 +1,5 @@
 # PP Assistenten
 
-> **Merk:** PP Assistenten er under aktiv utvikling, og nye funksjoner legges til fortløpende. Denne siden beskriver **versjon 2.0**, satt i produksjon 15. september 2026.
-
 Denne siden forklarer hva assistenten er og hva den kan. Skal du sette den opp, gå til
 [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten).
 
@@ -76,6 +74,24 @@ Assistenten har 18 operasjoner, gruppert etter hva de handler om. Noen bruker KI
 
 Har virksomheten flere Prosjektportalen-huber, kan dere velge hvilken portefølje assistenten skal jobbe mot.
 
+Alle porteføljeanalysene skriver først en oversikt regnet ut fra dataene, og legger KI-sammendraget oppå. Feiler
+KI-kallet, beholder du oversikten og får en advarsel. Resultatet kan kopieres som markdown.
+
+### Terskler i porteføljeoperasjonene
+
+| Terskel | Verdi | Brukes av |
+| --- | --- | --- |
+| Utdatert statusrapport | 30 dager | Styringsrapport, Tidligvarsel, Rapporteringsoppfølging |
+| Tynn rapportering | utfyllingsscore under 50 | Rapporteringsoppfølging |
+| Sammenligningsvindu | 30 dager | «Endring siste 30 dager» i styringsrapporten |
+| Klar for faseovergang | ingen åpne sjekkpunkter og minst 14 dager i fasen | Faseoverganger |
+| Prosjekter per kjøring | 40 | Faseoverganger (over dette vises fasevalg og filter) |
+| Sluttdato langt passert | 90 dager | Datakvalitet |
+| Gammel statusrapport | 180 dager | Datakvalitet |
+
+«Spør porteføljen» og «Spør om prosjektet» svarer fra et tekstutdrag med begrenset lengde. Blir utdraget kappet,
+sier svaret fra om hvor mye av porteføljen eller prosjektet det dekker. Spørsmålsteksten logges ikke.
+
 ## Tilgang og sikkerhet
 
 Assistenten bruker **delegerte tilganger**. Den opererer alltid som den innloggede brukeren og har ingen egen stående tilgang til data — den ser og endrer kun det du selv har tilgang til i Prosjektportalen.
@@ -98,6 +114,24 @@ Merk at 2.0 har seks ganger så mange operasjoner som 1.0, så forbruket vil øk
 
 Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Ønsker dere at vi gjør oppsettet for dere eller bistår utover dette, er det en konsulenttjeneste vi fakturerer etter avtale — kontakt **info@prosjektportalen.no**.
 
+## Slik er den bygget
+
+- **Assistenten** vises i bunnen av Prosjektportalen og kjører i en ramme fra Prosjektportalen-teamets webapp. Den
+  leser Prosjektportalen direkte fra nettleseren, med den påloggede brukerens egne rettigheter.
+- **API-et** driftes av Prosjektportalen-teamet i Azure. Det validerer brukerens Microsoft-pålogging på hvert kall,
+  slår opp virksomheten i et register over registrerte virksomheter, og henter KI-konfigurasjonen fra virksomhetens
+  egen Key Vault. Ukjente virksomheter avvises.
+- **KI-modellene** er virksomhetens egne deployments i Azure AI Foundry. Prosjektdata sendes dit og ingen andre steder,
+  og ingenting lagres hos Prosjektportalen-teamet.
+- **Erfaringsdeling** er den ene veien data kan forlate virksomheten. Det skjer bare etter et eksplisitt valg, teksten
+  er redigerbar før innsending, og alt modereres før det publiseres på prosjektportalen.no.
+- **Prosjektportalen Copilot**, agenten for Microsoft 365 Copilot, bruker samme API og samme rettigheter som
+  assistenten.
+
+Diagram og hva som kreves av dere står i [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten#slik-henger-det-sammen).
+
 ## Teknisk oppsett
 
-Se [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten) for oppsett, tilgangsstyring, feilsøking og vedlikehold.
+Se [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten) for oppsett, feilsøking og vedlikehold, og
+[Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten) for hva hver innstilling gjør: hvem som ser
+knappen, alle feltene i AssistantConfig og hvordan enkeltoperasjoner slås av.
