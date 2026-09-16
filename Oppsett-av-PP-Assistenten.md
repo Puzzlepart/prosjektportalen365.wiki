@@ -73,7 +73,7 @@ Du trenger:
 
 | | Krav | Anbefaling |
 | --- | --- | --- |
-| **Chatmodell** (påkrevd) | Deployment i **gpt-5-familien**. Deployment-navnet må inneholde `gpt-5` for at filvedlegg (PDF) skal virke i assistenten. | f.eks. `gpt-5.6` |
+| **Chatmodell** (påkrevd) | Deployment i **gpt-5-familien**. Deployment-navnet må inneholde `gpt-5` for at filvedlegg (PDF) skal virke i assistenten. | **`gpt-5.6-terra`**. Den gir god norsk og holder seg til kildene, til en femtedel av prisen for `gpt-5.6-sol`, som assistenten ikke trenger. Vil dere ned i kostnad, prøv `gpt-5.6-luna`; den er en tidel av Terra og fungerer godt til de enkle operasjonene. |
 | **Bildemodell** (valgfri) | Kun for generering av prosjektlogo. `gpt-image-1.x` eller `gpt-image-2`. | Sweden Central har bildemodellene; Norway East har det ikke. Bildemodellen kan ligge på en egen ressurs i en annen region. |
 
 ![Deployments](./setup-ai/media/image2.png)
@@ -81,7 +81,7 @@ Du trenger:
 > **«Insufficient quota» ved deployment?** Kvote tildeles per abonnement, region og modell, og nye abonnement starter ofte
 > på null for de nyeste modellene. Prøv deployment-typen **Global Standard** (egen, større kvote), sjekk
 > **Management → Quota** i Foundry for en region med ledig kvote (Sweden Central / West Europe), velg en mindre modell i
-> samme familie (`gpt-5-mini`), eller be om kvoteøkning i Quota-bladet.
+> samme familie (`gpt-5.6-luna`), eller be om kvoteøkning i Quota-bladet.
 
 Noter fra Foundry-portalen, for chat (og eventuelt bilder):
 
@@ -128,7 +128,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen3
   -KeyVaultName <vault-navn> `              # valgfri – utelat for standardnavn
   -ChatApiBase https://<ressurs>.services.ai.azure.com `
   -ChatApiKey (Read-Host -AsSecureString "Chat-nøkkel") `
-  -ChatDeployment gpt-5.6 `
+  -ChatDeployment gpt-5.6-terra `
   -ImagesApiBase https://<bilderessurs>.services.ai.azure.com `
   -ImagesApiKey (Read-Host -AsSecureString "Bilde-nøkkel") `
   -ImagesDeployment gpt-image-1.5 `
@@ -192,7 +192,8 @@ Gjøres per porteføljeområde, av en eier av hub-siten.
    ![UseAssistant](./setup-ai/media/image11.png)
 
    Har du allerede andre nøkler der (f.eks. `PortfolioAccessGroups`), behold dem og legg til `TenantId` og `ApiScope`.
-   Feltet `KeyVaultName` fra eldre oppsett kan stå, men brukes ikke lenger.
+   Feltet `KeyVaultName` fra eldre oppsett kan stå, men brukes ikke lenger. Alle feltene, også de
+   valgfrie, står på [Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten#assistantconfig).
 
    ![AssistantConfig](./setup-ai/media/image12.png)
 
@@ -251,7 +252,10 @@ Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å 
 | `RequireAssistantAccess` | `1` begrenser assistenten til brukere med tilgang. |
 | `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tillatelsen *Assistentbrukere*) eller `both`. |
 | `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Standard: `["Porteføljeadministratorer"]`. |
-| `DisabledOperations` (i AssistantConfig) | Operasjoner som skjules for alle, i begge scope, f.eks. `["ProjectLogo", "PortfolioEarlyWarning"]`. Tom eller manglende = alt på. Nøklene står i [vedlegget](#vedlegg-operasjonsnøkler-for-disabledoperations). |
+| `DisabledOperations` (i AssistantConfig) | Operasjoner som skjules for alle, i begge scope, f.eks. `["ProjectLogo", "PortfolioEarlyWarning"]`. Tom eller manglende = alt på. Nøklene står på [Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten#operasjonsnøkler-for-disabledoperations). |
+
+Hvordan `group`, `role` og `both` slår ut på portefølje- og prosjektområder, og hvordan rollene settes opp, står på
+[Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten#hvem-ser-knappen).
 
 ## Allerede satt opp fra før?
 
@@ -327,43 +331,10 @@ Angrer dere: `-RemoveSharePointFullControl`.
 - **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
   enterprise-appen «Prosjektportalen Assistent» i Entra ID.
 
-## Vedlegg: operasjonsnøkler for DisabledOperations
+## Alle innstillingene
 
-Hver operasjon i assistenten har et teknisk navn. Fører du navnet opp i `DisabledOperations` i AssistantConfig,
-forsvinner operasjonen fra menyen for alle brukere — uavhengig av hvem som har tilgang til assistenten. Store og
-små bokstaver spiller ingen rolle. En feilstavet nøkkel ignoreres og varsles i nettleserens konsoll.
-
-```json
-{
-  "TenantId": "…",
-  "ApiScope": "…",
-  "DisabledOperations": ["ProjectLogo", "ShareExperience", "PortfolioEarlyWarning"]
-}
-```
-
-| Nøkkel | Operasjon | Vises |
-| --- | --- | --- |
-| `ListContent` | Opprett listeinnhold | Prosjekt og portefølje |
-| `ProjectLogo` | Foreslå logo for prosjektet | Prosjekt |
-| `ProjectStatus` | Oppsummer prosjektstatus | Prosjekt |
-| `ProjectIndicators` | Prosjektindikatorer | Prosjekt |
-| `ProjectAsk` | Spør om prosjektet | Prosjekt |
-| `PhaseTransition` | Forbered faseovergang | Prosjekt |
-| `FinalReport` | Lag sluttrapport | Prosjekt |
-| `ProjectExperiences` | Finn relevante erfaringer | Prosjekt |
-| `ShareExperience` | Del erfaring | Prosjekt |
-| `PortfolioProjects` | Vis prosjektportefølje | Portefølje |
-| `PortfolioSummary` | Lag styringsrapport | Portefølje |
-| `PortfolioEarlyWarning` | Tidligvarsel | Portefølje |
-| `PortfolioReportingFollowUp` | Rapporteringsoppfølging | Portefølje |
-| `PortfolioPhaseGates` | Faseoverganger | Portefølje |
-| `PortfolioDataQuality` | Datakvalitet i porteføljen | Portefølje |
-| `PortfolioAsk` | Spør porteføljen | Portefølje |
-| `IdeaPrioritization` | Prioritering av idéer | Portefølje |
-| `IdeaGeneration` | Opprett idéer fra dokument | Portefølje |
-
-Vil dere la én portefølje prøve før resten, er dette mekanismen: hver Prosjektportalen-installasjon har sin egen
-AssistantConfig.
+Hva hver innstilling gjør, alle feltene i AssistantConfig, operasjonsnøklene for `DisabledOperations` og
+noen vanlige oppsett står samlet på [Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten).
 
 ## Vedlegg: manuelt oppsett uten skript
 
