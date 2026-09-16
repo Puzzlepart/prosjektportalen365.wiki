@@ -144,31 +144,35 @@ Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen3
 
 Alt før bekreftelsen er lesing. Først kjøres en forhåndssjekk som samler **alle** funn i én kjøring — mangler både
 nøkkelen og en rolle, ser du begge med én gang, i stedet for å rette én ting av gangen. Med `-Preflight` stopper
-skriptet her:
+skriptet etter den. Deretter kommer en oppsummering med de **oppløste** verdiene — ikke det du skrev, men det skriptet
+faktisk fant:
 
-![Forhåndssjekk med -Preflight](./setup-ai/media/SetupAI-Preflight.png)
+![Forhåndssjekk og oppsummering før noe skrives](./setup-ai/media/SetupAI-Full.png)
 
-En linje merket **MANGLER** stopper kjøringen, med et forslag til fiks under. **ADVARSEL** gjør det ikke.
+En linje merket **MANGLER** stopper kjøringen, med et forslag til fiks under. **ADVARSEL** gjør det ikke. I eksempelet
+over er chat-deploymenten `gpt-4o`, og skriptet advarer fordi navnet ikke inneholder `gpt-5`: alt virker, men
+filvedlegg (PDF) blir utilgjengelig i assistenten.
 
-Deretter en oppsummering med de **oppløste** verdiene — ikke det du skrev, men det skriptet faktisk fant:
-
-![Oppsummering og bekreftelse før noe skrives](./setup-ai/media/SetupAI-Full.png)
-
-Her er skriptet kjørt uten AI-parametre, så Key Vault og secrets står som «hoppes over». Med modellene oppgitt viser
-oppsummeringen i tillegg vault-navn og om vaulten opprettes eller gjenbrukes, secretene som skrives, og endepunkt og
-deployment for chat- og bildemodellen.
+Oppsummeringen viser hub-URL, tenant, kontoen du er logget inn med og abonnementet, og under «Dette blir gjort» hva
+som faktisk skjer: om vaulten opprettes eller gjenbrukes, hvilke secrets som skrives, endepunkt og deployment for
+chat- og bildemodellen, og hvilken rolle appen får på vaulten. Uten AI-parametre står Key Vault og secrets som
+«hoppes over». Eksempelet er kjørt med `-WhatIf`, så skriptet viser hva det ville gjort uten å gjøre det.
 
 **Les de tre linjene om tenant, konto og Key Vault.** Det er der du oppdager at du er logget inn i feil tenant, eller
 er i ferd med å skrive secrets til en annen vault enn den dere mente. Svarer du noe annet enn `j`, er ingenting endret.
 
-Når kjøringen er ferdig, skriver skriptet ut det du trenger til steg 3 og 4 — konfigurasjonen som limes inn i
-Prosjektportalen, og blokken som sendes til oss. Den kommer i begge moduser:
+Etter bekreftelsen rapporterer skriptet hvert steg etter hvert som det gjøres: admin-consent (nettleseren åpnes med
+lenken som vises), Key Vault, secrets, lesetilgangen for «Prosjektportalen Assistent» og hvilken SharePoint-tilgang
+appen har:
+
+![Kjøringen etter bekreftelsen](./setup-ai/media/SetupAI-Full-cont.png)
+
+Til slutt skriver det ut det du trenger til steg 3 og 4 — konfigurasjonen som limes inn i Prosjektportalen, og blokken
+som sendes til oss. Den kommer i begge moduser:
 
 ![Konfigurasjon og hand-off til Prosjektportalen-teamet](./setup-ai/media/SetupAI-Confirmation.png)
 
 Kjører du uovervåket, hopp over spørsmålet med `-SkipConfirmation` — men ikke første gang mot en ny tenant.
-
-![Skriptets oppsummering](./setup-ai/media/image21.png)
 
 Kan du ikke kjøre skriptet? Se [Vedlegg: manuelt oppsett](#vedlegg-manuelt-oppsett-uten-skript).
 
