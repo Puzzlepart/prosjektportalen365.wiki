@@ -305,6 +305,9 @@ Vil dere ha funksjonen:
 ```
 
 Uten den er knappen «Angi logo for prosjektet» deaktivert, med en forklaring i assistenten. Resten virker som normalt.
+Knappen ved siden av, «Lagre i Områderessurser», virker uten tillatelsen: den legger bildet i områdets
+Områderessurser (SiteAssets) uten å endre logoen. En eier kan da laste ned bildet og sette det under tannhjulet →
+**Endre utseende** → **Topptekst**.
 Angrer dere: `-RemoveSharePointFullControl`.
 
 ## Feilsøking

@@ -44,7 +44,7 @@ Assistenten har 18 operasjoner, gruppert etter hva de handler om. Noen bruker KI
 | Operasjon | Hva den gjør |
 | --- | --- |
 | **Opprett listeinnhold** | Foreslår eksempelinnhold til en liste i prosjektet. Du velger hvilke forslag som faktisk opprettes |
-| **Foreslå logo for prosjektet** | Lager logoforslag med KI. Å *sette* logoen krever en tilleggstillatelse — se [oppsettsguiden](Oppsett-av-PP-Assistenten#valgfritt-sette-prosjektlogo-allsitesfullcontrol) |
+| **Foreslå logo for prosjektet** | Lager logoforslag med KI. Valgt logo kan lagres i områdets Områderessurser (SiteAssets) med vanlig redigeringstilgang, og settes manuelt derfra. Å *sette* logoen direkte krever en tilleggstillatelse — se [oppsettsguiden](Oppsett-av-PP-Assistenten#valgfritt-sette-prosjektlogo-allsitesfullcontrol) |
 
 **Erfaringsdeling**
 
