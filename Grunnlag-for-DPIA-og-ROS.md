@@ -90,9 +90,9 @@ Hele beskrivelsen står på [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assisten
 
 | Fra | Hva | Til | Kan slås av |
 | --- | --- | --- | --- |
-| Installasjonsskriptet til Prosjektportalen | Adressen til porteføljeområdet, versjon, kanal, tidspunkt, kommandolinjen og innloggingsnavnet til den som installerte | Prosjektportalen-teamets Azure [region bekreftes] | Nei |
-| Installasjonsskriptet til Bestillingsportalen | Adressen til bestillingsområdet, versjon, tidspunkt, kommandolinjen og brukernavnet til den som installerte | Samme mottaker | Nei |
-| Malkatalogen i Prosjektportalen | Tenant-id, adressen til porteføljeområdet, hvilken malpakke og versjon som ble installert, oppdatert eller fjernet, og en avkortet feilmelding. Ingenting om sluttbrukere eller prosjektinnhold | Prosjektportalen-teamets tjeneste for katalogtelemetri [lagring og region bekreftes] | Ja: `CatalogTelemetryEnabled` = `0` i Globale innstillinger |
+| Installasjonsskriptet til Prosjektportalen | Adressen til porteføljeområdet, versjon, kanal, tidspunkt og navnene på parameterne som ble brukt. Til og med versjon 1.14 også innloggingsnavnet til den som installerte og hele kommandolinjen | Prosjektportalen-teamets Azure-abonnement | Fra versjon 1.15: `-SkipPingback` |
+| Installasjonsskriptet til Bestillingsportalen | Adressen til bestillingsområdet, versjon, tidspunkt og navnene på parameterne som ble brukt. Til og med versjon 1.0.0 også brukernavnet til den som installerte og hele kommandolinjen | Samme mottaker | Fra versjonen etter 1.0.0: `-SkipPingback` |
+| Malkatalogen i Prosjektportalen | Tenant-id, adressen til porteføljeområdet, hvilken malpakke og versjon som ble installert, oppdatert eller fjernet, og en avkortet feilmelding. Ingenting om sluttbrukere eller prosjektinnhold | Prosjektportalen-teamets tjeneste for katalogtelemetri, lagret i EU (Frankfurt) | Ja: `CatalogTelemetryEnabled` = `0` i Globale innstillinger |
 | PP Assistenten | Prosjektdata brukeren ber om, behandlet i minnet og videresendt til deres KI-modell; bruksstatistikk | Prosjektportalen-teamets API i Azure Norway East | Ja, ved å slå av assistenten |
 | PP Assistenten, «Del erfaring» | Erfaringen brukeren aktivt sender inn | Moderering hos Prosjektportalen-teamet, publisering på prosjektportalen.no | Ja: `DisabledOperations` |
 
@@ -118,7 +118,7 @@ sannsynlighet og konsekvens ut fra deres egen bruk.
 | 10 | De brede applikasjonstillatelsene misbrukes ved at noen endrer Logic Apps eller runbooks | Bestillingsportalen | Managed identities, ingen hemmeligheter som kan lekke | Begrens hvem som har Contributor-roller på ressursgruppen, og behandle dem som SharePoint-administratorer |
 | 11 | En annen SharePoint Framework-løsning bruker Graph-tillatelsene Prosjektportalen har fått | Prosjektportalen | – | Kontroller hvem som kan publisere i app-katalogen |
 | 12 | Gjester blir liggende med tilgang etter at behovet er borte | Bestillingsportalen | Sponsor registreres på gjestekontoen. Valgfri felles gruppe for gjester | Livssyklus og tilgangsgjennomgang for gjester |
-| 13 | Installasjonsmeldinger med brukernavnet til den som installerte sendes ut av tenanten | Prosjektportalen, Bestillingsportalen | – | Informer den som installerer |
+| 13 | Eldre installasjonsskript sender brukernavnet til den som installerte og hele kommandolinjen ut av tenanten | Prosjektportalen, Bestillingsportalen | Fra Prosjektportalen 1.15 og versjonen av Bestillingsportalen etter 1.0.0 sendes verken brukernavn eller parameterverdier, og meldingen kan slås av | Oppgrader, eller kjør med `-SkipPingback`. Ikke lim inn hemmeligheter som sertifikater direkte på kommandolinjen |
 | 14 | Assistentens API er utilgjengelig | PP Assistenten | Prosjektportalen og Bestillingsportalen virker uavhengig av API-et | Ingen tiltak nødvendig for resten av løsningen |
 
 ## Spørsmål dere må svare på selv
