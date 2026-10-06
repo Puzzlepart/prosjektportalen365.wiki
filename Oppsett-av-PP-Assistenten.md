@@ -33,6 +33,9 @@ resten er to innstillinger i Prosjektportalen og én e-post til oss.
   «Prosjektportalen Assistent» i din tenant – derfor må den appen få lesetilgang til vaulten.
 - KI-kallene går til **dine** Azure AI Foundry-deployments. Ingen prosjektdata lagres hos Prosjektportalen-teamet.
 
+Hvordan løsningen er sikret, og hvilke data som behandles hvor, står på
+[Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten). Send den gjerne til sikkerhetsansvarlig før oppsettet.
+
 ## Forutsetninger og roller
 
 | Steg | Hvem / rolle |

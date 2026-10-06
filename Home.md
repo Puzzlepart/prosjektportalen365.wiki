@@ -618,3 +618,5 @@ Assistenten er **avslått som standard** og må aktiveres av en IT-administrator
 [_[Oppsett av PP Assistenten — teknisk veiledning](Oppsett-av-PP-Assistenten)_]
 
 [_[Konfigurasjon av PP Assistenten — hva hver innstilling gjør](Konfigurasjon-av-PP-Assistenten)_]
+
+[_[Sikkerhet i PP Assistenten — for sikkerhetsansvarlige](Sikkerhet-i-PP-Assistenten)_]

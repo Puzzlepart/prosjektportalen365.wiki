@@ -106,6 +106,8 @@ Dette betyr at:
 
 Tilgangen til selve assistenten kan i tillegg begrenses til bestemte SharePoint-grupper eller prosjektadminroller — se [Tilgangsstyring](Oppsett-av-PP-Assistenten#tilgangsstyring-i-prosjektportalen).
 
+Dataflyten, tilgangene, telemetrien og anbefalingene for sikkerhetsansvarlige står på [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten).
+
 ## Hva det koster
 
 Selve assistenten koster ingenting fra Prosjektportalen-teamet. Virksomheten betaler for eget forbruk i Azure AI Foundry og for Key Vault (ubetydelig).
