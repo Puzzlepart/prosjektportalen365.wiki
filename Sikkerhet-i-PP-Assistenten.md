@@ -261,10 +261,14 @@ skriver aldri ut nøkler og skriver ikke til SharePoint. Roller, steg og skripte
 Registreringen hos Prosjektportalen-teamet består av tenant-id, tenantnavn, adressen til porteføljeområdet,
 navnet på Key Vault og virksomhetsnavnet. Den inneholder ingen nøkler.
 
-## Databehandleravtale
+## Databehandleravtale, DPIA og ROS
 
 Databehandleravtalen og behandlingsbeskrivelsen for PP Assistenten står på
 [prosjektportalen.no/personvern](https://www.prosjektportalen.no/personvern).
+
+Skal dere gjøre en vurdering av personvernkonsekvenser (DPIA) eller en ROS-analyse, er
+[Grunnlag for DPIA og ROS](Grunnlag-for-DPIA-og-ROS) et utgangspunkt. Den dekker også Prosjektportalen 365 og
+Bestillingsportalen, som henger sammen med assistenten.
 
 ## Kontakt
 

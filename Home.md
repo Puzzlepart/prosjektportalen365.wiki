@@ -620,3 +620,5 @@ Assistenten er **avslått som standard** og må aktiveres av en IT-administrator
 [_[Konfigurasjon av PP Assistenten — hva hver innstilling gjør](Konfigurasjon-av-PP-Assistenten)_]
 
 [_[Sikkerhet i PP Assistenten — for sikkerhetsansvarlige](Sikkerhet-i-PP-Assistenten)_]
+
+[_[Grunnlag for DPIA og ROS — Prosjektportalen, Bestillingsportalen og assistenten](Grunnlag-for-DPIA-og-ROS)_]
