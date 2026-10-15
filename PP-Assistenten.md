@@ -27,6 +27,10 @@ Når assistenten er aktivert, ser du en assistent-knapp i bunnen av Prosjektport
 
 Assistenten har 18 operasjoner, gruppert etter hva de handler om. Noen bruker KI, andre er rene oppslag i egne data — de er merket under.
 
+Siden beskriver alltid nyeste versjon av assistenten, og virksomheten deres kan ligge bak. Versjonsknappen nederst i
+assistenten viser hvilken versjon dere kjører, og «Hva er nytt» der viser hva som kom i den. Alle endringene per versjon
+står i [Endringslogg for PP Assistenten](Endringslogg-PP-Assistenten).
+
 ### I et prosjektområde
 
 **Status og rapportering**
