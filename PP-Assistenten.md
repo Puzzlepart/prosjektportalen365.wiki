@@ -15,7 +15,7 @@ Assistenten åpnes som et sidepanel fra bunnen av Prosjektportalen. Hva den tilb
 
 ## Slik kommer du i gang
 
-Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Oppsettet krever Azure AI Foundry, en Key Vault og at virksomheten registreres hos Prosjektportalen-teamet.
+Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Oppsettet krever Microsoft Foundry, en Key Vault og at virksomheten registreres hos Prosjektportalen-teamet.
 
 Se [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten). Det tar under en halvtime.
 
@@ -114,7 +114,7 @@ Dataflyten, tilgangene, telemetrien og anbefalingene for sikkerhetsansvarlige st
 
 ## Hva det koster
 
-Selve assistenten koster ingenting fra Prosjektportalen-teamet. Virksomheten betaler for eget forbruk i Azure AI Foundry og for Key Vault (ubetydelig).
+Selve assistenten koster ingenting fra Prosjektportalen-teamet. Virksomheten betaler for eget forbruk i Microsoft Foundry og for Key Vault (ubetydelig).
 
 Merk at 2.0 har seks ganger så mange operasjoner som 1.0, så forbruket vil øke. Har dere stram kvote, ta kontakt.
 
@@ -127,7 +127,7 @@ Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Øns
 - **API-et** driftes av Prosjektportalen-teamet i Azure. Det validerer brukerens Microsoft-pålogging på hvert kall,
   slår opp virksomheten i et register over registrerte virksomheter, og henter KI-konfigurasjonen fra virksomhetens
   egen Key Vault. Ukjente virksomheter avvises.
-- **KI-modellene** er virksomhetens egne deployments i Azure AI Foundry. Prosjektdata sendes dit og ingen andre steder,
+- **KI-modellene** er virksomhetens egne deployments i Microsoft Foundry. Prosjektdata sendes dit og ingen andre steder,
   og ingenting lagres hos Prosjektportalen-teamet.
 - **Erfaringsdeling** er den ene veien data kan forlate virksomheten. Det skjer bare etter et eksplisitt valg, teksten
   er redigerbar før innsending, og alt modereres før det publiseres på prosjektportalen.no.

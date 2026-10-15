@@ -132,7 +132,7 @@ sannsynlighet og konsekvens ut fra deres egen bruk.
 - **Hvor skal KI-modellen kjøre?** Hvilken region, og hvordan forholder dere dere til Microsofts misbruksovervåking?
 - **Erfaringsdeling:** på eller av?
 - **Oppbevaring.** Hvor lenge skal bestillinger, gjesteforespørsler og kjørehistorikk i Logic Apps ligge?
-- **Logging og oppfølging.** Hvem følger med på påloggingslogger, Key Vault, Azure AI Foundry og revisjonsloggen i
+- **Logging og oppfølging.** Hvem følger med på påloggingslogger, Key Vault, Microsoft Foundry og revisjonsloggen i
   Microsoft Purview?
 
 ## Mer dokumentasjon

@@ -617,7 +617,7 @@ Det finnes 2 typer 'medlemmer' som kan legges til:
 
 PP Assistenten er en KI-assistent integrert i Prosjektportalen. Den hjelper prosjektledere og porteføljeansvarlige med å få oversikt, skrive utkast og finne mønstre i egne data — direkte fra prosjekt- eller porteføljeområdet. Den lager blant annet utkast til sluttrapport etter Prosjektveiviserens mal, samler status og fasesjekkliste i ett dypdykk, forbereder faseoverganger, og svarer på spørsmål stilt med egne ord. På porteføljenivå følger den opp rapportering, varsler om prosjekter på vei feil vei og finner hull i datakvaliteten.
 
-Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Den er en opt-in-funksjon på toppen av Prosjektportalen: virksomheten tar med sine egne KI-modeller i Azure AI Foundry og sin egen Key Vault, og alt bygger på virksomhetens egne data. Assistenten opererer med **delegerte tilganger** — den ser og endrer kun det den påloggede brukeren selv har tilgang til.
+Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Den er en opt-in-funksjon på toppen av Prosjektportalen: virksomheten tar med sine egne KI-modeller i Microsoft Foundry og sin egen Key Vault, og alt bygger på virksomhetens egne data. Assistenten opererer med **delegerte tilganger** — den ser og endrer kun det den påloggede brukeren selv har tilgang til.
 
 [_[Om PP Assistenten — hva den er og hva den kan](PP-Assistenten)_]
 

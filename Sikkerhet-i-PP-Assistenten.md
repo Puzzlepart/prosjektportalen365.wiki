@@ -13,7 +13,7 @@ Den trinnvise oppsettsguiden står på [Oppsett av PP Assistenten](Oppsett-av-PP
   delegerte. Assistenten ser og endrer aldri mer enn brukeren allerede har tilgang til i Prosjektportalen.
 - **Ingen applikasjonstillatelser mot SharePoint eller Graph.** Løsningen har ingen stående tilgang til
   virksomhetens data.
-- **KI-modellene er deres egne.** Kallene går til virksomhetens egne deployments i Azure AI Foundry, i
+- **KI-modellene er deres egne.** Kallene går til virksomhetens egne deployments i Microsoft Foundry, i
   virksomhetens eget Azure-abonnement og i regionen dere velger.
 - **Nøklene ligger i deres egen Key Vault.** De sendes aldri til nettleseren og logges aldri.
 - **Prosjektportalen-teamet lagrer ingen prosjektdata.** API-et behandler dataene i minnet mens kallet pågår, og
@@ -31,7 +31,7 @@ Den trinnvise oppsettsguiden står på [Oppsett av PP Assistenten](Oppsett-av-PP
 | API-et | Prosjektportalen-teamet | Azure Functions, Norway East | Validerer påloggingen, henter KI-konfigurasjonen fra deres Key Vault og videresender KI-kallet. Leser porteføljedata som brukeren |
 | SharePoint og Planner | Dere | Microsoft 365 | Kilden til alle prosjektdata |
 | Key Vault | Dere | Deres Azure-abonnement | Endepunkt, nøkler og modellnavn for KI-modellene |
-| Azure AI Foundry | Dere | Deres Azure-abonnement, region dere velger | Språkmodellen og eventuelt bildemodellen |
+| Microsoft Foundry | Dere | Deres Azure-abonnement, region dere velger | Språkmodellen og eventuelt bildemodellen |
 | Erfaringsdeling | Prosjektportalen-teamet | prosjektportalen.no | Moderering og publisering av erfaringer brukerne velger å dele |
 | Prosjektportalen Copilot (valgfri) | Dere installerer | Microsoft 365 Copilot | Agent som leser de samme dataene gjennom samme API |
 
@@ -44,7 +44,7 @@ Den trinnvise oppsettsguiden står på [Oppsett av PP Assistenten](Oppsett-av-PP
 3. Assistenten sender teksten til API-et sammen med brukerens påloggingstoken.
 4. API-et validerer tokenet og slår opp virksomheten i registeret over registrerte virksomheter. Ukjente eller
    deaktiverte virksomheter avvises.
-5. API-et leser KI-konfigurasjonen fra deres Key Vault, sender teksten til deres modell i Azure AI Foundry og
+5. API-et leser KI-konfigurasjonen fra deres Key Vault, sender teksten til deres modell i Microsoft Foundry og
    returnerer svaret. Ingenting lagres underveis.
 6. Porteføljeoperasjonene og prosjektdypdykket henter data fra SharePoint og Planner i API-et, med et token som
    er vekslet på vegne av brukeren (On-Behalf-Of) og dermed har brukerens rettigheter.
@@ -55,7 +55,7 @@ Den trinnvise oppsettsguiden står på [Oppsett av PP Assistenten](Oppsett-av-PP
 
 | Data | Behandles | Lagres |
 | --- | --- | --- |
-| Prosjektdata brukeren har tilgang til: status, registre, fasesjekkliste og dokumenter brukeren velger | Brukerens nettleser, API-et (i minnet, under kallet), deres Azure AI Foundry | Bare i deres SharePoint, og bare når brukeren lagrer noe |
+| Prosjektdata brukeren har tilgang til: status, registre, fasesjekkliste og dokumenter brukeren velger | Brukerens nettleser, API-et (i minnet, under kallet), deres Microsoft Foundry | Bare i deres SharePoint, og bare når brukeren lagrer noe |
 | Spørsmål brukeren skriver | Som over | Lagres ikke. Spørsmålsteksten logges ikke |
 | Svar fra KI-modellen | Som over | Lagres ikke av Prosjektportalen-teamet |
 | KI-endepunkt, nøkler og modellnavn | Deres Key Vault og API-et (i minnet) | Bare i deres Key Vault. Aldri i nettleseren, aldri i logger |
@@ -63,7 +63,7 @@ Den trinnvise oppsettsguiden står på [Oppsett av PP Assistenten](Oppsett-av-PP
 | Bruksstatistikk (telemetri) | Prosjektportalen-teamets Application Insights | Se [Telemetri](#telemetri) |
 | Erfaringer brukeren velger å dele | Webappen og moderatorene | Se [Erfaringsdeling](#erfaringsdeling--den-ene-veien-ut) |
 
-**Om Azure AI Foundry.** Modellene kjører i deres eget abonnement, under deres avtale med Microsoft. Microsoft
+**Om Microsoft Foundry.** Modellene kjører i deres eget abonnement, under deres avtale med Microsoft. Microsoft
 bruker ikke data sendt til Azure OpenAI-modellene til å trene modeller. Hvordan Microsoft behandler forespørslene,
 inkludert eventuell misbruksovervåking, står i
 [Microsofts beskrivelse av databehandlingen](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy).
@@ -204,7 +204,7 @@ assistentens konfigurasjon.
 
 Prosjektportalen Copilot er en agent for Microsoft 365 Copilot som dere kan installere i tillegg. Den bruker samme
 API, samme pålogging og de samme delegerte tillatelsene som assistenten, og den kan bare lese. Svarene formuleres av
-Microsoft 365 Copilot, under virksomhetens egen avtale med Microsoft, ikke av modellene i deres Azure AI Foundry.
+Microsoft 365 Copilot, under virksomhetens egen avtale med Microsoft, ikke av modellene i deres Microsoft Foundry.
 
 ## Det dere styrer selv
 
@@ -215,7 +215,7 @@ Microsoft 365 Copilot, under virksomhetens egen avtale med Microsoft, ikke av mo
 | Begrense porteføljeoperasjonene | `PortfolioAccessGroups` i assistentens konfigurasjon | Bare utvalgte grupper får porteføljeanalysene |
 | Skjule enkeltoperasjoner | `DisabledOperations` i assistentens konfigurasjon | Operasjonen vises ikke i menyen |
 | Sette prosjektlogo | `-GrantSharePointFullControl` / `-RemoveSharePointFullControl` på oppsettsskriptet | Slår av og på den eneste brede tillatelsen |
-| Stoppe KI-kallene | Fjern rolletildelingen på vaulten, eller deaktiver nøkkelen i Azure AI Foundry | KI-handlingene stopper, oppslagene virker |
+| Stoppe KI-kallene | Fjern rolletildelingen på vaulten, eller deaktiver nøkkelen i Microsoft Foundry | KI-handlingene stopper, oppslagene virker |
 | Stoppe alt | Slett enterprise-appene, eller trekk tilbake godkjenningen, i Entra ID | Assistenten slutter å virke umiddelbart |
 | Avslutte | Be setup@prosjektportalen.no deaktivere registreringen | API-et avviser virksomheten |
 
@@ -229,16 +229,16 @@ Hva hver innstilling gjør, står på
 
 1. **Bruk en egen Key Vault kun for assistenten.** Appen får lesetilgang til alle hemmeligheter i vaulten den får
    rollen på. Oppsettsskriptet oppretter en egen vault hvis dere ikke oppgir en.
-2. **Bruk egne deployments i Azure AI Foundry med kvotegrense**, og sett et budsjettvarsel på abonnementet. Det
+2. **Bruk egne deployments i Microsoft Foundry med kvotegrense**, og sett et budsjettvarsel på abonnementet. Det
    begrenser både kostnad og skade om en nøkkel skulle komme på avveie.
 3. **Roter nøklene jevnlig.** Kjør oppsettsskriptet på nytt med den nye nøkkelen; det oppdaterer bare det som er
    endret.
 4. **Ikke gi `AllSites.FullControl` uten at dere trenger logo-funksjonen.**
-5. **Slå på diagnostikklogging for Key Vault og Azure AI Foundry**, så dere ser hver lesing av hemmelighetene og
+5. **Slå på diagnostikklogging for Key Vault og Microsoft Foundry**, så dere ser hver lesing av hemmelighetene og
    forbruket per deployment.
 6. **Start med en avgrenset brukergruppe** med «Assistentbrukere», og utvid når dere har sett hvordan den brukes.
 7. **Ta stilling til erfaringsdeling** før dere åpner for alle, og slå den av om den ikke passer rutinene deres.
-8. **Velg region bevisst** for deploymentene i Azure AI Foundry.
+8. **Velg region bevisst** for deploymentene i Microsoft Foundry.
 
 ## Sporbarhet i egne logger
 
@@ -248,7 +248,7 @@ Fordi alt skjer som brukeren eller mot deres egne ressurser, finner dere spor i 
 | --- | --- |
 | Entra ID, påloggingslogg | Brukernes pålogging mot de to appene |
 | Key Vault, diagnostikklogg | Hver gang API-et leser hemmelighetene |
-| Azure AI Foundry | Antall kall og forbruk per deployment |
+| Microsoft Foundry | Antall kall og forbruk per deployment |
 | Microsoft Purview, revisjonslogg for SharePoint | Endringer gjort via assistenten, registrert på brukeren |
 
 ## Oppsettet

@@ -31,7 +31,7 @@ resten er to innstillinger i Prosjektportalen og én e-post til oss.
   SharePoint, hentes med brukerens egne rettigheter – assistenten gir ingen ekstra tilgang.
 - KI-konfigurasjonen (endepunkt, nøkler, modellnavn) ligger i **din** Key Vault. API-et leser den som appen
   «Prosjektportalen Assistent» i din tenant – derfor må den appen få lesetilgang til vaulten.
-- KI-kallene går til **dine** Azure AI Foundry-deployments. Ingen prosjektdata lagres hos Prosjektportalen-teamet.
+- KI-kallene går til **dine** Microsoft Foundry-deployments. Ingen prosjektdata lagres hos Prosjektportalen-teamet.
 
 Hvordan løsningen er sikret, og hvilke data som behandles hvor, står på
 [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten). Send den gjerne til sikkerhetsansvarlig før oppsettet.
@@ -40,7 +40,7 @@ Hvordan løsningen er sikret, og hvilke data som behandles hvor, står på
 
 | Steg | Hvem / rolle |
 | --- | --- |
-| Azure AI Foundry-ressurs med modell-deployments | Eier av Azure-abonnement (opprett, eller bruk eksisterende) |
+| Microsoft Foundry-ressurs med modell-deployments | Eier av Azure-abonnement (opprett, eller bruk eksisterende) |
 | Key Vault (opprette, skrive secrets, gi appen lesetilgang) | **Owner** eller **User Access Administrator** på abonnementet/ressursgruppen. Skriptet oppretter vault og ressursgruppe ved behov og tildeler deg selv *Key Vault Secrets Officer* før det skriver secrets. Bruker du en eksisterende vault, må du ha *Key Vault Secrets Officer* på den. |
 | Admin-consent for «Prosjektportalen Assistent» | **Global Administrator**, **Privileged Role Administrator** eller **Cloud Application Administrator** i Entra ID |
 | Innstillinger i Prosjektportalen | Eier av porteføljeområdet (hub-siten) |
@@ -51,7 +51,7 @@ konfigurasjonen). Skriptet kan kjøres av begge i fellesskap.
 
 ## Kostnader
 
-Du betaler for eget forbruk i Azure AI Foundry (tokens/bilder) og for Key Vault (ubetydelig). Erfaringen er at
+Du betaler for eget forbruk i Microsoft Foundry (tokens/bilder) og for Key Vault (ubetydelig). Erfaringen er at
 kostnadene er beskjedne og avhenger av antall brukere og bruksmønster. Ingenting hostes av deg utover dette.
 
 **Bistand fra oss.** Denne veiledningen, skriptet og selve registreringen av virksomheten er gratis. Trenger dere at vi
@@ -65,7 +65,7 @@ etter avtale.
 
 ---
 
-## Steg 1: Klargjør Azure AI Foundry (modeller)
+## Steg 1: Klargjør Microsoft Foundry (modeller)
 
 Du kan bruke en eksisterende Foundry-ressurs, eller opprette en ny etter
 [Microsofts veiledning](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry).
