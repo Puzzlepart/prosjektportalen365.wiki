@@ -1,4 +1,4 @@
-# Oppsett av PP Assistenten
+# Oppsett av Prosjektportalen Assistenten
 
 > ### Kom du hit fra meldingen «virksomheten deres er ikke registrert»?
 >
@@ -9,7 +9,7 @@
 > og selve registreringen hos oss er gratis – send opplysningene til **setup@prosjektportalen.no**.
 >
 > Vil dere at vi gjør jobben sammen med dere, er det en konsulenttjeneste vi fakturerer.
-> Kontakt **info@prosjektportalen.no** for avtale.
+> Kontakt **kontakt@prosjektportalen.no** for avtale.
 
 **Prosjektportalen Assistenten** er en KI-assistent integrert i Prosjektportalen. Den er **avslått som standard**
 ved installasjon og oppgradering, og slås på per porteføljeområde etter oppsettet under.
@@ -34,7 +34,7 @@ resten er to innstillinger i Prosjektportalen og én e-post til oss.
 - KI-kallene går til **dine** Microsoft Foundry-deployments. Ingen prosjektdata lagres hos Prosjektportalen-teamet.
 
 Hvordan løsningen er sikret, og hvilke data som behandles hvor, står på
-[Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten). Send den gjerne til sikkerhetsansvarlig før oppsettet.
+[Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten). Send den gjerne til sikkerhetsansvarlig før oppsettet.
 
 ## Forutsetninger og roller
 
@@ -61,7 +61,7 @@ etter avtale.
 | Hva | Hvor |
 | --- | --- |
 | Registrering av virksomheten, og spørsmål om selve oppsettet | setup@prosjektportalen.no |
-| Avtale om bistand, priser og konsulenttimer | **info@prosjektportalen.no** |
+| Avtale om bistand, priser og konsulenttimer | **kontakt@prosjektportalen.no** |
 
 ---
 
@@ -116,10 +116,10 @@ gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som 
 6. Rapporterer hvilken SharePoint-tillatelse appen har. `AllSites.FullControl` – som kun trengs for
    «sett som prosjektlogo» – deles **ikke** ut automatisk; be om den med `-GrantSharePointFullControl`
    (se [Valgfritt: sette prosjektlogo](#valgfritt-sette-prosjektlogo-allsitesfullcontrol)).
-
-Utelater du AI-parametrene, gjør skriptet **kun** punkt 3 og 6. Det er modusen for en virksomhet som allerede er
-satt opp – se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
 7. Skriver ut konfigurasjonen du skal lime inn i Prosjektportalen (steg 3) og informasjonen du sender oss (steg 4).
+
+Utelater du AI-parametrene, hopper skriptet over modelltesten, Key Vault og secretene (punkt 1, 4 og 5). Det er
+modusen for en virksomhet som allerede er satt opp – se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
 
 Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`):
 
@@ -200,7 +200,7 @@ Gjøres per porteføljeområde, av en eier av hub-siten.
 
    Har du allerede andre nøkler der (f.eks. `PortfolioAccessGroups`), behold dem og legg til `TenantId` og `ApiScope`.
    Feltet `KeyVaultName` fra eldre oppsett kan stå, men brukes ikke lenger. Alle feltene, også de
-   valgfrie, står på [Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten#assistantconfig).
+   valgfrie, står på [Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten#assistantconfig).
 
    ![AssistantConfig](./setup-ai/media/image12.png)
 
@@ -241,9 +241,10 @@ stedene. Verifiser derfor begge.
    **Vis prosjektportefølje**, **Lag styringsrapport**, **Tidligvarsel**, **Spør porteføljen** med flere.
 6. Kjør **Vis prosjektportefølje**. Den henter prosjektene med siste status.
 
-> Ser du ingen porteføljeoperasjoner, er det tilgangsstyring og ikke oppsettet. De krever medlemskap i
-> **Porteføljeadministratorer** eller **Portfolio Managers** — se [Tilgangsstyring](#tilgangsstyring-i-prosjektportalen)
-> for hvordan `PortfolioAccessGroups` overstyrer det.
+> Ser du ingen porteføljeoperasjoner, er det tilgangsstyring og ikke oppsettet. Uten `PortfolioAccessGroups` krever
+> de at du er områdesamlingsadministrator på huben, eier av porteføljeområdet eller medlem av
+> **Porteføljeadministratorer** (**Portfolio Managers** på engelsk installasjon) — se
+> [Tilgangsstyring](#tilgangsstyring-i-prosjektportalen) for hvordan `PortfolioAccessGroups` overstyrer det.
 
 ![Verifisering](./setup-ai/media/image19.png)
 
@@ -257,12 +258,12 @@ Eksempel på en KI-handling («Opprett listeinnhold») med forslag klare til å 
 | --- | --- |
 | `UseAssistant` («Ta i bruk Prosjektportalen assistenten») | `1` viser Assistent-knappen. |
 | `RequireAssistantAccess` | `1` begrenser assistenten til brukere med tilgang. |
-| `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tillatelsen *Assistentbrukere*) eller `both`. |
-| `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Standard: `["Porteføljeadministratorer"]`. |
-| `DisabledOperations` (i AssistantConfig) | Operasjoner som skjules for alle, i begge scope, f.eks. `["ProjectLogo", "PortfolioEarlyWarning"]`. Tom eller manglende = alt på. Nøklene står på [Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten#operasjonsnøkler-for-disabledoperations). |
+| `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tilgangen *Assistenttilgang*) eller `both`. |
+| `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Anbefalt: `["Porteføljeadministratorer"]`. Uten feltet får Porteføljeadministratorer/Portfolio Managers og eierne av porteføljeområdet dem. Områdesamlingsadministratorer får dem alltid. |
+| `DisabledOperations` (i AssistantConfig) | Operasjoner som skjules for alle, i begge scope, f.eks. `["ProjectLogo", "PortfolioEarlyWarning"]`. Tom eller manglende = alt på. Nøklene står på [Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten#operasjonsnøkler-for-disabledoperations). |
 
 Hvordan `group`, `role` og `both` slår ut på portefølje- og prosjektområder, og hvordan rollene settes opp, står på
-[Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten#hvem-ser-knappen).
+[Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten#hvem-ser-knappen).
 
 ## Allerede satt opp fra før?
 
@@ -344,7 +345,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
 ## Alle innstillingene
 
 Hva hver innstilling gjør, alle feltene i AssistantConfig, operasjonsnøklene for `DisabledOperations` og
-noen vanlige oppsett står samlet på [Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten).
+noen vanlige oppsett står samlet på [Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten).
 
 ## Vedlegg: manuelt oppsett uten skript
 

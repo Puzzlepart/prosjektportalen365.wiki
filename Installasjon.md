@@ -4,11 +4,11 @@ Det er greit å være klar over at dersom du har flere instanser av Prosjektport
 
 ### Om kanaler
 
-Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere versjon 1.12 i et område i test-kanal, mens produksjon kjører versjon 1.10. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
+Kanaler er en måte å kunne ha flere installasjoner av Prosjektportalen samtidig på ulike versjoner. Dersom du benytter deg av ulike kanaler (main og test) så kan kanal-instansene oppgraderes uavhengig av hverandre. Du kan for eksempel installere neste versjon i et område i test-kanal, mens produksjon fortsatt kjører gjeldende versjon. Dette er en fin måte å kunne teste neste release i en egen installasjon før produksjon oppgraderes.
 
 ### Hente siste pakke
 
-Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på format pp365-v.v.v.kanal.zip. Om du er usikker skal du laste ned pakken uten kanalnavn, markert med rød pil under. Pakken markert med gul pil er intallasjonspakken for testkanalen.
+Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på formatet `pp365-<versjon>.zip`, for eksempel `pp365-1.14.0.zip`. Pakker for andre kanaler har kanalnavnet til slutt, for eksempel `pp365-1.14.0-test.zip`. Om du er usikker skal du laste ned pakken uten kanalnavn, markert med rød pil under. Pakken markert med gul pil er installasjonspakken for testkanalen.
 
 ![Eksempel på riktig pakke](releases.png)
 
@@ -20,8 +20,8 @@ I denne installasjonspakken finner du følgende filer
 * Mappen 'SiteScripts': Inneholder konfigurasjon for Prosjektområdemal (site scripts og site designs)
 * Mappen 'Templates': Inneholder en pakke med konfigurasjon for porteføljeområdet samt andre støttepakker som brukes av installasjonsskriptet
 * Filen Install.ps1: PowerShell-skriptet som installerer løsningen
-* Filene Resources.en-US.resx og Resources.nb-NO.resx: Ressursfiler for språkvariasjoner av løsningen
-* Filen SearchConfiguration.ps1: Søkeknofigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
+* Filene Resources.en-US.resx og Resources.no-NB.resx: Ressursfiler for språkvariasjoner av løsningen
+* Filen SearchConfiguration.xml: Søkekonfigurasjon for Prosjektportalen som lastes automatisk opp til søketjenesten i SharePoint Online
 
 ### Forutsetninger
 
@@ -29,7 +29,7 @@ I denne installasjonspakken finner du følgende filer
 * Brukeren det installeres med er SharePoint Admin
 * Brukeren det installeres med er Term Store Admin (se steg 1 under)
 * Det finnes et appkatalogområde i tenanten (se steg 2 under), som brukeren må ha tilgang til
-* En global admin kan godkjenne Prosjektportalen Multi-tenant appen før installasjon (se steg 3a under)
+* En Global Administrator eller Application Administrator kan godkjenne PnP Prosjektportalen-appen før installasjon (se steg 3a under)
 * En global admin kan godkjenne API-forespørsler etter installasjon
 
 
@@ -67,25 +67,25 @@ Fra 9. september 2024 kreves det godkjenning av en ny app-registrering ved insta
 
 ![image](./apppermissionsrequested.png)
 
-Denne løsningen er en app-registrering, og ikke en selvstendig applikasjon som kjører autonomt med egne rettigheter. App-registreringen gir skriptene mulighet til å kjøre på vegne av en bruker, ved bruk av delegerte rettigheter. Dette betyr at appen arver rettighetene fra brukeren som initierer skriptet, og kun får tilgang til ressursene brukeren selv har tillatelser til som er innenfor brukerens eksisterende tilgangsnivåer. Det er verdt å merke seg at appen ikke gir oss i Puzzlepart noe innsyn eller tilgang til deres miljø.
+Denne løsningen er en app-registrering, og ikke en selvstendig applikasjon som kjører autonomt med egne rettigheter. App-registreringen gir skriptene mulighet til å kjøre på vegne av en bruker, ved bruk av delegerte rettigheter. Dette betyr at appen arver rettighetene fra brukeren som initierer skriptet, og kun får tilgang til ressursene brukeren selv har tillatelser til som er innenfor brukerens eksisterende tilgangsnivåer. Det er verdt å merke seg at appen ikke gir Prosjektportalen-teamet noe innsyn eller tilgang til deres miljø.
 
 Les mer om endringene som tredde i kraft fra september 2024:
 
 - [Register an Entra ID Application to use with PnP PowerShell](https://pnp.github.io/powershell/articles/registerapplication.html)
 - [PnP PowerShell og Endringer i autentiseringsmetode PnP PowerShell](https://puzzlepart.com/blogg/endringer-i-autentiseringsmetode-pnp-powershell).
 
- Denne modulen benytter API'er som krever at vi har en registrering i AD som tillater at appen blir kjørt overhode. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
+ PnP PowerShell benytter API-er som krever at det finnes en app-registrering i Entra ID som tillater at modulen blir kjørt overhodet. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
 
- Merk at dersom man ikke ønsker å godkjennne PnP Prosjektportalen-appen er det fullt mulig å registrere sin egen app for Interactive login, og angi denne IDen til installasjonsskriptet. Metoden for å gjøre dette er å først kjøre
+ Merk at dersom man ikke ønsker å godkjenne PnP Prosjektportalen-appen er det fullt mulig å registrere sin egen app for Interactive login, og angi denne IDen til installasjonsskriptet. Metoden for å gjøre dette er å først kjøre
 
 ```powershell
 Register-PnPEntraIDAppForInteractiveLogin -ApplicationName "Min virksomhet PnP Interactive Login" -Tenant minvirksomhet.onmicrosoft.com -Interactive
 ```
 
-Deretter må man gjennom en consent-runde for å først logge inn med en global/application admin, deretter for å godkjenne den nye appregistreringen. Merk at kommandoen over også tillater å spesifiere andre rettigheter, dersom man f.eks. ønsker å gi appen færre rettigheter enn default. Etter at appregistreringen er etablert er det viktig å ta vare på clientid som kommer som output fra kommandoen over. Ta vare på den i et passordvelv eller lignende, den kan brukes for videre kommunikasjon med virksomhetens Microsoft 365, inkludert fremtidige oppgraderinger av Prosjektportalen. Denne clientid kan brukes rett inn i Prosjektportalen-installasjonsskriptet, eksempel:
+Deretter må man gjennom en consent-runde for å først logge inn med en global/application admin, deretter for å godkjenne den nye appregistreringen. Merk at kommandoen over også tillater å spesifisere andre rettigheter, dersom man f.eks. ønsker å gi appen færre rettigheter enn default. Etter at appregistreringen er etablert er det viktig å ta vare på clientid som kommer som output fra kommandoen over. Ta vare på den i et passordvelv eller lignende, den kan brukes for videre kommunikasjon med virksomhetens Microsoft 365, inkludert fremtidige oppgraderinger av Prosjektportalen. Denne clientid kan brukes rett inn i Prosjektportalen-installasjonsskriptet, eksempel:
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "da6c31a6-b557-4ac3-9994-7315da06ea3a"
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "<client-id fra din app-registrering>"
 ```
 
 ### Steg 3b: Installer løsningen med PowerShell
@@ -102,10 +102,10 @@ Installerer Prosjektportalen til /sites/prosjektportalen.
 
 **Eksempel 2**
 
-Installerer Prosjektportalen til /sites/prosjektportalen og bruker en egen App Registrering for å autentisere.
+Installerer Prosjektportalen til /sites/prosjektportalen og bruker en egen app-registrering for å autentisere (se steg 3a).
 
 ```PowerShell
-.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "da6c31a6-b557-4ac3-9994-7315da06ea3a"
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen" -ClientId "<client-id fra din app-registrering>"
 ```
 
 **Eksempel 3**
@@ -135,27 +135,35 @@ Oppgraderer Prosjektportalen (/sites/prosjektportalen)
 ### Install.ps1 Syntaks
 
 ```powershell
-Install.ps1 [-Url <String>]
+Install.ps1 -Url <String>
             [-Title <String>]
-            [-GenericCredential <String>]
-            [-ClientId <switch>]
+            [-ClientId <String>]
             [-Language <String>]
-            [-SkipTemplate <switch>]
-            [-SkipSiteDesign <switch>]
-            [-SkipAppPackages <switch>]
-            [-SkipSiteCreation <switch>]
-            [-SkipSearchConfiguration <switch>]
-            [-SkipLoadingBundle <switch>]
-            [-Upgrade <String>]
+            [-SkipTemplate]
+            [-SkipTaxonomy]
+            [-SkipSiteDesign]
+            [-SkipDefaultSiteDesignAssociation]
+            [-SkipAppPackages]
+            [-SkipSiteCreation]
+            [-SkipSearchConfiguration]
+            [-SkipLoadingBundle]
+            [-SkipPingback]
+            [-Upgrade]
+            [-UpgradeExcludeHandlers <String[]>]
             [-SiteDesignName <String>]
+            [-SiteDesignDescription <String>]
+            [-SiteDesignDescriptionChannel <String>]
             [-SiteDesignSecurityGroupId <String>]
             [-TenantAppCatalogUrl <String>]
+            [-Tenant <String>]
+            [-CertificateBase64Encoded <String>]
+            [-CI]
 ```
 
 **Parametere**
 
-Parameter|Type|Required|Description
----------|----|--------|-----------
+Parameter|Type|Påkrevd|Beskrivelse
+---------|----|-------|-----------
 |Url|String|True|URL for portalområdet.|
 |Title|String|False|Tittel for portalområdet. Om ingenting spesifiseres, brukes 'Prosjektportalen'.|
 |ClientId|String|False|Client ID av Entra ID applikasjonen brukt for interactive logins. Default brukes multi-tenant Prosjektportalen appen.|
@@ -175,10 +183,9 @@ Parameter|Type|Required|Description
 |TenantAppCatalogUrl|String|False|URL til app-katalogen. Kan være grei å bruke dersom du nettopp har opprettet en app-katalog.|
 |Language|String|False|Definer English eller Norwegian. Default Norwegian.|
 |CI|switch|False|Brukt av Continuous Integration.|
-|Tenant|String|False|Tenant i tilfelle sertifikat-basert autentisering.|
-|CertificateBase64Encoded|String|False|Base64 encoded sertifikat.|
-|IncludeBAContent|switch|False|Inkluder Bygg & Anlegg innhold (kun ved oppgradering).|
-|UpgradeExcludeHandlers|String[]|False|Hvilke handlers som skal ekskluderes ved oppgradering.|
+|Tenant|String|False|Tenant i tilfelle sertifikatbasert autentisering.|
+|CertificateBase64Encoded|String|False|Base64-kodet sertifikat for sertifikatbasert autentisering.|
+|UpgradeExcludeHandlers|String[]|False|Hvilke handlers som skal ekskluderes ved oppgradering. Standard: `Navigation`, `SupportedUILanguages` og `Files`.|
 |SkipPingback|switch|False|Ikke send installasjonsmeldingen til Prosjektportalen-teamet (fra versjon 1.15). Se under.|
 
 **Installasjonsmelding.** På slutten av installasjonen sender skriptet én melding til Prosjektportalen-teamet, slik at
@@ -190,7 +197,7 @@ parameterne som ble brukt. Fra versjon 1.15 inneholder den ingen brukernavn og i
 
 #### API-administrasjon
 
-Global admin må godkjenne to API-forespørsler på API Administrasjon-siden under SharePoint i Office 365 admin center. URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement.
+Global admin må godkjenne tre API-forespørsler (`Directory.Read.All`, `User.Read.All` og `Group.ReadWrite.All` mot Microsoft Graph) på siden API-administrasjon i SharePoint admin-senteret. URL vil være på formen https://tenant-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/webApiPermissionManagement.
 
 ![Godkjenn API-forespørsler](apiadmin_approve.png)
 
@@ -202,7 +209,7 @@ Global admin / SharePoint admin må angi tilganger til hvem som kan assosiere Pr
 
 ![Rediger innstillinger for hubområde](hubpermissions.png)
 
-Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks. velge Office 365 gruppen som ble opprettet som en del av porteføljeområdet, eller "Employees" for å gi alle muligheten.
+Gi tilgang til de som skal kunne knytte prosjekter til hubområdet, du kan f.eks. velge Microsoft 365-gruppen som ble opprettet som en del av porteføljeområdet, eller "Employees" for å gi alle muligheten.
 
 ![Rediger innstillinger for hubområde](hubpermissions2.png)
 

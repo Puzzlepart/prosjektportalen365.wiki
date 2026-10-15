@@ -1,11 +1,11 @@
-# PP Assistenten
+# Prosjektportalen Assistenten
 
 Denne siden forklarer hva assistenten er og hva den kan. Skal du sette den opp, gå til
-[Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten).
+[Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten).
 
-## Hva er PP Assistenten?
+## Hva er Prosjektportalen Assistenten?
 
-PP Assistenten er et KI-drevet verktøy integrert i Prosjektportalen 365. Den hjelper prosjektledere og porteføljeansvarlige med å få oversikt, skrive utkast og finne mønstre i egne data — direkte fra Prosjektportalen.
+Prosjektportalen Assistenten er et KI-drevet verktøy integrert i Prosjektportalen 365. Den hjelper prosjektledere og porteføljeansvarlige med å få oversikt, skrive utkast og finne mønstre i egne data — direkte fra Prosjektportalen.
 
 Assistenten åpnes som et sidepanel fra bunnen av Prosjektportalen. Hva den tilbyr avhenger av hvor du står: i et **prosjektområde** får du prosjektoperasjonene, på **porteføljeområdet** får du porteføljeoperasjonene.
 
@@ -17,7 +17,7 @@ Assistenten åpnes som et sidepanel fra bunnen av Prosjektportalen. Hva den tilb
 
 Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Oppsettet krever Microsoft Foundry, en Key Vault og at virksomheten registreres hos Prosjektportalen-teamet.
 
-Se [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten). Det tar under en halvtime.
+Se [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten). Det tar under en halvtime.
 
 Når assistenten er aktivert, ser du en assistent-knapp i bunnen av Prosjektportalen. Første gang du klikker, blir du bedt om å logge inn — tillat popup hvis nettleseren blokkerer den.
 
@@ -29,7 +29,7 @@ Assistenten har 18 operasjoner, gruppert etter hva de handler om. Noen bruker KI
 
 Siden beskriver alltid nyeste versjon av assistenten, og virksomheten deres kan ligge bak. Versjonsknappen nederst i
 assistenten viser hvilken versjon dere kjører, og «Hva er nytt» der viser hva som kom i den. Alle endringene per versjon
-står i [Endringslogg for PP Assistenten](Endringslogg-PP-Assistenten).
+står i [Endringslogg for Prosjektportalen Assistenten](Endringslogg-PP-Assistenten).
 
 ### I et prosjektområde
 
@@ -76,6 +76,8 @@ står i [Endringslogg for PP Assistenten](Endringslogg-PP-Assistenten).
 | **Prioritering av idéer** | Vurderer og prioriterer idéer opp mot strategiske mål |
 | **Opprett idéer fra dokument** | Foreslår og oppretter prosjektidéer fra et dokument eller en beskrivelse |
 
+**Opprett listeinnhold** finnes også på porteføljeområdet, for listene der.
+
 Har virksomheten flere Prosjektportalen-huber, kan dere velge hvilken portefølje assistenten skal jobbe mot.
 
 Alle porteføljeanalysene skriver først en oversikt regnet ut fra dataene, og legger KI-sammendraget oppå. Feiler
@@ -110,7 +112,7 @@ Dette betyr at:
 
 Tilgangen til selve assistenten kan i tillegg begrenses til bestemte SharePoint-grupper eller prosjektadminroller — se [Tilgangsstyring](Oppsett-av-PP-Assistenten#tilgangsstyring-i-prosjektportalen).
 
-Dataflyten, tilgangene, telemetrien og anbefalingene for sikkerhetsansvarlige står på [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten).
+Dataflyten, tilgangene, telemetrien og anbefalingene for sikkerhetsansvarlige står på [Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten).
 
 ## Hva det koster
 
@@ -118,7 +120,7 @@ Selve assistenten koster ingenting fra Prosjektportalen-teamet. Virksomheten bet
 
 Merk at 2.0 har seks ganger så mange operasjoner som 1.0, så forbruket vil øke. Har dere stram kvote, ta kontakt.
 
-Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Ønsker dere at vi gjør oppsettet for dere eller bistår utover dette, er det en konsulenttjeneste vi fakturerer etter avtale — kontakt **info@prosjektportalen.no**.
+Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Ønsker dere at vi gjør oppsettet for dere eller bistår utover dette, er det en konsulenttjeneste vi fakturerer etter avtale — kontakt **kontakt@prosjektportalen.no**.
 
 ## Slik er den bygget
 
@@ -134,10 +136,10 @@ Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Øns
 - **Prosjektportalen Copilot**, agenten for Microsoft 365 Copilot, bruker samme API og samme rettigheter som
   assistenten.
 
-Diagram og hva som kreves av dere står i [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten#slik-henger-det-sammen).
+Diagram og hva som kreves av dere står i [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten#slik-henger-det-sammen).
 
 ## Teknisk oppsett
 
-Se [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten) for oppsett, feilsøking og vedlikehold, og
-[Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten) for hva hver innstilling gjør: hvem som ser
+Se [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten) for oppsett, feilsøking og vedlikehold, og
+[Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten) for hva hver innstilling gjør: hvem som ser
 knappen, alle feltene i AssistantConfig og hvordan enkeltoperasjoner slås av.

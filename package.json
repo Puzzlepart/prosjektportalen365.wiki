@@ -1,7 +1,7 @@
 {
   "name": "prosjektportalen-wiki",
   "version": "1.0.0",
-  "description": "Prosjektportalen er en samhandlingsløsning for Microsoft 365. Prosjektportalen er basert på Difis Prosjektveiviser. Dette er en implementasjon av Prosjektportalen for Microsoft 365, der porteføljeområdet settes opp som et hub-område og hvert prosjekt opprettes som en Microsoft 365 gruppe.  ",
+  "description": "Prosjektportalen er en samhandlingsløsning for Microsoft 365. Prosjektportalen er basert på Prosjektveiviseren fra Digitaliseringsdirektoratet (Digdir). Dette er en implementasjon av Prosjektportalen for Microsoft 365, der porteføljeområdet settes opp som et hub-område og hvert prosjekt opprettes som en Microsoft 365-gruppe.",
   "scripts": {
     "prepare": "husky install"
   },

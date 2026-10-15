@@ -1,7 +1,7 @@
-# Konfigurasjon av PP Assistenten
+# Konfigurasjon av Prosjektportalen Assistenten
 
-Denne siden beskriver alle innstillingene som styrer PP Assistenten: hva de gjør, hva standardverdien er, og
-hvem som bør endre dem. Skal du sette opp assistenten første gang, følg [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten)
+Denne siden beskriver alle innstillingene som styrer Prosjektportalen Assistenten: hva de gjør, hva standardverdien er, og
+hvem som bør endre dem. Skal du sette opp assistenten første gang, følg [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten)
 først. Denne siden er oppslagsverket etterpå.
 
 Innstillingene ligger på tre nivåer:
@@ -69,7 +69,7 @@ eneste obligatoriske feltene; oppsettsskriptet skriver dem ut for deg. Resten er
 | --- | --- | --- | --- |
 | `TenantId` | tekst | **Ja** | Entra tenant-id som eier porteføljeområdet. Brukes ved pålogging mot API-et. |
 | `ApiScope` | tekst | **Ja** | Alltid `api://1bf9aa43-3416-493d-8709-b222cf5ac32a/Assistant.Access`. Ett token dekker alle operasjonene. |
-| `PortfolioAccessGroups` | liste av tekst | Nei | SharePoint-grupper på porteføljeområdet som får porteføljeoperasjonene. Anbefalt: `["Porteføljeadministratorer"]`, standardgruppen Prosjektportalen oppretter. Mangler feltet, brukes eiergruppen på porteføljeområdet. |
+| `PortfolioAccessGroups` | liste av tekst | Nei | SharePoint-grupper på porteføljeområdet som får porteføljeoperasjonene. Anbefalt: `["Porteføljeadministratorer"]`, standardgruppen Prosjektportalen oppretter. Mangler feltet, får medlemmer av Porteføljeadministratorer (Portfolio Managers på engelsk installasjon) og eiergruppen på porteføljeområdet tilgang. Områdesamlingsadministratorer på huben får alltid tilgang. |
 | `DisabledOperations` | liste av tekst | Nei | Operasjoner som skjules i menyen for alle brukere, i både prosjekt- og porteføljescope. Nøklene står i [Operasjonsnøkler](#operasjonsnøkler-for-disabledoperations). Tom eller manglende betyr at alt er på. |
 | `PlannerTasksEnabled` | ja/nei | Nei | Om prosjektoperasjonene skal hente Planner-oppgaver. Standard `true`. Sett `false` hvis dere ikke bruker Planner eller ikke har godkjent Graph-tillatelsen `Tasks.Read`. |
 | `FinalReportFolder` | tekst | Nei | Mappe i prosjektets dokumentbibliotek der sluttrapporten lagres. Standard `Sluttrapport`. Opprettes ved behov. |
@@ -142,7 +142,8 @@ Prosjektleder og Prosjekteier tilgangen **Assistenttilgang** i Prosjektadministr
 gjelder fortsatt gruppen.
 
 **Uten erfaringsdeling ut av virksomheten.** `"DisabledOperations": ["ShareExperience", "ProjectExperiences"]`.
-Da forsvinner også delingssteget etter sluttrapporten fra menyen som egen operasjon; sluttrapporten selv er intern.
+Da kan erfaringer heller ikke deles fra sluttrapportutkastet. Selve sluttrapporten lagres bare i prosjektet og sender
+ingenting ut av virksomheten.
 
 **Uten Planner.** `"PlannerTasksEnabled": false`. Sparer ett Graph-kall per prosjektoppslag og fjerner meldingen om
 manglende godkjenning.
@@ -155,5 +156,5 @@ det til modellen. Se også [Oppsett → Kostnader](Oppsett-av-PP-Assistenten#kos
 - **Hvilken KI-modell som brukes** ligger i virksomhetens egen Key Vault, ikke i Prosjektportalen. Bytt modell ved å
   kjøre oppsettsskriptet igjen med nytt modellnavn. Se [Oppsett → Vedlikehold](Oppsett-av-PP-Assistenten#vedlikehold).
 - **Terskler** som «utdatert statusrapport = 30 dager» er faste i denne versjonen. De står i
-  [PP Assistenten → Terskler](PP-Assistenten#terskler-i-porteføljeoperasjonene).
+  [Prosjektportalen Assistenten → Terskler](PP-Assistenten#terskler-i-porteføljeoperasjonene).
 - **Hva brukeren får se av data** følger SharePoint-rettighetene. Assistenten kan ikke gi mer, og ikke mindre.

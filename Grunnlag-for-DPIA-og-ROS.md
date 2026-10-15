@@ -8,7 +8,7 @@
 > så avsnitt kan løftes rett inn i deres egen vurdering.
 
 Siden dekker tre løsninger som ofte brukes sammen: **Prosjektportalen 365**, **Bestillingsportalen** og
-**PP Assistenten**. Bruker dere flere av dem, bør de vurderes samlet, fordi de henger sammen.
+**Prosjektportalen Assistenten**. Bruker dere flere av dem, bør de vurderes samlet, fordi de henger sammen.
 
 ## Hvordan løsningene henger sammen
 
@@ -16,7 +16,7 @@ Siden dekker tre løsninger som ofte brukes sammen: **Prosjektportalen 365**, **
 | --- | --- | --- |
 | Prosjektportalen 365 | Prosjekt- og porteføljestyring i SharePoint og Microsoft 365-grupper | Deres Microsoft 365-tenant |
 | Bestillingsportalen | Bestilling, godkjenning og opprettelse av Teams, grupper og områder, og invitasjon av gjester | Deres tenant og deres Azure-abonnement |
-| PP Assistenten | KI-assistent som oppsummerer, skriver utkast og analyserer prosjekter og porteføljer | Klient i deres tenant, API hos Prosjektportalen-teamet, KI-modell og Key Vault i deres Azure-abonnement |
+| Prosjektportalen Assistenten | KI-assistent som oppsummerer, skriver utkast og analyserer prosjekter og porteføljer | Klient i deres tenant, API hos Prosjektportalen-teamet, KI-modell og Key Vault i deres Azure-abonnement |
 
 Tre sammenhenger er viktige for vurderingen:
 
@@ -37,7 +37,7 @@ Tre sammenhenger er viktige for vurderingen:
 | --- | --- |
 | Prosjektportalen 365 | Leverandør av programvaren (åpen kildekode). Ingen tilgang til dataene deres |
 | Bestillingsportalen | Leverandør av programvaren (åpen kildekode). Ingen tilgang til dataene deres |
-| PP Assistenten | Databehandler, etter [standard databehandleravtale](https://www.prosjektportalen.no/personvern) |
+| Prosjektportalen Assistenten | Databehandler, etter [standard databehandleravtale](https://www.prosjektportalen.no/personvern) |
 | Installasjonsmeldinger og katalogtelemetri | Behandlingsansvarlig, for innsikt i hvilke versjoner og maler som er i bruk |
 
 Bistand der Prosjektportalen-teamet får tilgang til tenanten deres, reguleres i egen avtale.
@@ -76,14 +76,14 @@ bredeste er `Sites.FullControl.All` (SharePoint) og `Group.ReadWrite.All`; gjest
 [Datatilgang og sikkerhet](https://github.com/Puzzlepart/bestillingsportalen/blob/main/Data-access-security.md), og
 alle lister og felt står i [Datalagre](https://github.com/Puzzlepart/bestillingsportalen/blob/main/Data-stores.md).
 
-### PP Assistenten
+### Prosjektportalen Assistenten
 
 Assistenten leser med brukerens rettigheter fra Prosjektportalen og Planner, og sender teksten via
 Prosjektportalen-teamets API til KI-modellen i deres eget Azure-abonnement. Den leser blant annet statusrapporter,
 fasesjekklister, interessentregisteret, usikkerheter, gevinster, leveranser, prosjektloggen og dokumenter brukeren
 velger. Den leser ikke ressursallokeringen. Spørsmål, dokumenttekst og svar lagres ikke hos Prosjektportalen-teamet.
 
-Hele beskrivelsen står på [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten) og i
+Hele beskrivelsen står på [Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten) og i
 [behandlingsbeskrivelsen](https://www.prosjektportalen.no/personvern/pp-assistenten-behandlingsbeskrivelse).
 
 ### Hva som sendes ut av tenanten
@@ -93,8 +93,8 @@ Hele beskrivelsen står på [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assisten
 | Installasjonsskriptet til Prosjektportalen | Adressen til porteføljeområdet, versjon, kanal, tidspunkt og navnene på parameterne som ble brukt. Til og med versjon 1.14 også innloggingsnavnet til den som installerte og hele kommandolinjen | Prosjektportalen-teamets Azure-abonnement | Fra versjon 1.15: `-SkipPingback` |
 | Installasjonsskriptet til Bestillingsportalen | Adressen til bestillingsområdet, versjon, tidspunkt og navnene på parameterne som ble brukt. Til og med versjon 1.0.0 også brukernavnet til den som installerte og hele kommandolinjen | Samme mottaker | Fra versjonen etter 1.0.0: `-SkipPingback` |
 | Malkatalogen i Prosjektportalen | Tenant-id, adressen til porteføljeområdet, hvilken malpakke og versjon som ble installert, oppdatert eller fjernet, og en avkortet feilmelding. Ingenting om sluttbrukere eller prosjektinnhold | Prosjektportalen-teamets tjeneste for katalogtelemetri, lagret i EU (Frankfurt) | Ja: `CatalogTelemetryEnabled` = `0` i Globale innstillinger |
-| PP Assistenten | Prosjektdata brukeren ber om, behandlet i minnet og videresendt til deres KI-modell; bruksstatistikk | Prosjektportalen-teamets API i Azure Norway East | Ja, ved å slå av assistenten |
-| PP Assistenten, «Del erfaring» | Erfaringen brukeren aktivt sender inn | Moderering hos Prosjektportalen-teamet, publisering på prosjektportalen.no | Ja: `DisabledOperations` |
+| Prosjektportalen Assistenten | Prosjektdata brukeren ber om, behandlet i minnet og videresendt til deres KI-modell; bruksstatistikk | Prosjektportalen-teamets API i Azure Norway East | Ja, ved å slå av assistenten |
+| Prosjektportalen Assistenten, «Del erfaring» | Erfaringen brukeren aktivt sender inn | Moderering hos Prosjektportalen-teamet, publisering på prosjektportalen.no | Ja: `DisabledOperations` |
 
 Prosjektportalen henter i tillegg versjonsinformasjon og malkatalogen fra GitHub i nettleseren. Det sendes ingen
 data om virksomheten utover en vanlig nettleserforespørsel.
@@ -107,19 +107,19 @@ sannsynlighet og konsekvens ut fra deres egen bruk.
 | # | Risiko | Gjelder | Innebygd i løsningen | Det dere kan gjøre |
 | --- | --- | --- | --- | --- |
 | 1 | Personer får tilgang til prosjektdata de ikke skal ha, gjennom feil medlemskap eller gjester | Alle tre | Prosjektportalen og assistenten følger SharePoint-rettighetene. Bestillingsportalen har godkjenningsflyt og registrerer sponsor for gjester | Godkjenn bestillinger bevisst, gjennomgå tilganger jevnlig, og bruk tilgangsgjennomganger i Entra ID for gjester |
-| 2 | Assistenten sammenstiller data brukeren har tilgang til, men aldri ville funnet selv, for eksempel på tvers av porteføljen | PP Assistenten | Delegert tilgang. Porteføljeoperasjonene er begrenset til porteføljegruppene | Rydd i overdeling før utrulling, begrens porteføljetilgangen, og slå av operasjoner dere ikke trenger |
-| 3 | Særlige kategorier personopplysninger havner i fritekst, for eksempel helseopplysninger i en fraværskommentar eller i prosjektloggen | Prosjektportalen, PP Assistenten | Assistenten leser ikke ressursallokeringen. Spørsmål og svar lagres ikke | Gi retningslinjer for hva som skrives i fritekstfelt |
-| 4 | Vurderinger av enkeltpersoner i interessentregisteret sendes til KI-modellen og gjengis i utkast | Prosjektportalen, PP Assistenten | Utkast lagres bare når brukeren velger det | Vurder hvordan interessentregisteret brukes, og om personvurderinger hører hjemme der |
-| 5 | Feil eller oppdiktede KI-svar brukes som beslutningsgrunnlag | PP Assistenten | Porteføljeoversiktene beregnes fra dataene før KI legges på. Svar er forslag, og ingenting skrives uten at brukeren godkjenner | Opplæring, og ingen automatiserte avgjørelser om personer |
-| 6 | Tekst i et dokument prøver å styre KI-modellen (prompt-injeksjon) | PP Assistenten | Dokumenttekst rammes inn som data, modellen kan ikke kjøre kode, og svar vises som tekst | Opplæring |
-| 7 | Data forlater virksomheten gjennom erfaringsdeling | PP Assistenten | Bare ved aktiv innsending, automatisk vasking, samtykke for kontaktopplysninger og manuell moderering | Slå av erfaringsdeling om den ikke passer rutinene |
-| 8 | KI-nøkkelen kommer på avveie og modellen misbrukes | PP Assistenten | Nøkkelen ligger bare i deres Key Vault, og sendes aldri til nettleseren | Egen Key Vault, kvotegrense og budsjettvarsel, og jevnlig rotasjon |
-| 9 | Prosjektportalen-teamets driftsmiljø kompromitteres | PP Assistenten | Ingen lagring av innhold, føderert identitet uten hemmelighet, og tenant-isolasjon i API-et | Overvåk lesingen av Key Vault, og trekk tilbake godkjenningen i Entra ID ved mistanke |
+| 2 | Assistenten sammenstiller data brukeren har tilgang til, men aldri ville funnet selv, for eksempel på tvers av porteføljen | Prosjektportalen Assistenten | Delegert tilgang. Porteføljeoperasjonene er begrenset til porteføljegruppene | Rydd i overdeling før utrulling, begrens porteføljetilgangen, og slå av operasjoner dere ikke trenger |
+| 3 | Særlige kategorier personopplysninger havner i fritekst, for eksempel helseopplysninger i en fraværskommentar eller i prosjektloggen | Prosjektportalen, Prosjektportalen Assistenten | Assistenten leser ikke ressursallokeringen. Spørsmål og svar lagres ikke | Gi retningslinjer for hva som skrives i fritekstfelt |
+| 4 | Vurderinger av enkeltpersoner i interessentregisteret sendes til KI-modellen og gjengis i utkast | Prosjektportalen, Prosjektportalen Assistenten | Utkast lagres bare når brukeren velger det | Vurder hvordan interessentregisteret brukes, og om personvurderinger hører hjemme der |
+| 5 | Feil eller oppdiktede KI-svar brukes som beslutningsgrunnlag | Prosjektportalen Assistenten | Porteføljeoversiktene beregnes fra dataene før KI legges på. Svar er forslag, og ingenting skrives uten at brukeren godkjenner | Opplæring, og ingen automatiserte avgjørelser om personer |
+| 6 | Tekst i et dokument prøver å styre KI-modellen (prompt-injeksjon) | Prosjektportalen Assistenten | Dokumenttekst rammes inn som data, modellen kan ikke kjøre kode, og svar vises som tekst | Opplæring |
+| 7 | Data forlater virksomheten gjennom erfaringsdeling | Prosjektportalen Assistenten | Bare ved aktiv innsending, automatisk vasking, samtykke for kontaktopplysninger og manuell moderering | Slå av erfaringsdeling om den ikke passer rutinene |
+| 8 | KI-nøkkelen kommer på avveie og modellen misbrukes | Prosjektportalen Assistenten | Nøkkelen ligger bare i deres Key Vault, og sendes aldri til nettleseren | Egen Key Vault, kvotegrense og budsjettvarsel, og jevnlig rotasjon |
+| 9 | Prosjektportalen-teamets driftsmiljø kompromitteres | Prosjektportalen Assistenten | Ingen lagring av innhold, føderert identitet uten hemmelighet, og tenant-isolasjon i API-et | Overvåk lesingen av Key Vault, og trekk tilbake godkjenningen i Entra ID ved mistanke |
 | 10 | De brede applikasjonstillatelsene misbrukes ved at noen endrer Logic Apps eller runbooks | Bestillingsportalen | Managed identities, ingen hemmeligheter som kan lekke | Begrens hvem som har Contributor-roller på ressursgruppen, og behandle dem som SharePoint-administratorer |
 | 11 | En annen SharePoint Framework-løsning bruker Graph-tillatelsene Prosjektportalen har fått | Prosjektportalen | – | Kontroller hvem som kan publisere i app-katalogen |
 | 12 | Gjester blir liggende med tilgang etter at behovet er borte | Bestillingsportalen | Sponsor registreres på gjestekontoen. Valgfri felles gruppe for gjester | Livssyklus og tilgangsgjennomgang for gjester |
 | 13 | Eldre installasjonsskript sender brukernavnet til den som installerte og hele kommandolinjen ut av tenanten | Prosjektportalen, Bestillingsportalen | Fra Prosjektportalen 1.15 og versjonen av Bestillingsportalen etter 1.0.0 sendes verken brukernavn eller parameterverdier, og meldingen kan slås av | Oppgrader, eller kjør med `-SkipPingback`. Ikke lim inn hemmeligheter som sertifikater direkte på kommandolinjen |
-| 14 | Assistentens API er utilgjengelig | PP Assistenten | Prosjektportalen og Bestillingsportalen virker uavhengig av API-et | Ingen tiltak nødvendig for resten av løsningen |
+| 14 | Assistentens API er utilgjengelig | Prosjektportalen Assistenten | Prosjektportalen og Bestillingsportalen virker uavhengig av API-et | Ingen tiltak nødvendig for resten av løsningen |
 
 ## Spørsmål dere må svare på selv
 
@@ -139,7 +139,7 @@ sannsynlighet og konsekvens ut fra deres egen bruk.
 
 | Hva | Hvor |
 | --- | --- |
-| Sikkerhet i assistenten | [Sikkerhet i PP Assistenten](Sikkerhet-i-PP-Assistenten) |
+| Sikkerhet i assistenten | [Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten) |
 | Databehandleravtale og behandlingsbeskrivelse for assistenten | [prosjektportalen.no/personvern](https://www.prosjektportalen.no/personvern) |
 | Graph-tillatelsene i Prosjektportalen | [API-godkjenninger](API‐godkjenninger) |
 | Komponenter og tilganger i Bestillingsportalen | [Teknisk løsningsbeskrivelse](https://github.com/Puzzlepart/bestillingsportalen/blob/main/Teknisk-losningsbeskrivelse.md) |

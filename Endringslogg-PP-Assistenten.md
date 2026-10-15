@@ -1,6 +1,6 @@
-# Endringslogg for PP Assistenten
+# Endringslogg for Prosjektportalen Assistenten
 
-Endringene i [PP Assistenten](PP-Assistenten) per versjon, nyeste først. Siden oppdateres når en ny
+Endringene i [Prosjektportalen Assistenten](PP-Assistenten) per versjon, nyeste først. Siden oppdateres når en ny
 versjon er ute.
 
 Versjonsknappen nederst i assistenten viser hvilken versjon dere kjører, og «Hva er nytt» der viser

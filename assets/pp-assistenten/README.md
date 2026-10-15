@@ -1,4 +1,4 @@
-Denne mappen inneholder skjermbilder for PP Assistenten wiki-siden.
+Denne mappen inneholder skjermbilder for Prosjektportalen Assistenten wiki-siden.
 
 Følgende skjermbilder bør legges til:
 

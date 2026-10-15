@@ -8,7 +8,57 @@
 
 # Om Prosjektportalen
 
-Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står fritt til å ta løsningen i bruk og bruke den så mye som de ønsker. Merk at dette er ikke er et produkt som noen selger, og løsningen har derfor ingen garantier om feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Vi tilbyr forvaltningsavtale for kunder som ønsker en slik sikkerhet, ta kontakt med [tarjei.ormestoyl@crayon.no](mailto:tarjei.ormestoyl@crayon.no).
+Prosjektportalen er et prosjektstyringsverktøy for Microsoft 365, bygget på [Prosjektveiviseren](https://prosjektveiviseren.digdir.no/), Digitaliseringsdirektoratets anbefalte prosjektmodell. Løsningen gir prosjektledere et ferdig oppsatt arbeidsområde for hvert prosjekt, og gir ledelsen og porteføljeansvarlige oversikt over alle prosjektene på ett sted.
+
+Prosjektportalen installeres i virksomhetens egen Microsoft 365-tenant og består av to deler:
+
+- **Porteføljeområdet** er et SharePoint-hubområde der nye prosjekter opprettes fra maler, og der porteføljeoversikten samler prosjektinformasjon og statusrapporter fra alle prosjektene.
+- **Prosjektområdene** opprettes som Microsoft 365-grupper, med Teams, Planner og SharePoint. Hvert prosjekt får lister og standardinnhold for å gjennomføre prosjektet etter Prosjektveiviseren: faser og fasesjekkpunkter, statusrapportering, usikkerheter, interessenter, nytte, leveranser og Planner-oppgaver.
+
+I tillegg følger det med en idémodul for å samle inn og behandle prosjektidéer, maler for program og overordnede prosjekter, og tilleggsinnhold for bygg- og anleggsprosjekter. Prosjektportalen kan installeres på norsk eller engelsk.
+
+To tilleggsløsninger fra Prosjektportalen-teamet henger tett sammen med Prosjektportalen: [Prosjektportalen Assistenten](#-prosjektportalen-assistenten), en KI-assistent i prosjekt- og porteføljeområdene, og [Bestillingsportalen](#-bestillingsportalen), for styrt bestilling av prosjektområder og andre samarbeidsområder.
+
+# Eierskap, drift og forvaltning
+
+## Åpen kildekode
+
+Prosjektportalen er åpen kildekode under [MIT-lisensen](https://github.com/Puzzlepart/prosjektportalen365/blob/main/LICENSE). Alle står fritt til å ta løsningen i bruk, uten lisenskostnader eller bindinger. Kildekoden ligger på [GitHub](https://github.com/Puzzlepart/prosjektportalen365).
+
+Første versjon ble utviklet for Asker kommune og KommIT av Puzzlepart, som senere ble en del av Crayon og i dag er en del av SoftwareOne. Siden har videreutviklingen vært et spleiselag mellom Prosjektportalen-teamet og kundene. Ny funksjonalitet finansieres i stor grad av *kundesponsorer*: virksomheter som betaler for en forbedring de trenger, som deretter blir tilgjengelig for alle.
+
+## Hvem forvalter løsningen
+
+Prosjektportalen forvaltes og videreutvikles av **Prosjektportalen-teamet**, som primært består av ansatte hos SoftwareOne. Teamet lager nye versjoner, retter feil, holder løsningen oppdatert mot endringer i Microsoft 365 og vedlikeholder denne wikien.
+
+## Hvem drifter hva
+
+Prosjektportalen kjører i virksomhetens egen tenant. Virksomheten drifter derfor sin egen installasjon: installasjon og oppgradering, tilganger, konfigurasjon og innhold.
+
+Prosjektportalen-teamet drifter de få sentrale tjenestene som løsningene bruker:
+
+- webappen og API-et til Prosjektportalen Assistenten
+- erfaringsdelingen på [prosjektportalen.no](https://prosjektportalen.no)
+- mottaket av installasjonsmeldinger og telemetri fra malkatalogen
+
+Hva som sendes til disse tjenestene, står i [Grunnlag for DPIA og ROS](Grunnlag-for-DPIA-og-ROS).
+
+## Support og forvaltningsavtale
+
+Prosjektportalen er ikke et produkt som selges, og løsningen har derfor ingen garantier for feilretting, tid til retting av feil, oppgradering til nyere versjoner eller support. Prosjektportalen-teamet tilbyr forvaltningsavtale for virksomheter som ønsker en slik sikkerhet. Bistand utover dokumentasjonen er en fakturerbar tjeneste.
+
+| Hva | Hvor |
+| --- | --- |
+| Forvaltningsavtale, bistand, videreutvikling og kundesponsing | [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) |
+| Tekniske spørsmål om installasjon og oppsett | [setup@prosjektportalen.no](mailto:setup@prosjektportalen.no) |
+| Feil og forslag til forbedringer | [Issues på GitHub](https://github.com/Puzzlepart/prosjektportalen365/issues) |
+
+Bidrag i form av issues og pull requests er velkomne.
+
+# Arkitektur
+[[load:./Arkitektur.md]]
+
+[_[Arkitektur](Arkitektur)_]
 
 # Fotavtrykk i Microsoft 365
 [[load:./Fotavtrykk-i-Microsoft-365.md]]
@@ -45,18 +95,37 @@ Løsningen er åpen kildekode uten lisensiering og bindinger, og alle står frit
 
 [_[Tilpasninger i Prosjektportalen](Tilpasninger-i-Prosjektportalen-365)_]
 
-# PP Assistenten
+# Prosjektportalen på engelsk
+[[load:./Prosjektportalen-på-engelsk.md]]
 
-PP Assistenten er en KI-assistent integrert i Prosjektportalen. Den hjelper prosjektledere og porteføljeansvarlige med å få oversikt, skrive utkast og finne mønstre i egne data — direkte fra prosjekt- eller porteføljeområdet. Den lager blant annet utkast til sluttrapport etter Prosjektveiviserens mal, samler status og fasesjekkliste i ett dypdykk, forbereder faseoverganger, og svarer på spørsmål stilt med egne ord. På porteføljenivå følger den opp rapportering, varsler om prosjekter på vei feil vei og finner hull i datakvaliteten.
+[_[Prosjektportalen på engelsk](Prosjektportalen-på-engelsk)_]
+
+# Prosjektportalen Assistenten
+
+Prosjektportalen Assistenten er en KI-assistent integrert i Prosjektportalen. Den hjelper prosjektledere og porteføljeansvarlige med å få oversikt, skrive utkast og finne mønstre i egne data — direkte fra prosjekt- eller porteføljeområdet. Den lager blant annet utkast til sluttrapport etter Prosjektveiviserens mal, samler status og fasesjekkliste i ett dypdykk, forbereder faseoverganger, og svarer på spørsmål stilt med egne ord. På porteføljenivå følger den opp rapportering, varsler om prosjekter på vei feil vei og finner hull i datakvaliteten.
 
 Assistenten er **avslått som standard** og må aktiveres av en IT-administrator. Den er en opt-in-funksjon på toppen av Prosjektportalen: virksomheten tar med sine egne KI-modeller i Microsoft Foundry og sin egen Key Vault, og alt bygger på virksomhetens egne data. Assistenten opererer med **delegerte tilganger** — den ser og endrer kun det den påloggede brukeren selv har tilgang til.
 
-[_[Om PP Assistenten — hva den er og hva den kan](PP-Assistenten)_]
+[_[Om Prosjektportalen Assistenten — hva den er og hva den kan](PP-Assistenten)_]
 
-[_[Oppsett av PP Assistenten — teknisk veiledning](Oppsett-av-PP-Assistenten)_]
+[_[Oppsett av Prosjektportalen Assistenten — teknisk veiledning](Oppsett-av-PP-Assistenten)_]
 
-[_[Konfigurasjon av PP Assistenten — hva hver innstilling gjør](Konfigurasjon-av-PP-Assistenten)_]
+[_[Konfigurasjon av Prosjektportalen Assistenten — hva hver innstilling gjør](Konfigurasjon-av-PP-Assistenten)_]
 
-[_[Sikkerhet i PP Assistenten — for sikkerhetsansvarlige](Sikkerhet-i-PP-Assistenten)_]
+[_[Sikkerhet i Prosjektportalen Assistenten — for sikkerhetsansvarlige](Sikkerhet-i-PP-Assistenten)_]
+
+[_[Endringslogg for Prosjektportalen Assistenten](Endringslogg-PP-Assistenten)_]
+
+[_[Grunnlag for DPIA og ROS — Prosjektportalen, Bestillingsportalen og assistenten](Grunnlag-for-DPIA-og-ROS)_]
+
+# Bestillingsportalen
+
+Bestillingsportalen er en egen løsning fra Prosjektportalen-teamet for styrt selvbetjening av samarbeidsområder i Microsoft 365. Brukerne bestiller Teams, Microsoft 365-grupper, SharePoint-områder og Viva Engage-fellesskap fra en webdel eller en Teams-app. Bestillingen godkjennes i en konfigurerbar Power Automate-flyt, og området opprettes automatisk med navnekonvensjoner, maler og merker virksomheten har bestemt. Løsningen kan også invitere eksterne gjester, med bestilleren registrert som sponsor i Entra ID.
+
+Sammen med Prosjektportalen passer den for virksomheter som har slått av fri opprettelse av grupper og områder: et prosjektområde fra Prosjektportalen kan registreres som en områdetype og bestilles gjennom den samme godkjenningsflyten, uten at brukerne selv trenger rettigheter til å opprette grupper. Se også [Du ser ikke 'Opprett område'-knappen](Feilsøking-etter-installasjon#du-ser-ikke-opprett-område-knappen-på-porteføljeområdet).
+
+Bestillingsportalen er åpen kildekode, installeres separat og kjører i virksomhetens egen tenant og eget Azure-abonnement, med Logic Apps og Azure Automation som autentiserer med managed identities, uten hemmeligheter.
+
+[_[Om Bestillingsportalen — bestillingsportalen.no](https://bestillingsportalen.no)_]
 
 [_[Grunnlag for DPIA og ROS — Prosjektportalen, Bestillingsportalen og assistenten](Grunnlag-for-DPIA-og-ROS)_]

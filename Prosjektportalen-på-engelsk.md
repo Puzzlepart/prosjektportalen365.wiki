@@ -1,6 +1,6 @@
 ## Bakgrunn for Prosjektportalen på engelsk
 
-Siden Prosjektportalen så dagens lys i 2014 har særlig étt ønske stadig kommet tilbake: Engelsk versjon av Prosjektportalen. På et tidspunkt i versjon 2 av Prosjektportalen (storhetstid 2017-2020) hadde vi faktisk støtte for engelsk versjon. Siden Prosjektportalen 365 så dagens lys i 2019 har derimot engelsk språk i Prosjektportalen ikke vært på menyen. Det har likevel hele tiden vært etterspurt fra flere virksomheter, spesielt innen akademia og privat sektor. Vi har valgt å fokusere på å forbedre standardversjonen av løsningen, legge til de funksjonene vi mener er nødvendige, og fikse de utfordringene og feilene som er uheldige for brukeropplevelsen. Vi har tradisjonelt heller ikke ønsket å investere store summer i Prosjektportalen uten å ha med "kundesponsorer" - Prosjektportalen skal hovedsakelig være kundefinansiert og brukerbehovene skal drive løsningen fremover. Likevel gjorde vi et hederlig unntak for engelsk støtte i Prosjektportalen, og vi har siden april 2025 jobbet med denne funksjonaliteten. Endelig er vi klare for å slippe den engelske versjonen til våre deilige brukere! Engelsk språkstøtte er tilgjengelig fra versjon 1.12 av Prosjektportalen, lansert 05. november 2025.
+Siden Prosjektportalen så dagens lys i 2014 har særlig ett ønske stadig kommet tilbake: Engelsk versjon av Prosjektportalen. På et tidspunkt i versjon 2 av Prosjektportalen (storhetstid 2017-2020) hadde vi faktisk støtte for engelsk versjon. Siden Prosjektportalen 365 så dagens lys i 2019 har derimot engelsk språk i Prosjektportalen ikke vært på menyen. Det har likevel hele tiden vært etterspurt fra flere virksomheter, spesielt innen akademia og privat sektor. Vi har valgt å fokusere på å forbedre standardversjonen av løsningen, legge til de funksjonene vi mener er nødvendige, og fikse de utfordringene og feilene som er uheldige for brukeropplevelsen. Vi har tradisjonelt heller ikke ønsket å investere store summer i Prosjektportalen uten å ha med "kundesponsorer" - Prosjektportalen skal hovedsakelig være kundefinansiert og brukerbehovene skal drive løsningen fremover. Likevel gjorde vi et hederlig unntak for engelsk støtte i Prosjektportalen, og vi har siden april 2025 jobbet med denne funksjonaliteten. Endelig er vi klare for å slippe den engelske versjonen til våre deilige brukere! Engelsk språkstøtte er tilgjengelig fra versjon 1.12 av Prosjektportalen, lansert 05. november 2025.
 
 ## Teknisk implementasjon
  
@@ -51,9 +51,9 @@ Faktisk har vi fra dag 1 inkludert oversettelser for både norsk og engelsk i te
 
 Dette vil være en naturlig prioritering fremover, og vi har dialog med en kundesponsor. Mer informasjon kommer.
 
-### Hva med engelsk versjon av PP Assistenten?
+### Hva med engelsk versjon av Prosjektportalen Assistenten?
 
-Vi har ikke støtte for engelsk versjon av PP Assistenten, men trolig er dette et behov som vil melde seg.
+Vi har ikke støtte for engelsk versjon av Prosjektportalen Assistenten, men trolig er dette et behov som vil melde seg.
 
 ### Kommer Prosjektportalen på flere språk? Svensk, dansk, samisk, portugisisk?
 

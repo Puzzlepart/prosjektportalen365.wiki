@@ -1,11 +1,11 @@
-# Sikkerhet i PP Assistenten
+# Sikkerhet i Prosjektportalen Assistenten
 
-PP Assistenten er en KI-assistent i Prosjektportalen 365. Den hjelper prosjektledere og porteføljeansvarlige med
+Prosjektportalen Assistenten er en KI-assistent i Prosjektportalen 365. Den hjelper prosjektledere og porteføljeansvarlige med
 oppsummeringer, rapportutkast og analyser av virksomhetens egne prosjektdata. Dette dokumentet beskriver hvordan
 løsningen er bygget, hvilke data som behandles hvor, hvilke tilganger dere godkjenner, og hva dere selv kan styre.
-Beskrivelsen gjelder PP Assistenten 2.x, som har vært i produksjon siden 15. september 2026.
+Beskrivelsen gjelder Prosjektportalen Assistenten 2.x, som har vært i produksjon siden 15. september 2026.
 
-Den trinnvise oppsettsguiden står på [Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten).
+Den trinnvise oppsettsguiden står på [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten).
 
 ## Kort fortalt
 
@@ -223,7 +223,7 @@ Tilgangsstyringen og `DisabledOperations` bestemmer hva menyen viser. De er ikke
 grensen er alltid brukerens rettigheter i SharePoint, som assistenten aldri går forbi.
 
 Hva hver innstilling gjør, står på
-[Konfigurasjon av PP Assistenten](Konfigurasjon-av-PP-Assistenten).
+[Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten).
 
 ## Anbefalinger
 
@@ -256,14 +256,14 @@ Fordi alt skjer som brukeren eller mot deres egne ressurser, finner dere spor i 
 Oppsettet krever en Entra-administrator som kan gi admin-consent, en eier av Azure-abonnementet, og en eier av
 porteføljeområdet i Prosjektportalen. Oppsettsskriptet er åpen kildekode, viser hva det vil gjøre før noe endres,
 skriver aldri ut nøkler og skriver ikke til SharePoint. Roller, steg og skriptet står på
-[Oppsett av PP Assistenten](Oppsett-av-PP-Assistenten).
+[Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten).
 
 Registreringen hos Prosjektportalen-teamet består av tenant-id, tenantnavn, adressen til porteføljeområdet,
 navnet på Key Vault og virksomhetsnavnet. Den inneholder ingen nøkler.
 
 ## Databehandleravtale, DPIA og ROS
 
-Databehandleravtalen og behandlingsbeskrivelsen for PP Assistenten står på
+Databehandleravtalen og behandlingsbeskrivelsen for Prosjektportalen Assistenten står på
 [prosjektportalen.no/personvern](https://www.prosjektportalen.no/personvern).
 
 Skal dere gjøre en vurdering av personvernkonsekvenser (DPIA) eller en ROS-analyse, er
@@ -275,4 +275,4 @@ Bestillingsportalen, som henger sammen med assistenten.
 | Hva | Hvor |
 | --- | --- |
 | Registrering, oppsett og spørsmål om sikkerhet | setup@prosjektportalen.no |
-| Avtaler og bistand | info@prosjektportalen.no |
+| Avtaler, bistand og generelle henvendelser | kontakt@prosjektportalen.no |
