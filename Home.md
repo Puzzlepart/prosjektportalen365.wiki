@@ -127,7 +127,7 @@ To tilleggsløsninger fra Prosjektportalen-teamet henger tett sammen med Prosjek
 
 Prosjektportalen er åpen kildekode under [MIT-lisensen](https://github.com/Puzzlepart/prosjektportalen365/blob/main/LICENSE). Alle står fritt til å ta løsningen i bruk, uten lisenskostnader eller bindinger. Kildekoden ligger på [GitHub](https://github.com/Puzzlepart/prosjektportalen365).
 
-Første versjon ble utviklet for Asker kommune og KommIT av Puzzlepart, som senere ble en del av Crayon og i dag er en del av SoftwareOne. Siden har videreutviklingen vært et spleiselag mellom Prosjektportalen-teamet og kundene, i perioder med støtte fra SkatteFunn. Ny funksjonalitet finansieres i stor grad av *kundesponsorer*: virksomheter som betaler for en forbedring de trenger, som deretter blir tilgjengelig for alle.
+Første versjon ble utviklet for Asker kommune og KommIT av Puzzlepart, som senere ble en del av Crayon og i dag er en del av SoftwareOne. Siden har videreutviklingen vært et spleiselag mellom Prosjektportalen-teamet og kundene. Ny funksjonalitet finansieres i stor grad av *kundesponsorer*: virksomheter som betaler for en forbedring de trenger, som deretter blir tilgjengelig for alle.
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hvem-forvalter-lsningen)
@@ -239,6 +239,7 @@ Løsningen settes opp i kundens egen tenant, og alle prosjektdata blir liggende 
 ## ➤ Oppsett i Microsoft 365
 
 Følgende blir installert i Microsoft 365-tenanten:
+
 1. En Microsoft 365-gruppe settes opp som porteføljeområde og blir et hub-område for prosjektene
 2. Site script og site design installeres i tenanten og blir tilgjengelig som områdemal for samhandling. Merk at tilgangen til områdemalen kan begrenses til en sikkerhetsgruppe i Entra ID med parameteren `-SiteDesignSecurityGroupId` til installasjonsskriptet.
 3. App-pakker lastes opp i app-katalogen - disse inkluderer API-forespørsler som må godkjennes av en Global Administrator.
@@ -253,7 +254,7 @@ Følgende blir installert i Microsoft 365-tenanten:
 - **Installasjonsmelding.** Installasjonsskriptet sender én melding til Prosjektportalen-teamet med adressen til porteføljeområdet, versjon og kanal. Fra versjon 1.15 kan den slås av med `-SkipPingback`.
 - **Malkatalogen** sender telemetri om hvilke malpakker som installeres. Den kan slås av med `CatalogTelemetryEnabled` i Globale innstillinger.
 - **Versjonsinformasjon og malkatalog** hentes fra GitHub i nettleseren.
-- **Prosjektportalen Assistenten** er av som standard. Slås den på, går KI-kallene via Prosjektportalen-teamets API til virksomhetens egne modeller i Azure. Se [Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten).
+- **Prosjektportalen Assistenten** er ikke installert som standard. Slås den på, går KI-kallene via Prosjektportalen-teamets API til virksomhetens egne modeller i Azure. Se [Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten).
 
 
 [_[Fotavtrykk i Microsoft 365](Fotavtrykk-i-Microsoft-365)_]
