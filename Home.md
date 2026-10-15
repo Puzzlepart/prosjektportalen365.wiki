@@ -311,6 +311,12 @@ Parameter|Type|Required|Description
 |CertificateBase64Encoded|String|False|Base64 encoded sertifikat.|
 |IncludeBAContent|switch|False|Inkluder Bygg & Anlegg innhold (kun ved oppgradering).|
 |UpgradeExcludeHandlers|String[]|False|Hvilke handlers som skal ekskluderes ved oppgradering.|
+|SkipPingback|switch|False|Ikke send installasjonsmeldingen til Prosjektportalen-teamet (fra versjon 1.15). Se under.|
+
+**Installasjonsmelding.** På slutten av installasjonen sender skriptet én melding til Prosjektportalen-teamet, slik at
+teamet ser hvilke versjoner som er i bruk: adressen til porteføljeområdet, versjon, kanal, tidspunkt og navnene på
+parameterne som ble brukt. Fra versjon 1.15 inneholder den ingen brukernavn og ingen parameterverdier, og
+`-SkipPingback` slår den av. Se også [Grunnlag for DPIA og ROS](Grunnlag-for-DPIA-og-ROS).
 
 ### Steg 4: Manuelle steg etter installasjonen
 
