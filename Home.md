@@ -49,10 +49,13 @@
 			* [Verifiser hvem som kan gjøre hub-tilknytning](#verifiser-hvem-som-kan-gjre-hub-tilknytning)
 			* [Verifisering](#verifisering)
 * [➤ Oppgradering](#-oppgradering)
+	* [➤ Før du oppgraderer](#-fr-du-oppgraderer)
+	* [➤ Hente pakken](#-hente-pakken)
 	* [➤ Steg 1: Oppgrader løsningen med PowerShell](#-steg-1-oppgrader-lsningen-med-powershell)
 		* [Eksempel på script for oppgradering](#eksempel-p-script-for-oppgradering)
 	* [➤ Steg 2 (valgfritt): Oppgrader eksisterende prosjekter med PowerShell](#-steg-2-valgfritt-oppgrader-eksisterende-prosjekter-med-powershell)
 		* [Eksempel på skriptkjøring](#eksempel-p-skriptkjring)
+	* [➤ Etter oppgraderingen](#-etter-oppgraderingen)
 	* [➤ Hva blir påvirket ved oppgradering](#-hva-blir-pvirket-ved-oppgradering)
 		* [Lister](#lister)
 			* [Maloppsett](#maloppsett)
@@ -65,6 +68,20 @@
 		* [Områdekolonner](#omrdekolonner)
 		* [Innholdstyper](#innholdstyper)
 		* [Konfigurasjon](#konfigurasjon)
+* [➤ Feilsøking under installasjon](#-feilsking-under-installasjon)
+	* [➤ Skriptet kjøres i Windows PowerShell 5.1](#-skriptet-kjres-i-windows-powershell-51)
+		* [Løsning](#lsning)
+	* [➤ Du støter på sikkerhetsadvarselen "Run only scripts that you trust. (...)" eller "Could not load file or assembly"](#-du-stter-p-sikkerhetsadvarselen-run-only-scripts-that-you-trust--eller-could-not-load-file-or-assembly)
+		* [Løsning](#lsning-1)
+	* [➤ PnP.PowerShell lastes ikke fra pakken](#-pnppowershell-lastes-ikke-fra-pakken)
+		* [Løsning](#lsning-2)
+	* [➤ Påloggingen feiler med «Need admin approval» eller AADSTS65001](#-ploggingen-feiler-med-need-admin-approval-eller-aadsts65001)
+		* [Løsning](#lsning-3)
+	* [➤ Skriptet sier at adressen er ugyldig eller et rotområde](#-skriptet-sier-at-adressen-er-ugyldig-eller-et-rotomrde)
+		* [Løsning](#lsning-4)
+	* [➤ Oppgraderingen stopper på språk, kanal eller manglende område](#-oppgraderingen-stopper-p-sprk-kanal-eller-manglende-omrde)
+	* [➤ Du støter på feilmeldinger "Creating list Konfigurasjonsfiler failed (...)"](#-du-stter-p-feilmeldinger-creating-list-konfigurasjonsfiler-failed-)
+		* [Løsning](#lsning-5)
 * [➤ Feilsøking av løsningen etter installasjon](#-feilsking-av-lsningen-etter-installasjon)
 	* [➤ Du ser ikke 'Opprett område'-knappen på porteføljeområdet](#-du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
 		* [Hva annet kan vi gjøre?](#hva-annet-kan-vi-gjre)
@@ -78,23 +95,28 @@
 			* [Opprett SharePoint-gruppe på Porteføljeområdet](#opprett-sharepoint-gruppe-p-portefljeomrdet)
 			* [Legge til et tilhørende element i listen 'Tillatelseskonfigurasjon'](#legge-til-et-tilhrende-element-i-listen-tillatelseskonfigurasjon)
 			* [Legge til brukere i SharePoint gruppen](#legge-til-brukere-i-sharepoint-gruppen)
+* [➤ Idémodulen](#-idmodulen)
+	* [➤ Hva er idémodulen for Prosjektportalen?](#-hva-er-idmodulen-for-prosjektportalen)
+	* [➤ Hva består løsningen av?](#-hva-bestr-lsningen-av)
+	* [➤ Hvordan installerer vi idémodulen?](#-hvordan-installerer-vi-idmodulen)
+	* [➤ Idémodulen og Prosjektportalen Assistenten](#-idmodulen-og-prosjektportalen-assistenten)
+	* [➤ Hvordan kan en idé opprettes som et prosjekt?](#-hvordan-kan-en-id-opprettes-som-et-prosjekt)
 * [➤ Prosjektportalen på engelsk](#-prosjektportalen-p-engelsk)
-	* [➤ Bakgrunn for Prosjektportalen på engelsk](#-bakgrunn-for-prosjektportalen-p-engelsk)
+	* [➤ Bakgrunn](#-bakgrunn)
 	* [➤ Teknisk implementasjon](#-teknisk-implementasjon)
 	* [➤ Installasjon](#-installasjon)
 		* [Hvordan installeres Prosjektportalen på engelsk?](#hvordan-installeres-prosjektportalen-p-engelsk)
-		* [Er det mulig å bytte språk på Prosjektportalen etter installasjonen?](#er-det-mulig--bytte-sprk-p-prosjektportalen-etter-installasjonen)
-		* [Kan man installere både norsk og engelsk Prosjektportalen i samme Microsoft 365 organisasjon?](#kan-man-installere-bde-norsk-og-engelsk-prosjektportalen-i-samme-microsoft-365-organisasjon)
+		* [Er det mulig å bytte språk etter installasjonen?](#er-det-mulig--bytte-sprk-etter-installasjonen)
+		* [Kan norsk og engelsk Prosjektportalen installeres i samme Microsoft 365-tenant?](#kan-norsk-og-engelsk-prosjektportalen-installeres-i-samme-microsoft-365-tenant)
 	* [➤ Innhold og oversettelser](#-innhold-og-oversettelser)
 		* [Er standardinnholdet også tilgjengelig på engelsk?](#er-standardinnholdet-ogs-tilgjengelig-p-engelsk)
-		* [Hva med språket? Hvilke metoderammeverk ligger til grunn for begreper brukt i engelsk versjon?](#hva-med-sprket-hvilke-metoderammeverk-ligger-til-grunn-for-begreper-brukt-i-engelsk-versjon)
-		* [Hvilke regionale innstillinger kan jeg velge?](#hvilke-regionale-innstillinger-kan-jeg-velge)
-		* [Hva skjer med taksonomibegreper og termlagringsbehandling?](#hva-skjer-med-taksonomibegreper-og-termlagringsbehandling)
-	* [➤ Fremtidige planer](#-fremtidige-planer)
-		* [Hva med engelsk versjon av forskningsmalen?](#hva-med-engelsk-versjon-av-forskningsmalen)
-		* [Hva med engelsk versjon av Prosjektportalen Assistenten?](#hva-med-engelsk-versjon-av-prosjektportalen-assistenten)
-		* [Kommer Prosjektportalen på flere språk? Svensk, dansk, samisk, portugisisk?](#kommer-prosjektportalen-p-flere-sprk-svensk-dansk-samisk-portugisisk)
-	* [➤ Avslutning](#-avslutning)
+		* [Hvilket metoderammeverk bygger de engelske begrepene på?](#hvilket-metoderammeverk-bygger-de-engelske-begrepene-p)
+		* [Hvilke regionale innstillinger brukes?](#hvilke-regionale-innstillinger-brukes)
+		* [Hva skjer med termene i termlageret?](#hva-skjer-med-termene-i-termlageret)
+	* [➤ Planer](#-planer)
+		* [Kommer det en engelsk versjon av forskningsmalen?](#kommer-det-en-engelsk-versjon-av-forskningsmalen)
+		* [Virker Prosjektportalen Assistenten på engelsk?](#virker-prosjektportalen-assistenten-p-engelsk)
+		* [Kommer Prosjektportalen på flere språk?](#kommer-prosjektportalen-p-flere-sprk)
 * [➤ Prosjektportalen Assistenten](#-prosjektportalen-assistenten)
 * [➤ Bestillingsportalen](#-bestillingsportalen)
 </details>
@@ -294,7 +316,7 @@ I prosjektene gjelder vanlig Microsoft 365 rettighetskonfigurasjon.
 
 ## ➤ Installasjon ved hjelp av installasjonsskriptet
 
-Det er greit å være klar over at dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser, slik som app-pakkene. Unntaket er installasjoner i ulike kanaler (se neste avsnitt). Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen. Skriptet kjøres per instans av Prosjektportalen-installasjonen. 
+Prosjektportalen installeres med et PowerShell-skript som følger med installasjonspakken. Det samme skriptet brukes til oppgradering, med bryteren `-Upgrade`. Se [Oppgradering](Oppgradering).
 
 ### Om kanaler
 
@@ -366,7 +388,6 @@ Denne løsningen er en app-registrering, og ikke en selvstendig applikasjon som 
 Les mer om endringene som tredde i kraft fra september 2024:
 
 - [Register an Entra ID Application to use with PnP PowerShell](https://pnp.github.io/powershell/articles/registerapplication.html)
-- [PnP PowerShell og Endringer i autentiseringsmetode PnP PowerShell](https://puzzlepart.com/blogg/endringer-i-autentiseringsmetode-pnp-powershell).
 
  PnP PowerShell benytter API-er som krever at det finnes en app-registrering i Entra ID som tillater at modulen blir kjørt overhodet. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
 
@@ -454,6 +475,8 @@ Install.ps1 -Url <String>
             [-CI]
 ```
 
+`-SkipPingback` finnes fra versjon 1.15. På eldre versjoner gir parameteren en feil.
+
 **Parametere**
 
 Parameter|Type|Påkrevd|Beskrivelse
@@ -518,9 +541,23 @@ Gå til porteføljeområdet og sjekk at løsningen er installert og du ikke får
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgradering)
 
 # ➤ Oppgradering
-Denne siden beskriver hvordan Prosjektportalen oppgraderes. Les gjerne gjennom [Installasjonsbeskrivelsen](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon) for forutsetninger og mer detaljer om installasjonsskriptet.
+Denne siden beskriver hvordan Prosjektportalen oppgraderes. Oppgraderingen gjøres med det samme skriptet og de samme forutsetningene som installasjonen, så les gjerne gjennom [Installasjonsveiledningen](Installasjon) først.
 
-Det kan være lurt å ta en sjekk på hva som kan blir påvirket ved en oppgradering, sjekk ut [Hva blir påvirket ved oppgradering](#hva-blir-påvirket-ved-oppgradering).
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fr-du-oppgraderer)
+
+## ➤ Før du oppgraderer
+
+- **Les endringsnotatene** for versjonen under [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Der står det om noe må gjøres før eller etter oppgraderingen.
+- **Noter egne tilpasninger.** Oppgraderingen tilbakestiller en del standardlister, områdekolonner og innholdstyper. Se avsnittet *Hva blir påvirket ved oppgradering* lenger ned, og noter endringene dere har gjort i disse, slik at de kan legges inn igjen.
+- **Oppgrader alle instansene.** Har dere flere installasjoner av Prosjektportalen i tenanten, bør alle oppgraderes samtidig, fordi app-pakkene i app-katalogen deles mellom dem. Unntaket er installasjoner i ulike kanaler, som kan oppgraderes uavhengig av hverandre (se [Om kanaler](Installasjon#om-kanaler)). Skriptet kjøres én gang per instans.
+- **Test gjerne først.** Med en installasjon i test-kanalen kan dere prøve neste versjon før produksjon oppgraderes.
+- **Bruk samme språk og kanal.** Skriptet stopper hvis du prøver å oppgradere med et annet språk (`-Language`) eller en pakke for en annen kanal enn den installasjonen ble gjort med.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hente-pakken)
+
+## ➤ Hente pakken
 
 Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på formatet `pp365-<versjon>.zip`, for eksempel `pp365-1.14.0.zip`. Pakker med kanalnavn til slutt (for eksempel `-test`) er for andre kanaler. Eksempel:
 
@@ -562,6 +599,15 @@ Med bryteren `-GevinstTilNytte` oppdateres visningsnavnene på prosjektområdene
 ```PowerShell
 .\UpgradeAllSitesToLatest.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
 ```
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#etter-oppgraderingen)
+
+## ➤ Etter oppgraderingen
+
+1. **Godkjenn eventuelle nye API-forespørsler.** Ber den nye versjonen om nye tillatelser, ligger de som ventende på siden API-administrasjon i SharePoint admin-senteret, og må godkjennes av en Global Administrator. Se [API-godkjenninger](API‐godkjenninger).
+2. **Legg inn igjen egne tilpasninger** i listene som ble tilbakestilt.
+3. **Verifiser** at porteføljeområdet og et par prosjektområder fungerer uten feilmeldinger.
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hva-blir-pvirket-ved-oppgradering)
@@ -624,6 +670,104 @@ Risiko- og mulighetsmatrise oppsett `standard-konfigurasjon.json` filen vil bli 
 
 
 [_[Oppgraderingsveiledning](Oppgradering)_]
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-under-installasjon)
+
+# ➤ Feilsøking under installasjon
+Dette er en samling av typiske problemer du kan støte på når du installerer eller oppgraderer Prosjektportalen. Skriptet skriver feil med `[ERROR]` foran og advarsler med `[WARNING]`. Finner du ikke feilen her, se [Feilsøking etter installasjon](Feilsøking-etter-installasjon) for hvor du kan melde den.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#skriptet-kjres-i-windows-powershell-51)
+
+## ➤ Skriptet kjøres i Windows PowerShell 5.1
+
+Installasjonen og oppgraderingen må kjøres i PowerShell 7. Startes skriptet fra Windows PowerShell 5.1 (det blå vinduet som følger med Windows), feiler lastingen av PnP.PowerShell, ofte med `[ERROR] Failed to load bundled PnP.PowerShell` eller «Could not load file or assembly».
+
+### Løsning
+
+Sjekk versjonen med `$PSVersionTable.PSVersion`. Installer [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) om nødvendig, start `pwsh` og kjør skriptet derfra.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-stter-p-sikkerhetsadvarselen-run-only-scripts-that-you-trust--eller-could-not-load-file-or-assembly)
+
+## ➤ Du støter på sikkerhetsadvarselen "Run only scripts that you trust. (...)" eller "Could not load file or assembly"
+
+Full advarsel:
+> Run only scripts that you trust. While scripts from the internet can be useful, this script can potentially harm your computer. If you trust this script, use the Unblock-File cmdlet to allow the script to run without this warning message.
+
+### Løsning
+
+Du må enten fjerne blokkeringen av zip-filen før du pakker den ut (høyreklikk → Egenskaper → Fjern blokkering, eller `Unblock-File` i PowerShell), eller bruke 7-Zip for å pakke ut filen.
+
+Får du «Could not load file or assembly» selv om filene ikke er blokkert, er det ofte en annen versjon av PnP.PowerShell som allerede er lastet i sesjonen. Start en ny `pwsh`-sesjon og kjør skriptet på nytt.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#pnppowershell-lastes-ikke-fra-pakken)
+
+## ➤ PnP.PowerShell lastes ikke fra pakken
+
+Skriptet stopper med `[ERROR] Failed to load bundled PnP.PowerShell`, `[ERROR] -SkipLoadingBundle was specified but PnP.PowerShell is not available in this session` eller `[ERROR] PnP.PowerShell v… is too old`.
+
+### Løsning
+
+Kontroller at mappen `PnP.PowerShell` fulgte med da zip-filen ble pakket ut. Alternativt kan du installere modulen selv med kommandoen skriptet skriver ut (`Install-Module -Name PnP.PowerShell -Scope CurrentUser -RequiredVersion …`) og kjøre skriptet med `-SkipLoadingBundle`.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#ploggingen-feiler-med-need-admin-approval-eller-aadsts65001)
+
+## ➤ Påloggingen feiler med «Need admin approval» eller AADSTS65001
+
+Appen PnP Prosjektportalen, som skriptet logger inn med, er ikke godkjent i tenanten.
+
+### Løsning
+
+En Global Administrator eller Application Administrator må godkjenne appen. Godkjenningen starter automatisk ved første pålogging når en administrator kjører skriptet. Se [Steg 3a i installasjonsveiledningen](Installasjon#steg-3a-oppsett-av-pnp-prosjektportalen-app-for-installasjon), som også beskriver hvordan dere kan bruke en egen app-registrering med `-ClientId`.
+
+Åpnes påloggingen i feil nettleserprofil, kan du kopiere påloggingsadressen skriptet viser og åpne den i riktig profil.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#skriptet-sier-at-adressen-er-ugyldig-eller-et-rotomrde)
+
+## ➤ Skriptet sier at adressen er ugyldig eller et rotområde
+
+`[ERROR] Invalid -Url …` eller `[ERROR] It looks like you're trying to install to a root site or an invalid site.`
+
+### Løsning
+
+Prosjektportalen må installeres på et område under `/sites/` eller `/teams/`, for eksempel `https://tenant.sharepoint.com/sites/prosjektportalen`. Rotområdet og adresser med `-admin` støttes ikke.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#oppgraderingen-stopper-p-sprk-kanal-eller-manglende-omrde)
+
+## ➤ Oppgraderingen stopper på språk, kanal eller manglende område
+
+- `already installed using language …`: Installasjonen ble gjort på et annet språk. Kjør med samme `-Language` som ved installasjonen.
+- `already installed using channel …`: Pakken er for en annen kanal enn installasjonen. Last ned pakken for riktig kanal.
+- `You specified -Upgrade, but no existing site was found`: Adressen i `-Url` peker ikke på en eksisterende installasjon. Kontroller adressen.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-stter-p-feilmeldinger-creating-list-konfigurasjonsfiler-failed-)
+
+## ➤ Du støter på feilmeldinger "Creating list Konfigurasjonsfiler failed (...)"
+
+Gjelder oppgradering fra eldre versjoner.
+
+### Løsning
+
+Kjør følgende snippet i PowerShell før du oppgraderer:
+
+(Du kobler til Porteføljeområdet)
+
+```powershell
+Connect-PnPOnline https://tenant.sharepoint.com/sites/..
+$folder = Get-PnPFolder Konfigurasjonsfiler
+$folder.DeleteObject()
+$folder.Context.ExecuteQuery()
+```
+
+
+[_[Feilsøking under installasjon](Feilsøking-installasjon)_]
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#feilsking-av-lsningen-etter-installasjon)
@@ -765,25 +909,84 @@ Det finnes 2 typer 'medlemmer' som kan legges til:
 [_[Tilpasninger i Prosjektportalen](Tilpasninger-i-Prosjektportalen-365)_]
 
 
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#idmodulen)
+
+# ➤ Idémodulen
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hva-er-idmodulen-for-prosjektportalen)
+
+## ➤ Hva er idémodulen for Prosjektportalen?
+
+Det er en samling av lister for å hente inn forslag og idéer til prosjekter, som kan utredes, diskuteres og anbefales. Organisasjoner kan bruke denne på ulike måter - og det er gjerne ikke noen "riktig måte". Benytt dere av listene og funksjonaliteten etter det som passer dere.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hva-bestr-lsningen-av)
+
+## ➤ Hva består løsningen av?
+
+Løsningen består av to lister, Idéregistrering og Idébehandling. 
+
+Den første listen er der du registrerer idéen. Organisasjonen styrer selv hvem som har rettigheter til listen. Mange velger å lage et Microsoft Forms-skjema for idéregistrering, knytte en Power Automate-flyt til nye innsendinger av skjemaet, og legge resultatet i denne listen. Det gjør at man kan oppfordre til idéer og forslag bredere, ved å kun dele en link til skjemaet. Skjemaet kan være for innloggede Microsoft 365-brukere eller åpent for anonyme.
+
+![Ny idé i listen Idéregistrering](assets/idemodul/idemodul-1.png)
+
+Etter at innsendt idé er registrert, kan ansvarlige bearbeide idéen videre i samråd med innsender. Etterhvert kan idéen gis en anbefaling - skal den behandles eller skal den forkastes.
+
+![Sett anbefaling i Idéregistrering](assets/idemodul/idemodul-2.png)
+
+Dersom idéen anbefales opprettes et element i idébehandling-listen. Der kan ideen utredes videre og en endelig anbefaling gis. 
+
+![Idé i listen Idébehandling](assets/idemodul/idemodul-3.png)
+
+![Dialogen Sett anbefaling](assets/idemodul/idemodul-4.png)
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hvordan-installerer-vi-idmodulen)
+
+## ➤ Hvordan installerer vi idémodulen?
+
+Fra versjon 1.7.2 er dette en del av standardinstallasjonen.
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#idmodulen-og-prosjektportalen-assistenten)
+
+## ➤ Idémodulen og Prosjektportalen Assistenten
+
+Med [Prosjektportalen Assistenten](PP-Assistenten) på porteføljeområdet kan idéer prioriteres opp mot strategiske mål (*Prioritering av idéer*), og nye idéer kan foreslås fra et dokument eller en beskrivelse (*Opprett idéer fra dokument*).
+
+
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#hvordan-kan-en-id-opprettes-som-et-prosjekt)
+
+## ➤ Hvordan kan en idé opprettes som et prosjekt?
+
+For å få til dette må løsningen integreres med en provisjoneringsløsning, for eksempel [Bestillingsportalen](https://bestillingsportalen.no). Dette gjøres gjerne via en Power Automate-flyt som tar en ferdigbehandlet idé og automatisk bestiller et prosjektområde. Dette er ikke noe som er med i standardløsningen per i dag, men ta kontakt med Prosjektportalen-teamet på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) dersom det kan være aktuelt for dere.
+
+[_[Idémodulen](Idémodulen-i-Prosjektportalen)_]
+
+
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#prosjektportalen-p-engelsk)
 
 # ➤ Prosjektportalen på engelsk
+Fra versjon 1.12, lansert 5. november 2025, kan Prosjektportalen installeres på engelsk. Denne siden beskriver hvordan språkstøtten fungerer, hvordan den installeres, og hva som er oversatt.
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#bakgrunn-for-prosjektportalen-p-engelsk)
 
-## ➤ Bakgrunn for Prosjektportalen på engelsk
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#bakgrunn)
 
-Siden Prosjektportalen så dagens lys i 2014 har særlig ett ønske stadig kommet tilbake: Engelsk versjon av Prosjektportalen. På et tidspunkt i versjon 2 av Prosjektportalen (storhetstid 2017-2020) hadde vi faktisk støtte for engelsk versjon. Siden Prosjektportalen 365 så dagens lys i 2019 har derimot engelsk språk i Prosjektportalen ikke vært på menyen. Det har likevel hele tiden vært etterspurt fra flere virksomheter, spesielt innen akademia og privat sektor. Vi har valgt å fokusere på å forbedre standardversjonen av løsningen, legge til de funksjonene vi mener er nødvendige, og fikse de utfordringene og feilene som er uheldige for brukeropplevelsen. Vi har tradisjonelt heller ikke ønsket å investere store summer i Prosjektportalen uten å ha med "kundesponsorer" - Prosjektportalen skal hovedsakelig være kundefinansiert og brukerbehovene skal drive løsningen fremover. Likevel gjorde vi et hederlig unntak for engelsk støtte i Prosjektportalen, og vi har siden april 2025 jobbet med denne funksjonaliteten. Endelig er vi klare for å slippe den engelske versjonen til våre deilige brukere! Engelsk språkstøtte er tilgjengelig fra versjon 1.12 av Prosjektportalen, lansert 05. november 2025.
+## ➤ Bakgrunn
+
+Engelsk versjon har vært etterspurt siden Prosjektportalen kom i 2014, særlig fra akademia og privat sektor. Prosjektportalen 2 hadde en periode støtte for engelsk, men den første versjonen for Microsoft 365, fra 2019, var bare på norsk.
+
+Prosjektportalen er i hovedsak kundefinansiert, og ny funksjonalitet utvikles vanligvis med kundesponsorer. Engelsk språkstøtte er et unntak: Prosjektportalen-teamet har utviklet den fra april 2025 uten en egen sponsor.
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#teknisk-implementasjon)
 
 ## ➤ Teknisk implementasjon
- 
-Språkstøtten er implementert statisk. Det betyr at Prosjektportalen installeres på et valgt språk, og da vil denne installasjonen inkludert alle prosjektene i denne installasjonen være på installasjonsspråket. Dette valget har vi tatt av praktiske hensyn, da dynamisk språkstøtte ville vært en større oppgave på grunn av den noe komplekse oppbyggingen av Prosjektportalen som inkluderer mange ulike tekniske bestanddeler, og ikke alle har like god støtte for dynamisk språkstøtte. Vi mener at dette valget ikke går på bekostning av brukeropplevelsen - våre samtaler med brukere tilsier at kommunikasjonen foregår på et gitt språk i prosjektet. Om man har behov for et engelsk prosjektområde for å samhandle med forskere fra Malaysia og Spania er det ikke noe problem om venstremenyen er på engelsk også for norske brukere - kanskje snarere tvert imot.
- 
-Hver språkvariant vil ha en hovedressursfil som inneholder per versjon 1.12 cirka 1600 ord. I tillegg vil hvert språk ha en egen mal for standardinnhold (Planner-oppgaver, fasesjekkpunkter og dokumenter). I tillegg har vi en del ressursfiler som er spesifikke for webdeler og utvidelser i løsningen. Etter hvert kan disse også bygges inn i hoved-ressursfila.
- 
+
+Språket velges ved installasjonen. Hele installasjonen, med alle prosjektene, er da på det språket. Dynamisk språkstøtte, der hver bruker ser sitt eget språk, ville vært en langt større jobb, fordi Prosjektportalen består av mange tekniske deler som ikke alle støtter det like godt. I praksis foregår samarbeidet i et prosjekt på ett språk. Et engelsk prosjektområde for et internasjonalt forskningssamarbeid fungerer fint også for de norske deltakerne.
+
+Hver språkvariant har en hovedressursfil, som i versjon 1.12 inneholder om lag 1 600 ord. I tillegg har hvert språk en egen mal for standardinnhold (Planner-oppgaver, fasesjekkpunkter og dokumenter), og noen webdeler og utvidelser har egne ressursfiler. Disse kan etter hvert samles i hovedressursfilen.
+
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#installasjon)
 
@@ -791,21 +994,20 @@ Hver språkvariant vil ha en hovedressursfil som inneholder per versjon 1.12 cir
 
 ### Hvordan installeres Prosjektportalen på engelsk?
 
-Fra versjon 1.12 kan engelsk Prosjektportal settes opp ved å bruke installasjonsparameteren Language og verdien "English" ("Norwegian" er standard og trenger ikke spesifiseres).
- 
-Slik installerer du Prosjektportalen på engelsk:
+Bruk installasjonsparameteren `-Language` med verdien `English`. `Norwegian` er standard og trenger ikke oppgis.
+
 ```powershell
-.\Install.ps1 -Url "https://prosjektportalen.sharepoint.com/sites/pp-eng" -Title "Global projects" -Language English
+.\Install.ps1 -Url "https://tenant.sharepoint.com/sites/pp-eng" -Title "Global projects" -Language English
 ```
- 
-### Er det mulig å bytte språk på Prosjektportalen etter installasjonen?
 
-Nei, det er dessverre ikke mulig å bytte språk, hverken på selve installasjonen eller på enkeltprosjektene. Du må installere Prosjektportalen på nytt.
- 
-### Kan man installere både norsk og engelsk Prosjektportalen i samme Microsoft 365 organisasjon?
+### Er det mulig å bytte språk etter installasjonen?
 
-Ja, absolutt, norsk og engelsk kan leve side om side. Da kan man for eksempel ha en norsk installasjon av Prosjektportalen for organisasjonsutvikling og administrative prosjekter, og en engelsk versjon for forskningsprosjekter. 
- 
+Nei. Språket kan ikke byttes, verken for hele installasjonen eller for enkeltprosjekter. Prosjektportalen må i så fall installeres på nytt.
+
+### Kan norsk og engelsk Prosjektportalen installeres i samme Microsoft 365-tenant?
+
+Ja. En virksomhet kan for eksempel ha en norsk installasjon for organisasjonsutvikling og administrative prosjekter, og en engelsk for forskningsprosjekter.
+
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#innhold-og-oversettelser)
 
@@ -813,45 +1015,36 @@ Ja, absolutt, norsk og engelsk kan leve side om side. Da kan man for eksempel ha
 
 ### Er standardinnholdet også tilgjengelig på engelsk?
 
-Ja, standardinnholdet slik som Planner-oppgaver og fasesjekkpunkter er også tilgjengelig på engelsk ved installasjon. Faktisk har vi også oversatt standardinnholdet for bygg og anlegg-modulene. Om man vil bruke dette er opp til den enkelte virksomhet. Oversettelse av dette er i stor grad utført av generativ kunstig intelligens, og vi anbefaler at dette er utgangspunkt for tilpasning i den enkelte virksomhet. Vi har ikke oversatt dokumentmalene fra Prosjektveiviseren, som ligger i løsningen.
- 
-### Hva med språket? Hvilke metoderammeverk ligger til grunn for begreper brukt i engelsk versjon?
+Ja. Standardinnholdet, som Planner-oppgaver og fasesjekkpunkter, følger med på engelsk, også innholdet for bygg- og anleggsprosjekter. Oversettelsen er i stor grad gjort med generativ kunstig intelligens, og bør brukes som et utgangspunkt som virksomheten tilpasser. Dokumentmalene fra Prosjektveiviseren er ikke oversatt.
 
-Vi har nok ikke hatt en konsekvent tilnærming til dette, og dette er noe vi er ydmyke på. Heldigvis er dette et område som er mulig for en stor andel brukere å kommentere og komme med tilbakemeldinger på! Vi tar gjerne imot forbedringsforslag (GitHub-issues eller på andre måter) og gjerne Pull Requests for de som er komfortable med å jobbe i GitHub!
+### Hvilket metoderammeverk bygger de engelske begrepene på?
 
-### Hvilke regionale innstillinger kan jeg velge?
+Begrepsbruken i den engelske versjonen følger ikke ett bestemt rammeverk konsekvent. Forslag til bedre begreper tas gjerne imot som [issues på GitHub](https://github.com/Puzzlepart/prosjektportalen365/issues) eller som pull requests.
 
-Som standard vil nye prosjekter opprettes med norsk som regionale innstillinger for alle prosjekter, dvs. vår måte å presentere klokkeslett og datoer på, og vår tidssone. Det er mulig å endre dette i oppsettet om ønskelig.
- 
-### Hva skjer med taksonomibegreper og termlagringsbehandling?
+### Hvilke regionale innstillinger brukes?
 
-Faktisk har vi fra dag 1 inkludert oversettelser for både norsk og engelsk i termlagringsbehandlingen til Prosjektportalen. Vi har nå åpnet for at vi gjennomgående i løsningen benytter oss av de engelske navnene på termene i engelsk versjon. En bieffekt av dette er at termene må vedlikeholdes på begge språk dersom man benytter installasjoner på begge språk. Det betyr også at du ikke kan legge til en term som bare skal vises på engelsk versjon av Prosjektportalen - termen vil dukke opp for alle språk. For å unngå dette kan du selvsagt lage flere termsett og knytte taksonomifeltene mot disse.
+Som standard opprettes nye prosjekter med norske regionale innstillinger, det vil si norsk dato- og tidsformat og norsk tidssone. Dette kan endres i oppsettet.
 
+### Hva skjer med termene i termlageret?
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#fremtidige-planer)
-
-## ➤ Fremtidige planer
-
-### Hva med engelsk versjon av forskningsmalen?
-
-Dette vil være en naturlig prioritering fremover, og vi har dialog med en kundesponsor. Mer informasjon kommer.
-
-### Hva med engelsk versjon av Prosjektportalen Assistenten?
-
-Vi har ikke støtte for engelsk versjon av Prosjektportalen Assistenten, men trolig er dette et behov som vil melde seg.
-
-### Kommer Prosjektportalen på flere språk? Svensk, dansk, samisk, portugisisk?
-
-Vi har ingen umiddelbare planer om å støtte flere språkvarianter, men nå har vi rammeverket for å kunne gjøre det. Meld gjerne interesse - kanskje finnes det noen ressurspersoner der ute som har lyst til å hjelpe å oversette ressursfilene til flere språk?
+Termlageret i Prosjektportalen har hatt både norske og engelske navn på termene fra starten. Den engelske versjonen bruker de engelske navnene gjennomgående. Det betyr at termene må vedlikeholdes på begge språk hvis virksomheten har installasjoner på begge språk. En term kan heller ikke vises bare i den engelske versjonen, fordi den dukker opp for alle språk. Trenger dere det, kan dere lage egne termsett og knytte taksonomifeltene til dem.
 
 
-[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#avslutning)
+[![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#planer)
 
-## ➤ Avslutning
+## ➤ Planer
 
-Med lanseringen av versjon 1.12 og støtte for engelsk versjon tar vi et stort steg mot å gjøre Prosjektportalen mer tilgjengelig for virksomheter med internasjonale behov. Vi håper mange vil teste ut den engelske versjonen, gi tilbakemeldinger – og bidra til å gjøre løsningen enda bedre. Vi håper at ved å nå ut til enda flere potensielle brukere kan vi få med enda flere kundesponsorer - og bygge Prosjektportalen enda sterkere og smartere. 
+### Kommer det en engelsk versjon av forskningsmalen?
 
-Sharing is caring <3
+Det er en naturlig prioritering, og Prosjektportalen-teamet er i dialog med en kundesponsor om den.
+
+### Virker Prosjektportalen Assistenten på engelsk?
+
+Neste versjon av assistenten følger språket til området. På et engelsk område er da hele assistenten på engelsk, også KI-svarene og utkastene. Se [Endringslogg for Prosjektportalen Assistenten](Endringslogg-PP-Assistenten) når versjonen er ute.
+
+### Kommer Prosjektportalen på flere språk?
+
+Det er ingen konkrete planer om flere språk, men rammeverket gjør det mulig. Virksomheter som ønsker et annet språk, eller som kan bidra med oversettelse av ressursfilene, kan ta kontakt på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no).
 
 
 [_[Prosjektportalen på engelsk](Prosjektportalen-på-engelsk)_]

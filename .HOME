@@ -85,6 +85,11 @@ Bidrag i form av issues og pull requests er velkomne.
 
 [_[Oppgraderingsveiledning](Oppgradering)_]
 
+# Feilsøking under installasjon
+[[load:./Feilsøking-installasjon.md]]
+
+[_[Feilsøking under installasjon](Feilsøking-installasjon)_]
+
 # Feilsøking av løsningen etter installasjon
 [[load:./Feilsøking-etter-installasjon.md]]
 
@@ -94,6 +99,11 @@ Bidrag i form av issues og pull requests er velkomne.
 [[load:./Tilpasninger-i-Prosjektportalen-365.md]]
 
 [_[Tilpasninger i Prosjektportalen](Tilpasninger-i-Prosjektportalen-365)_]
+
+# Idémodulen
+[[load:./Idémodulen-i-Prosjektportalen.md]]
+
+[_[Idémodulen](Idémodulen-i-Prosjektportalen)_]
 
 # Prosjektportalen på engelsk
 [[load:./Prosjektportalen-på-engelsk.md]]

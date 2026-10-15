@@ -68,7 +68,8 @@ bruker ikke data sendt til Azure OpenAI-modellene til å trene modeller. Hvordan
 inkludert eventuell misbruksovervåking, står i
 [Microsofts beskrivelse av databehandlingen](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy).
 Vil dere at dataene holder seg i Norge eller EU, velger dere region for deploymentene. Språkmodellen finnes i
-Norway East; bildemodellene finnes i dag ikke der, men i blant annet Sweden Central.
+Norway East; bildemodellene finnes i dag ikke der, men i blant annet Sweden Central. Hvilke modeller som finnes i
+hvilke regioner, endrer seg, så sjekk modellkatalogen i Foundry-portalen.
 
 **Porteføljeoperasjonene** sender et sammendrag av alle prosjektene brukeren har tilgang til i porteføljen, typisk
 siste publiserte status per prosjekt, til modellen. Brukere som ser mange prosjekter, sender dermed mer data per
@@ -123,6 +124,10 @@ prosjektområde, fordi SharePoint krever full kontroll for å endre områdets eg
 standard. Uten den virker alt annet, og en generert logo kan fortsatt lagres i områdets Områderessurser og settes
 manuelt av en eier. Dere slår den på med `-GrantSharePointFullControl` på oppsettsskriptet og av igjen med
 `-RemoveSharePointFullControl`.
+
+**Én app, to roller.** Appen «Prosjektportalen Assistent» er både klienten som kjører i nettleseren og identiteten
+API-et bruker når det leser deres Key Vault. Det er derfor rollen på vaulten gis til denne appen, og ikke til
+«Prosjektportalen Assistent API».
 
 **Key Vault.** Appen «Prosjektportalen Assistent» får rollen *Key Vault Secrets User* på den ene vaulten dere
 oppgir. Det er den eneste tilgangen løsningen har uten en pålogget bruker. API-et leser vaulten gjennom en føderert

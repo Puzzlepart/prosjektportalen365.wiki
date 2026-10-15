@@ -1,6 +1,14 @@
-Denne siden beskriver hvordan Prosjektportalen oppgraderes. Les gjerne gjennom [Installasjonsbeskrivelsen](https://github.com/Puzzlepart/prosjektportalen365/wiki/Installasjon) for forutsetninger og mer detaljer om installasjonsskriptet.
+Denne siden beskriver hvordan Prosjektportalen oppgraderes. Oppgraderingen gjøres med det samme skriptet og de samme forutsetningene som installasjonen, så les gjerne gjennom [Installasjonsveiledningen](Installasjon) først.
 
-Det kan være lurt å ta en sjekk på hva som kan blir påvirket ved en oppgradering, sjekk ut [Hva blir påvirket ved oppgradering](#hva-blir-påvirket-ved-oppgradering).
+## Før du oppgraderer
+
+- **Les endringsnotatene** for versjonen under [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Der står det om noe må gjøres før eller etter oppgraderingen.
+- **Noter egne tilpasninger.** Oppgraderingen tilbakestiller en del standardlister, områdekolonner og innholdstyper. Se avsnittet *Hva blir påvirket ved oppgradering* lenger ned, og noter endringene dere har gjort i disse, slik at de kan legges inn igjen.
+- **Oppgrader alle instansene.** Har dere flere installasjoner av Prosjektportalen i tenanten, bør alle oppgraderes samtidig, fordi app-pakkene i app-katalogen deles mellom dem. Unntaket er installasjoner i ulike kanaler, som kan oppgraderes uavhengig av hverandre (se [Om kanaler](Installasjon#om-kanaler)). Skriptet kjøres én gang per instans.
+- **Test gjerne først.** Med en installasjon i test-kanalen kan dere prøve neste versjon før produksjon oppgraderes.
+- **Bruk samme språk og kanal.** Skriptet stopper hvis du prøver å oppgradere med et annet språk (`-Language`) eller en pakke for en annen kanal enn den installasjonen ble gjort med.
+
+## Hente pakken
 
 Pakk ut den (siste) zip-pakken for installasjon som er lastet ned fra [releases](https://github.com/Puzzlepart/prosjektportalen365/releases). Filen du skal laste ned har navn på formatet `pp365-<versjon>.zip`, for eksempel `pp365-1.14.0.zip`. Pakker med kanalnavn til slutt (for eksempel `-test`) er for andre kanaler. Eksempel:
 
@@ -36,6 +44,12 @@ Med bryteren `-GevinstTilNytte` oppdateres visningsnavnene på prosjektområdene
 ```PowerShell
 .\UpgradeAllSitesToLatest.ps1 -Url "https://tenant.sharepoint.com/sites/prosjektportalen"
 ```
+
+## Etter oppgraderingen
+
+1. **Godkjenn eventuelle nye API-forespørsler.** Ber den nye versjonen om nye tillatelser, ligger de som ventende på siden API-administrasjon i SharePoint admin-senteret, og må godkjennes av en Global Administrator. Se [API-godkjenninger](API‐godkjenninger).
+2. **Legg inn igjen egne tilpasninger** i listene som ble tilbakestilt.
+3. **Verifiser** at porteføljeområdet og et par prosjektområder fungerer uten feilmeldinger.
 
 ## Hva blir påvirket ved oppgradering
 

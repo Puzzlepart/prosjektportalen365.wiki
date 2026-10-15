@@ -79,6 +79,9 @@ Du trenger:
 | **Chatmodell** (påkrevd) | Deployment i **gpt-5-familien**. Deployment-navnet må inneholde `gpt-5` for at filvedlegg (PDF) skal virke i assistenten. | **`gpt-5.6-terra`**. Den gir god norsk og holder seg til kildene, til en femtedel av prisen for `gpt-5.6-sol`, som assistenten ikke trenger. Vil dere ned i kostnad, prøv `gpt-5.6-luna`; den er en tidel av Terra og fungerer godt til de enkle operasjonene. |
 | **Bildemodell** (valgfri) | Kun for generering av prosjektlogo. `gpt-image-1.x` eller `gpt-image-2`. | Sweden Central har bildemodellene; Norway East har det ikke. Bildemodellen kan ligge på en egen ressurs i en annen region. |
 
+Anbefalingene gjelder modellene og prisene slik de var i september 2026. Modellnavn, priser og hvilke regioner som
+har hvilke modeller endrer seg ofte, så sjekk modellkatalogen i Foundry-portalen når dere setter opp.
+
 ![Deployments](./setup-ai/media/image2.png)
 
 > **«Insufficient quota» ved deployment?** Kvote tildeles per abonnement, region og modell, og nye abonnement starter ofte

@@ -1,6 +1,6 @@
 ## Installasjon ved hjelp av installasjonsskriptet
 
-Det er greit å være klar over at dersom du har flere instanser av Prosjektportalen i tenanten bør alle Prosjektportalen-instanser oppgraderes når Prosjektportalen skal oppgraderes. Dette skyldes at flere komponenter i løsningen deles på tvers av PP-instanser, slik som app-pakkene. Unntaket er installasjoner i ulike kanaler (se neste avsnitt). Oppgraderingen gjøres på samme måte som for installasjon, men ved at skriptet kjøres med -Upgrade switchen. Skriptet kjøres per instans av Prosjektportalen-installasjonen. 
+Prosjektportalen installeres med et PowerShell-skript som følger med installasjonspakken. Det samme skriptet brukes til oppgradering, med bryteren `-Upgrade`. Se [Oppgradering](Oppgradering).
 
 ### Om kanaler
 
@@ -72,7 +72,6 @@ Denne løsningen er en app-registrering, og ikke en selvstendig applikasjon som 
 Les mer om endringene som tredde i kraft fra september 2024:
 
 - [Register an Entra ID Application to use with PnP PowerShell](https://pnp.github.io/powershell/articles/registerapplication.html)
-- [PnP PowerShell og Endringer i autentiseringsmetode PnP PowerShell](https://puzzlepart.com/blogg/endringer-i-autentiseringsmetode-pnp-powershell).
 
  PnP PowerShell benytter API-er som krever at det finnes en app-registrering i Entra ID som tillater at modulen blir kjørt overhodet. Dette er en fordel, siden dere kan ved et senere tidspunkt fjerne appen igjen og dermed skru av muligheten til å kjøre PnP PowerShell mot deres Tenant. Ved at det er delegerte rettigheter er det kun de rettighetene brukeren har i det de kjører scriptet som blir brukt.
 
@@ -159,6 +158,8 @@ Install.ps1 -Url <String>
             [-CertificateBase64Encoded <String>]
             [-CI]
 ```
+
+`-SkipPingback` finnes fra versjon 1.15. På eldre versjoner gir parameteren en feil.
 
 **Parametere**
 
