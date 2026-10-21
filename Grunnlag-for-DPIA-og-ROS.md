@@ -129,7 +129,7 @@ sannsynlighet og konsekvens ut fra deres egen bruk.
 - **Hvilke personopplysninger registreres i Prosjektportalen?** Er det særlige kategorier, og hvem bestemmer hva som
   skrives i fritekst og i interessentregisteret?
 - **Hvem skal ha tilgang?** Gjelder det også gjester, og hvem godkjenner bestillinger og gjesteinvitasjoner?
-- **Hvor skal KI-modellen kjøre?** Hvilken region, og hvordan forholder dere dere til Microsofts misbruksovervåking?
+- **Hvor skal KI-modellen kjøre?** Hvilken region og deploymenttype (Data Zone Standard holder behandlingen i EU, Global Standard gjør det ikke), og hvordan forholder dere dere til Microsofts misbruksovervåking? Se [Sikkerhet i Prosjektportalen Assistenten](Sikkerhet-i-PP-Assistenten).
 - **Erfaringsdeling:** på eller av?
 - **Oppbevaring.** Hvor lenge skal bestillinger, gjesteforespørsler og kjørehistorikk i Logic Apps ligge?
 - **Logging og oppfølging.** Hvem følger med på påloggingslogger, Key Vault, Microsoft Foundry og revisjonsloggen i

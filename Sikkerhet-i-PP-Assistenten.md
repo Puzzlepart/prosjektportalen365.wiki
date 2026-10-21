@@ -67,9 +67,26 @@ Den trinnvise oppsettsguiden står på [Oppsett av Prosjektportalen Assistenten]
 bruker ikke data sendt til Azure OpenAI-modellene til å trene modeller. Hvordan Microsoft behandler forespørslene,
 inkludert eventuell misbruksovervåking, står i
 [Microsofts beskrivelse av databehandlingen](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy).
-Vil dere at dataene holder seg i Norge eller EU, velger dere region for deploymentene. Språkmodellen finnes i
-Norway East; bildemodellene finnes i dag ikke der, men i blant annet Sweden Central. Hvilke modeller som finnes i
-hvilke regioner, endrer seg, så sjekk modellkatalogen i Foundry-portalen.
+
+Hvor dataene behandles, avgjøres av to valg i Microsoft Foundry: **regionen** og **deploymenttypen**. Regionen
+bestemmer hvor data lagres. Deploymenttypen bestemmer hvor modellen behandler forespørslene:
+
+| Deploymenttype | Hvor forespørslene behandles |
+| --- | --- |
+| Standard | I den valgte regionen |
+| Data Zone Standard | Innenfor datasonen, f.eks. EU |
+| Global Standard | I hvilken som helst Azure-region, også utenfor EU |
+
+Vil dere at dataene holder seg i EU/EØS, bruk Data Zone Standard (eller Standard) i en region i EU. Global Standard
+gir størst kvote og får nye modeller først, men innebærer at det som sendes til modellen, kan bli behandlet utenfor
+EU. Det må i så fall dekkes i virksomhetens personvernkonsekvensvurdering.
+
+Når oppsettsskriptet oppretter modellene for dere (`-ProvisionFoundry`), bruker chatmodellen Data Zone Standard som
+standard, og faller aldri tilbake til Global Standard. Bildemodellen bruker Data Zone Standard når det er mulig, og
+ellers Global Standard. Bildemodellen får bare teksten brukeren skriver i logofeltet (forhåndsutfylt med tittelen på
+prosjektområdet), aldri prosjektdata, brukeridentitet eller tenant-id. Se
+[Oppsett → Hvor dataene behandles](Oppsett-av-PP-Assistenten#hvor-dataene-behandles). Hvilke modeller som finnes med
+hvilke typer i hvilke regioner, endrer seg, så sjekk modellkatalogen i Foundry-portalen.
 
 **Porteføljeoperasjonene** sender et sammendrag av alle prosjektene brukeren har tilgang til i porteføljen, typisk
 siste publiserte status per prosjekt, til modellen. Brukere som ser mange prosjekter, sender dermed mer data per
@@ -243,7 +260,8 @@ Hva hver innstilling gjør, står på
    forbruket per deployment.
 6. **Start med en avgrenset brukergruppe** med «Assistentbrukere», og utvid når dere har sett hvordan den brukes.
 7. **Ta stilling til erfaringsdeling** før dere åpner for alle, og slå den av om den ikke passer rutinene deres.
-8. **Velg region bevisst** for deploymentene i Microsoft Foundry.
+8. **Velg region og deploymenttype bevisst** for deploymentene i Microsoft Foundry. Data Zone Standard holder
+   behandlingen i EU; Global Standard gjør det ikke.
 
 ## Sporbarhet i egne logger
 

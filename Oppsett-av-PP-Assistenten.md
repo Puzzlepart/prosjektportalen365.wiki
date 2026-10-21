@@ -18,9 +18,9 @@ ved installasjon og oppgradering, og slås på per porteføljeområde etter opps
 Hvert API-kall autentiseres med den påloggede brukerens egen Entra-pålogging, uten delte nøkler. Derfor må
 virksomheten registreres hos Prosjektportalen-teamet (steg 4).
 
-Assistenten driftes av Prosjektportalen-teamet. Du trenger ikke hoste noe selv – men du **tar med dine egne
-KI-modeller og din egen Key Vault** (nye eller eksisterende). Et PowerShell-skript gjør Azure- og Entra-delen for deg;
-resten er to innstillinger i Prosjektportalen og én e-post til oss.
+Assistenten driftes av Prosjektportalen-teamet. Du trenger ikke hoste noe selv – men **KI-modellene og Key Vault ligger
+i ditt eget Azure-abonnement** (nye eller eksisterende). Et PowerShell-skript gjør Azure- og Entra-delen for deg, og kan
+også opprette modellene; resten er to innstillinger i Prosjektportalen og én e-post til oss.
 
 ## Slik henger det sammen
 
@@ -40,14 +40,18 @@ Hvordan løsningen er sikret, og hvilke data som behandles hvor, står på
 
 | Steg | Hvem / rolle |
 | --- | --- |
-| Microsoft Foundry-ressurs med modell-deployments | Eier av Azure-abonnement (opprett, eller bruk eksisterende) |
+| Microsoft Foundry-ressurs med modell-deployments | Eier av Azure-abonnement (opprett, eller bruk eksisterende) – eller la skriptet opprette den, se neste rad |
+| Opprette Foundry-ressurs med skriptet (`-ProvisionFoundry`, valgfritt) | **Contributor** eller **Owner** på ressursgruppen (Owner trengs uansett for vault-rollene, se raden under). Ressursleverandørene `Microsoft.CognitiveServices` og `Microsoft.KeyVault` må være registrert på abonnementet. Er de ikke det, registrerer skriptet dem hvis du har Contributor på abonnementet; ellers må eieren av abonnementet gjøre det først. **Cognitive Services Usages Reader** på abonnementet er valgfri: den lar forhåndssjekken kontrollere kvoten. |
 | Key Vault (opprette, skrive secrets, gi appen lesetilgang) | **Owner** eller **User Access Administrator** på abonnementet/ressursgruppen. Skriptet oppretter vault og ressursgruppe ved behov og tildeler deg selv *Key Vault Secrets Officer* før det skriver secrets. Bruker du en eksisterende vault, må du ha *Key Vault Secrets Officer* på den. |
 | Admin-consent for «Prosjektportalen Assistent» | **Global Administrator**, **Privileged Role Administrator** eller **Cloud Application Administrator** i Entra ID |
 | Innstillinger i Prosjektportalen | Eier av porteføljeområdet (hub-siten) |
 | Arbeidsstasjon | PowerShell 7 + modulene `Az.Accounts`, `Az.KeyVault`, `Az.Resources` |
 
 Ofte er dette to personer: én med Azure/Entra-rettigheter (kjører skriptet) og én Prosjektportalen-eier (limer inn
-konfigurasjonen). Skriptet kan kjøres av begge i fellesskap.
+konfigurasjonen). Skriptet kan kjøres av begge i fellesskap. Har den som kjører skriptet Azure-tilgangen, men ikke
+administratorrollen i Entra ID, kan godkjenningen gis etterpå – se [Admin-consent etterpå](#admin-consent-etterpå).
+Har den som kjører bare tilgang på én ressursgruppe, se
+[Har dere bare tilgang på en ressursgruppe?](#har-dere-bare-tilgang-på-en-ressursgruppe).
 
 ## Kostnader
 
@@ -66,6 +70,104 @@ etter avtale.
 ---
 
 ## Steg 1: Klargjør Microsoft Foundry (modeller)
+
+Det er to måter å gjøre dette på:
+
+- **A: La oppsettsskriptet opprette modellene** med `-ProvisionFoundry`. Det anbefaler vi når dere ikke har en
+  Foundry-ressurs fra før.
+- **B: Bruk en Foundry-ressurs dere setter opp selv**, og gi skriptet endepunkt, nøkkel og deployment-navn.
+
+### A: La skriptet opprette modellene
+
+Skriptet oppretter modellene bare når dere ber om det med `-ProvisionFoundry`. Da hopper dere over resten av steg 1.
+Skriptet oppretter en Foundry-ressurs med de anbefalte modellene, chatmodellen `gpt-5.6-terra` og bildemodellen
+`gpt-image-1.5`. Det henter selv endepunkt og nøkkel, og legger dem rett i Key Vault. Dere ser aldri nøkkelen.
+
+Kjør først med `-Preflight`. Da ser dere hele forhåndssjekken og oppsummeringen av hva skriptet ville gjort:
+hvilken ressurs og hvilke modeller som opprettes, i hvilken region, med hvilken kapasitet, og hvor forespørslene
+behandles. Ingenting endres.
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen365/main/Install/Scripts/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
+
+# 1. Se hva som ville blitt gjort, uten å endre noe
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -ProvisionFoundry -Preflight
+
+# 2. Kjør for ekte - samme oppsummering vises igjen, og ingenting skjer før dere svarer ja
+./Setup-PPAssistant.ps1 -HubUrl https://<tenant>.sharepoint.com/sites/<hub> -ProvisionFoundry
+```
+
+Resten av oppsettet (Key Vault, secrets, godkjenninger) gjøres i samme kjøring, se [steg 2](#steg-2-kjør-oppsettsskriptet).
+
+#### Hvor dataene behandles
+
+Modellene opprettes som **Data Zone Standard**, og da behandles forespørslene innenfor EU-datasonen. Norge er med i
+EØS, så for GDPR er det likestilt med behandling i Norge. Data som lagres, ligger uansett i ressursens region
+(Sweden Central). Deploymenttypen avgjør bare hvor selve modellen kjører.
+
+**Standardoppførsel for bildemodellen:** Kan bildemodellen ikke settes opp som Data Zone Standard, settes den opp
+som **Global Standard** i stedet. Det skjer når modellen ikke finnes som Data Zone i regionen, eller når det ikke er
+kvote. Forhåndssjekken og oppsummeringen sier fra om det. Bildemodellene kommer ofte senere til Data Zone enn til
+Global, og uten fallback ville mange ikke fått logoforslag.
+
+Med Global Standard kan Microsoft behandle forespørselen i hvilken som helst Azure-region med ledig kapasitet,
+også utenfor EU. Dere får ikke vite hvilken. Det som da i teorien kan bli behandlet utenfor EU, er nøyaktig
+dette:
+
+- **Én tekstprompt:** «Lag en logo som baserer seg på følgende: *‹tekst›*. Ekstremt viktig at logoen ikke
+  inkluderer tekst». *‹tekst›* er det brukeren har i tekstfeltet under **Foreslå logo for prosjektet**. Feltet er
+  forhåndsutfylt med tittelen på prosjektområdet, og brukeren kan endre det fritt.
+- **Faste bildeparametere:** størrelse, kvalitet, filformat og antall bilder. De er like for alle.
+- **Det genererte bildet**, på vei tilbake.
+
+Ingenting annet sendes til bildemodellen. Det betyr ingen prosjektdata fra lister eller dokumenter, ingen bilder,
+og verken brukeridentitet eller tenant-id. Kallet bygges på nytt på serveren, så bare de kjente feltene kommer med.
+Prompten logges ikke.
+
+Skriver en bruker sensitiv tekst i logofeltet, går altså den teksten til bildemodellen. Er det et problem for
+dere, velg ett av alternativene under.
+
+Statusrapporter, risikoer, dokumenter, porteføljedata og annet innhold fra prosjektområdet går til
+**chatmodellen**, og den faller aldri tilbake til Global Standard. Kan den ikke settes opp som Data Zone, stopper
+skriptet.
+
+Vil dere ikke ha noe behandlet utenfor EU, har dere tre valg:
+
+| Valg | Effekt |
+| --- | --- |
+| `-FoundryImagesDeploymentType DataZoneStandard` | Krever Data Zone også for bildene. Skriptet stopper hvis det ikke går. |
+| `-FoundryImagesLocation <region>` | Prøver en annen region i EU for bildemodellen. Det blir en egen ressurs, `<navn>-img`. |
+| `-NoFoundryImages` | Ingen bildemodell. Logoforslag blir utilgjengelig, og alt annet virker. |
+
+Logoforslag kan også slås av for brukerne med `DisabledOperations: ["ProjectLogo"]`, se
+[Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten#operasjonsnøkler-for-disabledoperations).
+
+#### Alle parametrene
+
+| Parameter | Standard | Betydning |
+| --- | --- | --- |
+| `-FoundryName` | `pp365-<tenantnavn>-ai` | Navn på ressursen. Navnet blir subdomenet i endepunktet og er globalt unikt i hele Azure, på tvers av kunder, så bruk ikke et fast navn for alle. Finnes ressursen fra før, gjenbrukes den. |
+| `-FoundryLocation` | `swedencentral` | Region. Sweden Central ligger i EU-datasonen og har både chat- og bildemodellene. |
+| `-FoundryDeploymentType` | `DataZoneStandard` | For chatmodellen: `DataZoneStandard` (EU), `GlobalStandard` (alle regioner, størst kvote) eller `Standard` (bare regionen). |
+| `-FoundryChatModel` / `-FoundryChatCapacity` | `gpt-5.6-terra` / `100` | Chatmodell og kapasitet i tusen tokens per minutt. |
+| `-FoundryImagesModel` / `-FoundryImagesCapacity` | `gpt-image-1.5` / `1` | Bildemodell og kapasitet. |
+| `-FoundryImagesDeploymentType` | som chat, med fallback til Global | Oppgir dere typen selv, brukes den uten fallback. |
+| `-FoundryImagesLocation` | som chat | Egen region for bildemodellen. Det blir en egen ressurs, `<navn>-img`. |
+| `-NoFoundryImages` | | Ingen bildemodell. |
+
+Forhåndssjekken kontrollerer at modellene finnes med riktig deploymenttype i regionen, og at det er ledig kvote,
+før noe opprettes. Mangler det kvote for chatmodellen, står det hvor mye som er ledig og hvilken parameter dere kan
+justere. Har dere en deployment fra før som er Global Standard, gjenbrukes den. Skriptet varsler da om at
+forespørslene kan bli behandlet utenfor EU.
+
+Skriptet oppretter også et standardprosjekt, `<navn>-project`. Assistenten bruker det ikke, for den kaller
+deploymentene på ressursen direkte. Men Foundry-portalen krever et prosjekt før den viser deployments, kvote og
+forbruk, og uten det ber portalen om å opprette et («Create a project to continue»).
+
+Ressursen opprettes med nøkkeltilgang og offentlig endepunkt, fordi assistenten trenger begge. Stopper en Azure
+Policy det, får dere beskjed om det. Opprett da ressursen manuelt etter virksomhetens regler, og bruk alternativ B.
+
+### B: Bruk en Foundry-ressurs dere setter opp selv
 
 Du kan bruke en eksisterende Foundry-ressurs, eller opprette en ny etter
 [Microsofts veiledning](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry).
@@ -106,14 +208,19 @@ Alle tre står i Foundry-portalens «Call … in code»-dialog for deploymenten.
 Skriptet [`Setup-PPAssistant.ps1`](https://github.com/Puzzlepart/prosjektportalen365/blob/main/Install/Scripts/Setup-PPAssistant.ps1)
 gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som avviker, og skriver aldri ut nøkler):
 
-1. Validerer endepunktet og tester chatmodellen med ett lite kall.
-2. Finner tenant-id fra hub-URL-en.
+1. Med `-ProvisionFoundry` oppretter det Foundry-ressursen, standardprosjektet og deploymentene (se
+   [steg 1 A](#a-la-skriptet-opprette-modellene)). Ellers validerer det endepunktet du oppgir. Deretter tester det
+   chatmodellen med ett lite kall.
+2. Finner tenant-id fra hub-URL-en, og virksomhetens navn fra Entra ID.
 3. Gir **admin-consent** for «Prosjektportalen Assistent» – nettleseren åpnes én gang, du godkjenner som administrator
    og lander på en bekreftelsesside. Samme godkjenning dekker API-appens SharePoint-tilgang og Microsoft Graph
-   `Tasks.Read`, som brukes til å vise Planner-oppgaver i prosjektet.
+   `Tasks.Read`, som brukes til å vise Planner-oppgaver i prosjektet. Skriptet kontrollerer alle tre godkjenningene,
+   og åpner godkjenningssiden bare hvis noe mangler. Er du ikke administrator, se
+   [Admin-consent etterpå](#admin-consent-etterpå).
 4. Skriver secretene `apiKey`, `apiBase`, `modelName` (og `apiKeyImages`, `apiBaseImages`, `modelNameImages`) til
    din Key Vault. Finnes ikke vaulten, opprettes den (standardnavn `pp365-<tenant>-kv`, ressursgruppe
-   `rg-prosjektportalen` – opprettes også ved behov). Oppgi `-KeyVaultName` for å bruke en eksisterende.
+   `rg-prosjektportalen` – opprettes også ved behov). Oppgi `-KeyVaultName` for å bruke en eksisterende. Er
+   ressursleverandørene som trengs ikke registrert på abonnementet, registreres de før noe opprettes.
 5. Gir deg selv **Key Vault Secrets Officer** (for å kunne skrive) og «Prosjektportalen Assistent» rollen
    **Key Vault Secrets User** (for å kunne lese) på vaulten. RBAC-propagering kan ta noen minutter – skriptet venter.
 6. Rapporterer hvilken SharePoint-tillatelse appen har. `AllSites.FullControl` – som kun trengs for
@@ -124,7 +231,8 @@ gjør følgende – og er trygt å kjøre flere ganger (det endrer bare det som 
 Utelater du AI-parametrene, hopper skriptet over modelltesten, Key Vault og secretene (punkt 1, 4 og 5). Det er
 modusen for en virksomhet som allerede er satt opp – se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
 
-Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`):
+Kjør i PowerShell 7 (installer moduler første gang med `Install-Module Az.Accounts, Az.KeyVault, Az.Resources -Scope CurrentUser`).
+Med alternativ A er kommandoen den i [steg 1 A](#a-la-skriptet-opprette-modellene). Med alternativ B:
 
 ```powershell
 Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen365/main/Install/Scripts/Setup-PPAssistant.ps1 -OutFile Setup-PPAssistant.ps1
@@ -137,34 +245,39 @@ Invoke-WebRequest https://raw.githubusercontent.com/Puzzlepart/prosjektportalen3
   -ChatDeployment gpt-5.6-terra `
   -ImagesApiBase https://<bilderessurs>.services.ai.azure.com `
   -ImagesApiKey (Read-Host -AsSecureString "Bilde-nøkkel") `
-  -ImagesDeployment gpt-image-1.5 `
-  -CustomerName "<Virksomhet>"
+  -ImagesDeployment gpt-image-1.5
 ```
 
 - Egen ressursgruppe/region for ny vault: `-ResourceGroupName <rg> -Location <region>`. Vil du *ikke* at skriptet
   skal opprette noe: `-NoCreate`.
 - Uten bildemodell: dropp de tre `-Images*`-parametrene (logo-generering blir da utilgjengelig).
-- Vil du bare se om alt er på plass, uten å endre noe: `-Preflight`.
+- Vil du bare se om alt er på plass, uten å endre noe: `-Preflight`. Da vises forhåndssjekken og oppsummeringen av
+  hva som ville blitt gjort.
+- Virksomhetsnavnet i blokken til oss hentes fra Entra ID. `-CustomerName "<Virksomhet>"` overstyrer det.
 
 ### Skriptet spør før det gjør noe
 
 Alt før bekreftelsen er lesing. Først kjøres en forhåndssjekk som samler **alle** funn i én kjøring — mangler både
-nøkkelen og en rolle, ser du begge med én gang, i stedet for å rette én ting av gangen. Med `-Preflight` stopper
-skriptet etter den. Deretter kommer en oppsummering med de **oppløste** verdiene — ikke det du skrev, men det skriptet
-faktisk fant:
+nøkkelen og en rolle, ser du begge med én gang, i stedet for å rette én ting av gangen. Deretter kommer en
+oppsummering med de **oppløste** verdiene — ikke det du skrev, men det skriptet faktisk fant. Med `-Preflight` viser
+skriptet begge deler og stopper der:
 
 ![Forhåndssjekk og oppsummering før noe skrives](./setup-ai/media/SetupAI-Full.png)
 
-En linje merket **MANGLER** stopper kjøringen, med et forslag til fiks under. **ADVARSEL** gjør det ikke. I eksempelet
+En linje merket **MANGLER** stopper kjøringen, med et forslag til fiks under. **ADVARSEL** gjør det ikke. **UKJENT**
+betyr at noe ikke kunne leses – typisk kvote eller modellkatalog når du bare har tilgang på ressursgruppen – og det
+kontrolleres da i stedet når det opprettes. I eksempelet
 over er chat-deploymenten `gpt-4o`, og skriptet advarer fordi navnet ikke inneholder `gpt-5`: alt virker, men
 filvedlegg (PDF) blir utilgjengelig i assistenten.
 
 Oppsummeringen viser hub-URL, tenant, kontoen du er logget inn med og abonnementet, og under «Dette blir gjort» hva
 som faktisk skjer: om vaulten opprettes eller gjenbrukes, hvilke secrets som skrives, endepunkt og deployment for
 chat- og bildemodellen, og hvilken rolle appen får på vaulten. Uten AI-parametre står Key Vault og secrets som
-«hoppes over». Eksempelet er kjørt med `-WhatIf`, så skriptet viser hva det ville gjort uten å gjøre det.
+«hoppes over». Med `-ProvisionFoundry` viser den også Foundry-ressursen, prosjektet, modellene med versjon og
+deploymenttype, og hvor forespørslene til hver modell behandles. Eksempelet er kjørt med `-WhatIf`, så skriptet viser
+hva det ville gjort uten å gjøre det.
 
-**Les de tre linjene om tenant, konto og Key Vault.** Det er der du oppdager at du er logget inn i feil tenant, eller
+**Les de tre linjene om tenant, konto og Key Vault.** Tenant-linjen viser også virksomhetens navn fra Entra ID. Det er der du oppdager at du er logget inn i feil tenant, eller
 er i ferd med å skrive secrets til en annen vault enn den dere mente. Svarer du noe annet enn `j`, er ingenting endret.
 
 Etter bekreftelsen rapporterer skriptet hvert steg etter hvert som det gjøres: admin-consent (nettleseren åpnes med
@@ -174,13 +287,53 @@ appen har:
 ![Kjøringen etter bekreftelsen](./setup-ai/media/SetupAI-Full-cont.png)
 
 Til slutt skriver det ut det du trenger til steg 3 og 4 — konfigurasjonen som limes inn i Prosjektportalen, og blokken
-som sendes til oss. Den kommer i begge moduser:
+som sendes til oss. Den kommer i begge moduser. Var virksomheten satt opp fra før og vaulten er ny, får du i tillegg en
+advarsel om at registreringen må oppdateres (se [steg 4](#steg-4-send-informasjon-til-prosjektportalen-teamet)):
 
 ![Konfigurasjon og hand-off til Prosjektportalen-teamet](./setup-ai/media/SetupAI-Confirmation.png)
 
 Kjører du uovervåket, hopp over spørsmålet med `-SkipConfirmation` — men ikke første gang mot en ny tenant.
 
 Kan du ikke kjøre skriptet? Se [Vedlegg: manuelt oppsett](#vedlegg-manuelt-oppsett-uten-skript).
+
+### Har dere bare tilgang på en ressursgruppe?
+
+Det er vanlig at den som setter opp assistenten, for eksempel en konsulent, er Owner på én ressursgruppe og ikke
+på abonnementet. Skriptet virker da, med tre forutsetninger:
+
+1. **Oppgi ressursgruppen** med `-ResourceGroupName <navn>`, og eventuelt abonnementet med `-SubscriptionId <id>`.
+   Uten `-ResourceGroupName` prøver skriptet å opprette `rg-prosjektportalen`, og det krever tilgang på abonnementet.
+2. **Ressursleverandørene må være registrert på abonnementet:** `Microsoft.CognitiveServices` (for Foundry) og
+   `Microsoft.KeyVault` (for vaulten). Det er de som regel, men ikke alltid. Forhåndssjekken viser det. Er en av
+   dem ikke registrert, må eieren av abonnementet registrere den: **Abonnement → Resource providers → velg
+   leverandøren → Register**, eller `Register-AzResourceProvider -ProviderNamespace Microsoft.KeyVault`. Skriptet
+   stopper før det oppretter noe, hvis det ikke får registrert selv.
+3. **Kvoten kontrolleres først når modellene opprettes.** Kvoteoppslaget i forhåndssjekken krever rollen
+   **Cognitive Services Usages Reader** på abonnementet, og uten den viser forhåndssjekken kvoten som UKJENT. Det
+   stopper ikke kjøringen. Mangler det kvote, stopper skriptet når chatmodellen skal opprettes, og dere kan kjøre på
+   nytt etter at kvoten er på plass.
+
+```powershell
+$kunde = @{
+  HubUrl            = 'https://<tenant>.sharepoint.com/sites/<hub>'
+  ResourceGroupName = '<ressursgruppen>'
+  Location          = '<regionen til ressursgruppen>'   # brukes for Key Vault
+  ProvisionFoundry  = $true
+}
+./Setup-PPAssistant.ps1 @kunde -SkipConsent -Preflight
+./Setup-PPAssistant.ps1 @kunde -SkipConsent
+```
+
+### Admin-consent etterpå
+
+Den som har Azure-tilgangen, er ofte ikke administrator i Entra ID. Kjør da med `-SkipConsent`. Skriptet setter opp
+Foundry, Key Vault og secrets, og skriver til slutt ut godkjenningslenken som en administrator åpner. Når
+godkjenningen er gjort, kjører dere samme kommando igjen **uten** `-SkipConsent`. Det som finnes, gjenbrukes, og
+appen «Prosjektportalen Assistent» får lesetilgang til vaulten. Den siste kjøringen krever ikke at dere er
+administrator.
+
+Mangler bare en del av godkjenningen, for eksempel Graph `Tasks.Read` hos virksomheter som ble satt opp før
+september 2026, sier forhåndssjekken det, også med `-SkipConsent`.
 
 ## Steg 3: Legg inn konfigurasjonen i Prosjektportalen
 
@@ -217,13 +370,17 @@ Prosjektportalen-teamet må registrere tenanten din før assistenten svarer (til
 `tenant_not_onboarded`). Send blokken skriptet skrev ut til **setup@prosjektportalen.no** med emne
 **`Assistent: <Virksomhet>`**. Den inneholder:
 
-- virksomhetsnavn
+- virksomhetsnavn (fra Entra ID)
 - tenant-id og tenantnavn (`<tenant>.onmicrosoft.com`)
 - hub-URL
 - navn på Key Vault
 - om bildemodell er satt opp
 
 Du får bekreftelse på e-post når registreringen er gjort.
+
+Er virksomheten registrert fra før, og vaulten er ny – for eksempel fordi skriptet nå opprettet modellene med
+`-ProvisionFoundry` – må registreringen oppdateres til den nye vaulten. Ellers bruker assistenten fortsatt de gamle
+modellene. Skriptet varsler om dette.
 
 ## Steg 5: Verifiser
 
@@ -335,11 +492,18 @@ Angrer dere: `-RemoveSharePointFullControl`.
 | Skript: 403 ved skriving av secret | Du mangler *Key Vault Secrets Officer* på vaulten. | Gi deg selv rollen, vent noen minutter, kjør igjen. |
 | Skript: vault-navnet er «opptatt» | En slettet (soft-deleted) vault har samme navn. | Gjenopprett den eller velg nytt navn. |
 | Skript: `Get-AzContext` ikke gjenkjent | Az-modulene lastet ikke (versjonskonflikt). | Ny `pwsh`-sesjon, ev. `Update-Module Az.Accounts, Az.KeyVault, Az.Resources -Force`. |
-| Foundry: «Insufficient quota» ved deployment | Ingen TPM-kvote for modellen i valgt region/abonnement. | Global Standard-deployment, annen region (se Quota-bladet), mindre modell i gpt-5-familien, eller be om kvoteøkning. |
+| Foundry: «Insufficient quota» ved deployment | Ingen TPM-kvote for modellen i valgt region/abonnement. | Lavere kapasitet (`-FoundryChatCapacity`), annen region (se Quota-bladet), mindre modell i gpt-5-familien, eller be om kvoteøkning. Global Standard har mer kvote, men behandler forespørslene også utenfor EU. |
+| Skript: `not registered to use namespace 'Microsoft.KeyVault'` (eller `Microsoft.CognitiveServices`) | Ressursleverandøren er ikke registrert på abonnementet, og du har bare tilgang på ressursgruppen. | Be eieren av abonnementet registrere den (Abonnement → Resource providers → Register), og kjør skriptet igjen med samme parametre. |
+| Skript: kvoten vises som UKJENT | Du mangler **Cognitive Services Usages Reader** på abonnementet. | Ingenting å gjøre – kvoten kontrolleres når modellene opprettes. Vil dere ha den med i forhåndssjekken, be om rollen. |
+| Skript: `RequestDisallowedByPolicy` ved opprettelse av Foundry-ressursen | En Azure Policy stopper den, typisk tillatte regioner, krav om nøkkelfri tilgang eller privat nettverk. | Prøv en tillatt region med `-FoundryLocation`. Krever policyen nøkkelfri tilgang eller privat nettverk: opprett ressursen etter virksomhetens regler og bruk alternativ B i steg 1. |
+| Skript: Foundry-navnet er «allerede i bruk» | Navnet er subdomenet i endepunktet og globalt unikt i Azure, på tvers av kunder. | Utelat `-FoundryName` for standardnavnet `pp365-<tenantnavn>-ai`, eller velg et annet. |
+| Assistenten bruker gamle modeller etter nytt oppsett | Registreringen peker fortsatt til den gamle vaulten. | Be setup@prosjektportalen.no oppdatere vault-navnet, se steg 4. |
 
 ## Vedlikehold
 
 - **Rotere nøkkel / bytte modell:** kjør oppsettsskriptet igjen med nye verdier – det oppdaterer kun det som er endret.
+  Med `-ProvisionFoundry` bytter du modell med `-FoundryChatModel <modell>`. Da opprettes en ny deployment, og
+  `modelName` oppdateres. Den gamle deploymenten blir stående til du sletter den i Foundry-portalen.
 - **Fornye godkjenninger:** kjør skriptet uten AI-parametrene – da røres verken Key Vault eller secrets.
 - **Slå av assistenten:** sett `UseAssistant` til `0`.
 - **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
