@@ -1,11 +1,12 @@
 # Oppsett av Prosjektportalen Assistenten
 
-> ### Kom du hit fra meldingen «virksomheten deres er ikke registrert»?
+> ### Kom du hit fra assistenten?
 >
-> Da er ingenting ødelagt. Assistenten ble oppdatert til **versjon 2.0** 15. september 2026, og hver virksomhet må
-> registreres én gang før KI-handlingene virker. Resten av Prosjektportalen er upåvirket.
+> Er assistenten ikke klar for virksomheten deres, sier den hva som mangler: registrering, godkjenning, et felt i
+> konfigurasjonen, eller at registreringen er deaktivert. [Feilsøking](#feilsøking) viser hva hver beskjed betyr.
+> Resten av Prosjektportalen virker som vanlig.
 >
-> Jobben tar under en halvtime og krever en Microsoft 365-administrator. Veiledningen under er alt dere trenger,
+> Oppsettet tar under en halvtime og krever en Microsoft 365-administrator. Veiledningen under er alt dere trenger,
 > og selve registreringen hos oss er gratis – send opplysningene til **setup@prosjektportalen.no**.
 >
 > Vil dere at vi gjør jobben sammen med dere, er det en konsulenttjeneste vi fakturerer.
@@ -14,9 +15,8 @@
 **Prosjektportalen Assistenten** er en KI-assistent integrert i Prosjektportalen. Den er **avslått som standard**
 ved installasjon og oppgradering, og slås på per porteføljeområde etter oppsettet under.
 
-**Nytt i 2.0:** hvert API-kall autentiseres nå med den påloggede brukerens egen Entra-pålogging, i stedet for en delt
-nøkkel. Det er en sikkerhetsforbedring, men den forutsetter at virksomheten registreres hos Prosjektportalen-teamet
-(steg 4). Var assistenten satt opp før 2.0, se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før).
+Hvert API-kall autentiseres med den påloggede brukerens egen Entra-pålogging, uten delte nøkler. Derfor må
+virksomheten registreres hos Prosjektportalen-teamet (steg 4).
 
 Assistenten driftes av Prosjektportalen-teamet. Du trenger ikke hoste noe selv – men du **tar med dine egne
 KI-modeller og din egen Key Vault** (nye eller eksisterende). Et PowerShell-skript gjør Azure- og Entra-delen for deg;
@@ -321,11 +321,11 @@ Angrer dere: `-RemoveSharePointFullControl`.
 
 | Melding | Sannsynlig årsak | Løsning |
 | --- | --- | --- |
-| «Virksomheten deres er ikke registrert …» / `tenant_not_onboarded` | Prosjektportalen-teamet har ikke registrert tenanten ennå (eller feil tenant-id). Dette er den vanligste meldingen etter oppgraderingen til 2.0. | Fullfør steg 4 og vent på bekreftelse. Er dere allerede satt opp fra før, se [Allerede satt opp fra før?](#allerede-satt-opp-fra-før). |
-| `tenant_disabled` | Registreringen er deaktivert. | Kontakt setup@prosjektportalen.no. |
+| «Assistenten er ikke registrert for virksomheten» / «Virksomheten deres er ikke registrert …» / `tenant_not_onboarded` | Prosjektportalen-teamet har ikke registrert tenanten ennå (eller feil tenant-id). | Fullfør steg 4 og vent på bekreftelse. |
+| «Assistenten er deaktivert for virksomheten» / `tenant_disabled` | Registreringen er deaktivert. | Kontakt setup@prosjektportalen.no. |
 | `ai_configuration_incomplete` | En av de seks secretene mangler – **eller** API-et får ikke lest vaulten i det hele tatt: manglende rolletildeling, RBAC-propagering (opptil ~10 min), vault med nettverksbegrensning, feil vault-navn sendt til oss, eller slettet vault. | Kjør skriptet igjen. Sjekk at «Prosjektportalen Assistent» har *Key Vault Secrets User* på vaulten. Vent 10 min. Sjekk vaultens nettverksinnstillinger. Bekreft vault-navnet i steg 4. |
-| `ApiScope mangler i assistent-konfigurasjonen` | AssistantConfig mangler `ApiScope` (eldre oppsett). | Legg inn JSON-en fra steg 3 og tøm nettleserbufferen. |
-| `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. Gjelder ofte kun Planner-oppgaver: tenanter satt opp før september 2026 mangler Graph `Tasks.Read`, og da virker alt annet. | Kjør skriptet uten AI-parametrene, eller med `-ForceConsent`. |
+| «Konfigurasjonen mangler et felt» / `ApiScope mangler i assistent-konfigurasjonen` | AssistantConfig mangler `ApiScope`, typisk fordi bare deler av JSON-en fra steg 3 ble limt inn. | Legg inn JSON-en fra steg 3 og tøm nettleserbufferen. |
+| «Assistenten venter på godkjenning» / `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. Gjelder ofte kun Planner-oppgaver: tenanter satt opp før september 2026 mangler Graph `Tasks.Read`, og da virker alt annet. | Kjør skriptet uten AI-parametrene, eller med `-ForceConsent`. |
 | `AADSTS50194` | `TenantId` i AssistantConfig stemmer ikke med tenanten. | Rett `TenantId` (skriptet skriver ut riktig verdi). |
 | `missing_bearer_token` / `invalid_token` | Ikke pålogget, popup blokkert, eller feil `TenantId`. | Tillat popup, last siden på nytt, sjekk `TenantId`. |
 | «Å sette logoen krever tillatelsen `AllSites.FullControl` …» | Tillatelsen er av som standard i 2.0. | Kjør med `-GrantSharePointFullControl`, eller lev med begrensningen – resten virker. |

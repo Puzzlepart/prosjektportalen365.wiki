@@ -21,7 +21,7 @@ Se [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten). Det tar
 
 Når assistenten er aktivert, ser du en assistent-knapp i bunnen av Prosjektportalen. Første gang du klikker, blir du bedt om å logge inn — tillat popup hvis nettleseren blokkerer den.
 
-> Ser du meldingen **«Virksomheten deres er ikke registrert for Prosjektportalen Assistenten ennå»**, er ingenting ødelagt. Virksomheten må registreres én gang etter oppgraderingen til 2.0. Send [oppsettsguiden](Oppsett-av-PP-Assistenten) til den som administrerer Microsoft 365 hos dere, eller kontakt setup@prosjektportalen.no.
+> Er assistenten ikke klar for virksomheten deres, sier den hva som mangler – for eksempel at virksomheten ikke er registrert ennå, eller at en godkjenning mangler. Det kan bare en administrator ordne. Send [oppsettsguiden](Oppsett-av-PP-Assistenten) til den som administrerer Microsoft 365 hos dere, eller kontakt setup@prosjektportalen.no.
 
 ## Funksjoner
 
