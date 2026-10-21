@@ -97,12 +97,16 @@ kall.
 Prosjektportalen-teamet samler bruksstatistikk i Application Insights for å drifte og forbedre assistenten:
 
 - hvilken operasjon som ble brukt, når og hvor lenge den tok, og om den feilet,
-- tenant-id, navnet på prosjektområdet og navnet på listen operasjonen gjaldt,
+- tenant-id og id-en til prosjektområdet (ikke navnet), og hvilke filterkolonner som ble brukt (ikke verdiene),
 - antall og lengder, for eksempel hvor mange forslag som ble laget og hvor langt et spørsmål var,
-- teknisk informasjon fra nettleseren: hvilke sider i assistenten som ble åpnet, og adressene og svartidene for
-  kallene den gjorde.
+- teknisk informasjon fra nettleseren: hvilke sider i assistenten som ble åpnet, og svartidene for kallene den
+  gjorde. Mot SharePoint og Microsoft Graph lagres bare vertsnavnet, ikke hvilket område eller hvilken liste
+  kallet gjaldt,
+- i API-et: hvilken virksomhet hvert kall gjaldt, med Prosjektportalen-teamets eget navn på kunden, slik at bruken
+  kan telles per kunde.
 
-Telemetrien inneholder **ikke** spørsmålstekst, dokumenttekst, prompter, KI-svar, nøkler eller tokener.
+Telemetrien inneholder **ikke** spørsmålstekst, instruksjoner dere skriver, dokumenttekst, prompter, KI-svar,
+prosjekt-, liste- eller mappenavn, filterverdier, nøkler eller tokener.
 
 ### I nettleseren
 
