@@ -57,6 +57,11 @@ Hvordan løsningen er sikret, og hvilke data som behandles hvor, står på
 | Innstillinger i Prosjektportalen | Eier av porteføljeområdet (hub-siten) |
 | Arbeidsstasjon | PowerShell 7 + modulene `Az.Accounts`, `Az.KeyVault`, `Az.Resources` |
 
+> **Global Administrator gir ikke tilgang i Azure.** Rollene i Entra ID og rollene i Azure er adskilt. Den som kjører
+> skriptet, trenger i tillegg **Owner** på ressursgruppen eller abonnementet. Forhåndssjekken kontrollerer det før noe
+> opprettes. En Global Administrator kan gi seg selv tilgang under **Entra ID → Egenskaper → Tilgangsadministrasjon for
+> Azure-ressurser**, tildele seg Owner, og slå innstillingen av igjen etterpå.
+
 Ofte er dette to personer: én med Azure/Entra-rettigheter (kjører skriptet) og én Prosjektportalen-eier (limer inn
 konfigurasjonen). Skriptet kan kjøres av begge i fellesskap. Har den som kjører skriptet Azure-tilgangen, men ikke
 administratorrollen i Entra ID, kan godkjenningen gis etterpå – se [Admin-consent etterpå](#admin-consent-etterpå).
@@ -548,6 +553,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
 | Skript: vault-navnet er «opptatt» | En slettet (soft-deleted) vault har samme navn. | Gjenopprett den eller velg nytt navn. |
 | Skript: `Get-AzContext` ikke gjenkjent | Az-modulene lastet ikke (versjonskonflikt). | Ny `pwsh`-sesjon, ev. `Update-Module Az.Accounts, Az.KeyVault, Az.Resources -Force`. |
 | Foundry: «Insufficient quota» ved deployment | Ingen TPM-kvote for modellen i valgt region/abonnement. | Lavere kapasitet (`-FoundryChatCapacity`), annen region (se Quota-bladet), mindre modell i gpt-5-familien, eller be om kvoteøkning. Global Standard har mer kvote, men behandler forespørslene også utenfor EU. |
+| Skript: «Azure-tilgang – du har ikke lov til å …» eller `does not have authorization to perform action` | Du mangler rolle i Azure på ressursgruppen eller abonnementet. Gjelder også Global Administrator, som bare er en Entra ID-rolle. | Be om **Owner** på ressursgruppen (eller abonnementet). En Global Administrator kan gi seg selv tilgang under Entra ID → Egenskaper → «Tilgangsadministrasjon for Azure-ressurser». |
 | Skript: `not registered to use namespace 'Microsoft.KeyVault'` (eller `Microsoft.CognitiveServices`) | Ressursleverandøren er ikke registrert på abonnementet, og du har bare tilgang på ressursgruppen. | Be eieren av abonnementet registrere den (Abonnement → Resource providers → Register), og kjør skriptet igjen med samme parametre. |
 | Skript: kvoten vises som UKJENT | Du mangler **Cognitive Services Usages Reader** på abonnementet. | Ingenting å gjøre – kvoten kontrolleres når modellene opprettes. Vil dere ha den med i forhåndssjekken, be om rollen. |
 | Skript: `RequestDisallowedByPolicy` ved opprettelse av Foundry-ressursen | En Azure Policy stopper den, typisk tillatte regioner, krav om nøkkelfri tilgang eller privat nettverk. | Prøv en tillatt region med `-FoundryLocation`. Krever policyen nøkkelfri tilgang eller privat nettverk: opprett ressursen etter virksomhetens regler og bruk alternativ B i steg 1. |
