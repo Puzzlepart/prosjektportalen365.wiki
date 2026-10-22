@@ -58,7 +58,9 @@ tilganger fra lista **Prosjektadministrasjonstilganger**. Gi rollen tilgangen **
 har den rollen i et prosjekt se assistenten der. Eiere av prosjektområdet har alle tilganger.
 
 Hva som vises *inne i* assistenten styres av AssistantConfig under: porteføljeoperasjonene krever medlemskap i
-`PortfolioAccessGroups`, og enkeltoperasjoner kan skjules for alle med `DisabledOperations`.
+en av gruppene i `PortfolioAccessGroups` (eller at du er områdesamlingsadministrator på huben), og enkeltoperasjoner
+kan skjules for alle med `DisabledOperations`. Står feltet tomt, gjelder i stedet Porteføljeadministratorer og eiergruppen
+på porteføljeområdet; fyller du det ut, er det bare gruppene i lista som teller.
 
 ## AssistantConfig
 
@@ -69,7 +71,7 @@ eneste obligatoriske feltene; oppsettsskriptet skriver dem ut for deg. Resten er
 | --- | --- | --- | --- |
 | `TenantId` | tekst | **Ja** | Entra tenant-id som eier porteføljeområdet. Brukes ved pålogging mot API-et. |
 | `ApiScope` | tekst | **Ja** | Alltid `api://1bf9aa43-3416-493d-8709-b222cf5ac32a/Assistant.Access`. Ett token dekker alle operasjonene. |
-| `PortfolioAccessGroups` | liste av tekst | Nei | SharePoint-grupper på porteføljeområdet som får porteføljeoperasjonene. Anbefalt: `["Porteføljeadministratorer"]`, standardgruppen Prosjektportalen oppretter. Mangler feltet, får medlemmer av Porteføljeadministratorer (Portfolio Managers på engelsk installasjon) og eiergruppen på porteføljeområdet tilgang. Områdesamlingsadministratorer på huben får alltid tilgang. |
+| `PortfolioAccessGroups` | liste av tekst | Nei | SharePoint-grupper på porteføljeområdet som får porteføljeoperasjonene. Nye installasjoner får feltet ferdig utfylt med `["Porteføljeadministratorer"]` (`["Portfolio administrators"]` på engelsk installasjon), standardgruppen Prosjektportalen oppretter. Mangler feltet, slik det gjør i eldre oppsett, får medlemmer av Porteføljeadministratorer og eiergruppen på porteføljeområdet tilgang. En utfylt liste erstatter denne standarden: eiergruppen får da ikke porteføljeoperasjonene med mindre den står i lista. Områdesamlingsadministratorer på huben får alltid tilgang. |
 | `DisabledOperations` | liste av tekst | Nei | Operasjoner som skjules i menyen for alle brukere, i både prosjekt- og porteføljescope. Nøklene står i [Operasjonsnøkler](#operasjonsnøkler-for-disabledoperations). Tom eller manglende betyr at alt er på. |
 | `PlannerTasksEnabled` | ja/nei | Nei | Om prosjektoperasjonene skal hente Planner-oppgaver. Standard `true`. Sett `false` hvis dere ikke bruker Planner eller ikke har godkjent Graph-tillatelsen `Tasks.Read`. |
 | `FinalReportFolder` | tekst | Nei | Mappe i prosjektets dokumentbibliotek der sluttrapporten lagres. Standard `Sluttrapport`. Opprettes ved behov. |

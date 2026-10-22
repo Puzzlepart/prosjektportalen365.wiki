@@ -338,7 +338,8 @@ Gjøres per porteføljeområde, av en eier av hub-siten.
 
    ![UseAssistant](./setup-ai/media/image11.png)
 
-   Har du allerede andre nøkler der (f.eks. `PortfolioAccessGroups`), behold dem og legg til `TenantId` og `ApiScope`.
+   Har du allerede andre nøkler der (f.eks. `PortfolioAccessGroups`, som nye installasjoner får ferdig utfylt), behold
+   dem og legg til `TenantId` og `ApiScope`.
    Feltet `KeyVaultName` fra eldre oppsett kan stå, men brukes ikke lenger. Alle feltene, også de
    valgfrie, står på [Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten#assistantconfig).
 
@@ -385,10 +386,11 @@ stedene. Verifiser derfor begge.
    **Vis prosjektportefølje**, **Lag styringsrapport**, **Tidligvarsel**, **Spør porteføljen** med flere.
 6. Kjør **Vis prosjektportefølje**. Den henter prosjektene med siste status.
 
-> Ser du ingen porteføljeoperasjoner, er det tilgangsstyring og ikke oppsettet. Uten `PortfolioAccessGroups` krever
-> de at du er områdesamlingsadministrator på huben, eier av porteføljeområdet eller medlem av
-> **Porteføljeadministratorer** (**Portfolio Managers** på engelsk installasjon) — se
-> [Tilgangsstyring](#tilgangsstyring-i-prosjektportalen) for hvordan `PortfolioAccessGroups` overstyrer det.
+> Ser du ingen porteføljeoperasjoner, er det tilgangsstyring og ikke oppsettet. Med `PortfolioAccessGroups` utfylt,
+> slik nye installasjoner har det, må du være medlem av en av gruppene i lista, normalt **Porteføljeadministratorer**
+> (**Portfolio administrators** på engelsk installasjon). Uten feltet holder det også å være eier av porteføljeområdet.
+> Områdesamlingsadministratorer på huben ser dem alltid — se
+> [Tilgangsstyring](#tilgangsstyring-i-prosjektportalen).
 
 ![Verifisering](./setup-ai/media/image19.png)
 
@@ -479,7 +481,7 @@ Policy det, får dere beskjed om det. Opprett da ressursen manuelt etter virksom
 | `UseAssistant` («Ta i bruk Prosjektportalen assistenten») | `1` viser Assistent-knappen. |
 | `RequireAssistantAccess` | `1` begrenser assistenten til brukere med tilgang. |
 | `AssistantAccessMode` | `group` (medlem av SharePoint-gruppen **Assistentbrukere**), `role` (prosjektadminrolle med tilgangen *Assistenttilgang*) eller `both`. |
-| `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Anbefalt: `["Porteføljeadministratorer"]`. Uten feltet får Porteføljeadministratorer/Portfolio Managers og eierne av porteføljeområdet dem. Områdesamlingsadministratorer får dem alltid. |
+| `PortfolioAccessGroups` (i AssistantConfig) | SharePoint-grupper som får porteføljeoperasjoner. Nye installasjoner har `["Porteføljeadministratorer"]` (`["Portfolio administrators"]` på engelsk) ferdig utfylt. Uten feltet får Porteføljeadministratorer og eierne av porteføljeområdet dem; en utfylt liste erstatter det, så eierne må stå i lista for å beholde tilgangen. Områdesamlingsadministratorer får dem alltid. |
 | `DisabledOperations` (i AssistantConfig) | Operasjoner som skjules for alle, i begge scope, f.eks. `["ProjectLogo", "PortfolioEarlyWarning"]`. Tom eller manglende = alt på. Nøklene står på [Konfigurasjon av Prosjektportalen Assistenten](Konfigurasjon-av-PP-Assistenten#operasjonsnøkler-for-disabledoperations). |
 
 Hvordan `group`, `role` og `both` slår ut på portefølje- og prosjektområder, og hvordan rollene settes opp, står på
