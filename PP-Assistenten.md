@@ -110,6 +110,15 @@ Slike felter nevnes ikke som mangler i KI-svarene, i «Forbered faseovergang» e
 påminnelsene fra «Rapporteringsoppfølging». De teller heller ikke i helsescoren. Har noen fylt ut
 et skjult felt, regnes det som i bruk.
 
+Mange prosjekter forenkler venstremenyen og fjerner lister de ikke bruker. En tom liste som ikke
+ligger i venstremenyen, regnes derfor som en liste prosjektet ikke bruker. Det kan for eksempel
+være prosjektleveranser eller gevinstanalysen. Assistenten nevner det, men sier at den ikke kan
+ta stilling til området, i stedet for å konkludere med at prosjektet ikke har jobbet med det.
+
+En liste med innhold regnes som i bruk, også når den ikke ligger i menyen. For fasesjekklista,
+der punktene kopieres inn i alle prosjekter, er regelen at ingen punkter er krysset ut og at
+lista ikke ligger i menyen. Er menyen slått av, gjelder ikke dette.
+
 Helsescoren er snittet av styringsparameterne som er rapportert. Er ikke alle rapportert, viser
 merkelappen hvor mange den bygger på, for eksempel «Helse 80/100 · 3/5». Bygger scoren på under
 halvparten, vises den nedtonet. Vil du at assistenten skal se bort fra et felt i et prosjekt,
