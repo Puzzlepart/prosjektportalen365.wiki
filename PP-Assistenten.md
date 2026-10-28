@@ -94,6 +94,26 @@ KI-kallet, beholder du oversikten og får en advarsel. Resultatet kan kopieres s
 | Prosjekter per kjøring | 40 | Faseoverganger (over dette vises fasevalg og filter) |
 | Sluttdato langt passert | 90 dager | Datakvalitet |
 | Gammel statusrapport | 180 dager | Datakvalitet |
+| Styringsparameter regnes som valgt bort | tomt i alle publiserte rapporter, minst 3 rapporter | Alle operasjoner som bruker statusrapporten |
+| Usikker helsescore | under halvparten av parameterne rapportert | Prosjektindikatorer, porteføljeoversikten, Porteføljerapport |
+
+### Felter prosjektet har skjult
+
+Felter som prosjektet har skjult, regnes ikke som mangler. Et felt regnes som skjult når det er
+skjult i innholdstypen og tomt. Det kan for eksempel være «Status nytte/gevinst» i prosjektstatus
+eller akseptansekriterier i prosjektleveransene.
+
+Det samme gjelder et styringsparameter som er tomt i alle prosjektets publiserte statusrapporter
+(minst tre), når prosjektet rapporterer på de andre parameterne.
+
+Slike felter nevnes ikke som mangler i KI-svarene, i «Forbered faseovergang» eller i
+påminnelsene fra «Rapporteringsoppfølging». De teller heller ikke i helsescoren. Har noen fylt ut
+et skjult felt, regnes det som i bruk.
+
+Helsescoren er snittet av styringsparameterne som er rapportert. Er ikke alle rapportert, viser
+merkelappen hvor mange den bygger på, for eksempel «Helse 80/100 · 3/5». Bygger scoren på under
+halvparten, vises den nedtonet. Vil du at assistenten skal se bort fra et felt i et prosjekt,
+skjuler du det i innholdstypen prosjektet bruker.
 
 «Spør porteføljen» og «Spør om prosjektet» svarer fra et tekstutdrag med begrenset lengde. Blir utdraget kappet,
 sier svaret fra om hvor mye av porteføljen eller prosjektet det dekker. Spørsmålsteksten logges ikke.
