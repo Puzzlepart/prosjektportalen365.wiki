@@ -383,7 +383,7 @@ stedene. Verifiser derfor begge.
 **På porteføljeområdet (hub-siten):**
 
 5. Åpne porteføljeområdet og trykk på Assistent-knappen. Du skal nå se porteføljeoperasjonene —
-   **Vis prosjektportefølje**, **Lag styringsrapport**, **Tidligvarsel**, **Spør porteføljen** med flere.
+   **Vis prosjektportefølje**, **Lag porteføljerapport**, **Tidligvarsel**, **Spør porteføljen** med flere.
 6. Kjør **Vis prosjektportefølje**. Den henter prosjektene med siste status.
 
 > Ser du ingen porteføljeoperasjoner, er det tilgangsstyring og ikke oppsettet. Med `PortfolioAccessGroups` utfylt,

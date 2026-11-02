@@ -31,6 +31,14 @@ Siden beskriver alltid nyeste versjon av assistenten, og virksomheten deres kan 
 assistenten viser hvilken versjon dere kjører, og «Hva er nytt» der viser hva som kom i den. Alle endringene per versjon
 står i [Endringslogg for Prosjektportalen Assistenten](Endringslogg-PP-Assistenten).
 
+Assistenten følger språket til området. På et engelsk område er menyen, veiledningen, KI-svarene og dokumentene den
+lager på engelsk. I «Spør porteføljen» og «Spør om prosjektet» svarer den på språket du spør på, og ber du om nynorsk
+eller et annet språk i instruksjonene, får du det. Endringsloggen finnes foreløpig bare på norsk.
+
+Kjører Prosjektportalen en eldre versjon enn siste offisielle release, viser assistenten en anbefaling om å oppgradere
+nederst, med lenke til den nye versjonen. Den vises bare for dem som kan redigere Globale innstillinger, og kan krysses
+ut for økten. Eldre versjoner kan gi uforutsette feil, for eksempel når preferansene for porteføljeoperasjonene lagres.
+
 ### I et prosjektområde
 
 **Status og rapportering**
@@ -62,7 +70,7 @@ står i [Endringslogg for Prosjektportalen Assistenten](Endringslogg-PP-Assisten
 | Operasjon | Hva den gjør |
 | --- | --- |
 | **Vis prosjektportefølje** | Prosjektene med siste status, med mulighet for å dykke ned i ett |
-| **Lag styringsrapport** | Porteføljesammendrag til styringsmøtet |
+| **Lag porteføljerapport** | PowerPoint til porteføljerådet for en valgt periode (30–365 dager): overordnet status, nøkkeltall, porteføljeoversikt, risiko og avhengigheter på tvers, utvikling i perioden, prosjekter som krever oppmerksomhet og lyspunkter. Du velger kapitler og rekkefølge, og kan laste ned fila eller lagre den i dokumentbiblioteket på huben |
 | **Tidligvarsel** | Finner prosjekter som utvikler seg feil vei over tid |
 | **Rapporteringsoppfølging** | Finner prosjekter som ikke rapporterer, med utkast til påminnelser |
 | **Faseoverganger** | Dager i fase, åpne fasesjekkpunkter og kandidater for faseovergang |
@@ -87,9 +95,10 @@ KI-kallet, beholder du oversikten og får en advarsel. Resultatet kan kopieres s
 
 | Terskel | Verdi | Brukes av |
 | --- | --- | --- |
-| Utdatert statusrapport | 30 dager | Styringsrapport, Tidligvarsel, Rapporteringsoppfølging |
+| Utdatert statusrapport | 30 dager | Porteføljerapport, Tidligvarsel, Rapporteringsoppfølging |
 | Tynn rapportering | utfyllingsscore under 50 | Rapporteringsoppfølging |
-| Sammenligningsvindu | 30 dager | «Endring siste 30 dager» i styringsrapporten |
+| Sammenligningsvindu | 30 dager | «Endring siden forrige periode» i Prosjektindikatorer |
+| Periode i porteføljerapporten | 30, 45, 60, 90, 120, 180 eller 365 dager, standard 90 | «Utvikling i perioden» og endringen i porteføljen. Rapporteringsrytmen regnes alltid over 90 dager |
 | Klar for faseovergang | ingen åpne sjekkpunkter og minst 14 dager i fasen | Faseoverganger |
 | Prosjekter per kjøring | 40 | Faseoverganger (over dette vises fasevalg og filter) |
 | Sluttdato langt passert | 90 dager | Datakvalitet |

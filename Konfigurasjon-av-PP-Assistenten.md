@@ -122,14 +122,17 @@ En feilstavet nøkkel ignoreres og varsles i nettleserens konsoll.
 | `ProjectExperiences` | Finn relevante erfaringer | Prosjekt |
 | `ShareExperience` | Del erfaring | Prosjekt |
 | `PortfolioProjects` | Vis prosjektportefølje | Portefølje |
-| `PortfolioSummary` | Lag styringsrapport | Portefølje |
 | `PortfolioEarlyWarning` | Tidligvarsel | Portefølje |
 | `PortfolioReportingFollowUp` | Rapporteringsoppfølging | Portefølje |
 | `PortfolioPhaseGates` | Faseoverganger | Portefølje |
 | `PortfolioDataQuality` | Datakvalitet i porteføljen | Portefølje |
 | `PortfolioAsk` | Spør porteføljen | Portefølje |
+| `PortfolioReport` | Lag porteføljerapport | Portefølje |
 | `IdeaPrioritization` | Prioritering av idéer | Portefølje |
 | `IdeaGeneration` | Opprett idéer fra dokument | Portefølje |
+
+`PortfolioSummary` (den tidligere «Lag styringsrapport», slått sammen med porteføljerapporten i 2.5.0) godtas fortsatt i
+lista, men har ingen virkning.
 
 ## Vanlige oppsett
 
