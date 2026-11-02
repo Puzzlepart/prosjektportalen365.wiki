@@ -96,9 +96,16 @@ kall.
 
 Prosjektportalen-teamet samler bruksstatistikk i Application Insights for å drifte og forbedre assistenten:
 
-- hvilken operasjon som ble brukt, når og hvor lenge den tok, og om den feilet,
+- hvilken operasjon som ble brukt, når og hvor lenge den tok, og om den feilet (feilkoden, ikke meldingen),
 - tenant-id og id-en til prosjektområdet (ikke navnet), og hvilke filterkolonner som ble brukt (ikke verdiene),
+- et pseudonym for brukeren: en saltet hash av bruker-id-en som byttes hver måned, slik at teamet kan telle
+  hvor mange som bruker assistenten uten å kunne se hvem. Hashen kan ikke regnes tilbake til en person,
+- et pseudonym for huben: en hash av hubens adresse, slik at huber kan telles uten at adressen lagres,
 - antall og lengder, for eksempel hvor mange forslag som ble laget og hvor langt et spørsmål var,
+- tokenforbruket i hvert KI-kall (antall tokens inn og ut, og modellnavnet), slik at teamet kan se hva
+  assistenten koster per virksomhet. Innholdet i kallet leses ikke,
+- hvilken klient som kalte (assistenten i nettleseren eller Copilot-agenten), assistentens versjon,
+  Prosjektportalens versjon på huben og hvilket språk assistenten kjørte på,
 - teknisk informasjon fra nettleseren: hvilke sider i assistenten som ble åpnet, og svartidene for kallene den
   gjorde. Mot SharePoint og Microsoft Graph lagres bare vertsnavnet, ikke hvilket område eller hvilken liste
   kallet gjaldt,
@@ -106,7 +113,7 @@ Prosjektportalen-teamet samler bruksstatistikk i Application Insights for å dri
   kan telles per kunde.
 
 Telemetrien inneholder **ikke** spørsmålstekst, instruksjoner dere skriver, dokumenttekst, prompter, KI-svar,
-prosjekt-, liste- eller mappenavn, filterverdier, nøkler eller tokener.
+prosjekt-, liste-, bibliotek- eller mappenavn, filterverdier, brukernavn, e-postadresser, nøkler eller tokener.
 
 ### I nettleseren
 
