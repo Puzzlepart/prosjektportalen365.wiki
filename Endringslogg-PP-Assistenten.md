@@ -7,6 +7,16 @@ Versjonsknappen nederst i assistenten viser hvilken versjon dere kjører, og «H
 endringene i den versjonen. Wikien beskriver alltid nyeste versjon, så ligger dere bak, kan noe av
 det som står her mangle hos dere ennå.
 
+## 2.5.1 – 2026-11-02
+
+### 🔧 Forbedringer
+
+- Bruksstatistikken som sendes til Prosjektportalen-teamet inneholder ikke lenger navnet på
+  dokumentbiblioteket når en porteføljerapport lagres. Teamet teller nå i stedet unike brukere og
+  huber med pseudonymer som ikke kan føres tilbake til en person eller et område, og tokenforbruket
+  per operasjon, slik at kostnaden ved assistenten kan følges per virksomhet. Hva som logges står
+  under «Sikkerhet i PP Assistenten».
+
 ## 2.5.0 – 2026-11-02
 
 ### ✨ Ny funksjonalitet
