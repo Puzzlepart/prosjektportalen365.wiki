@@ -109,6 +109,9 @@ Prosjektportalen-teamet samler bruksstatistikk i Application Insights for å dri
 - teknisk informasjon fra nettleseren: hvilke sider i assistenten som ble åpnet, og svartidene for kallene den
   gjorde. Mot SharePoint og Microsoft Graph lagres bare vertsnavnet, ikke hvilket område eller hvilken liste
   kallet gjaldt,
+- teknisk informasjon fra API-et: svartidene for kallene det gjør mot SharePoint, Microsoft Graph, Key Vault og
+  KI-tjenesten. I SharePoint-adressene er områdenavn og listenavn maskert, og mot innloggingen lagres bare
+  vertsnavnet,
 - i API-et: hvilken virksomhet hvert kall gjaldt, med Prosjektportalen-teamets eget navn på kunden, slik at bruken
   kan telles per kunde.
 
