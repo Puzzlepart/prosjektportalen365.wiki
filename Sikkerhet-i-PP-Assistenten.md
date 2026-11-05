@@ -104,7 +104,7 @@ Prosjektportalen-teamet samler bruksstatistikk i Application Insights for å dri
 - antall og lengder, for eksempel hvor mange forslag som ble laget og hvor langt et spørsmål var,
 - tokenforbruket i hvert KI-kall (antall tokens inn og ut, og modellnavnet), slik at teamet kan se hva
   assistenten koster per virksomhet. Innholdet i kallet leses ikke,
-- hvilken klient som kalte (assistenten i nettleseren eller Copilot-agenten), assistentens versjon,
+- hvilken klient som kalte (assistenten i nettleseren, Copilot-agenten eller porteføljekartet i Copilot), assistentens versjon,
   Prosjektportalens versjon på huben og hvilket språk assistenten kjørte på,
 - teknisk informasjon fra nettleseren: hvilke sider i assistenten som ble åpnet, og svartidene for kallene den
   gjorde. Mot SharePoint og Microsoft Graph lagres bare vertsnavnet, ikke hvilket område eller hvilken liste
