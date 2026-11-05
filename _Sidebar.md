@@ -22,6 +22,7 @@
 - [Om assistenten](PP-Assistenten)
 - [Oppsett](Oppsett-av-PP-Assistenten)
 - [Konfigurasjon](Konfigurasjon-av-PP-Assistenten)
+- [I Microsoft 365 Copilot](Prosjektportalen-Copilot)
 - [Sikkerhet](Sikkerhet-i-PP-Assistenten)
 - [Endringslogg](Endringslogg-PP-Assistenten)
 

@@ -136,6 +136,13 @@ skjuler du det i innholdstypen prosjektet bruker.
 «Spør porteføljen» og «Spør om prosjektet» svarer fra et tekstutdrag med begrenset lengde. Blir utdraget kappet,
 sier svaret fra om hvor mye av porteføljen eller prosjektet det dekker. Spørsmålsteksten logges ikke.
 
+## I Microsoft 365 Copilot
+
+Det samme kan du spørre om i Microsoft 365 Copilot, med agentene **Prosjektportalen Copilot** (for alle) og
+**Prosjektportalen Copilot Pro** (for brukere med Copilot-lisens, med porteføljekartet som et interaktivt kart i
+samtalen). Hva de kan, hvordan de installeres og hva de koster, står på
+[Prosjektportalen i Microsoft 365 Copilot](Prosjektportalen-Copilot).
+
 ## Tilgang og sikkerhet
 
 Assistenten bruker **delegerte tilganger**. Den opererer alltid som den innloggede brukeren og har ingen egen stående tilgang til data — den ser og endrer kun det du selv har tilgang til i Prosjektportalen.
@@ -171,8 +178,9 @@ Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Øns
   og ingenting lagres hos Prosjektportalen-teamet.
 - **Erfaringsdeling** er den ene veien data kan forlate virksomheten. Det skjer bare etter et eksplisitt valg, teksten
   er redigerbar før innsending, og alt modereres før det publiseres på prosjektportalen.no.
-- **Prosjektportalen Copilot**, agenten for Microsoft 365 Copilot, bruker samme API og samme rettigheter som
-  assistenten.
+- **Prosjektportalen Copilot** og **Prosjektportalen Copilot Pro**, agentene for Microsoft 365 Copilot, bruker
+  samme API og samme rettigheter som assistenten. Pro viser i tillegg porteføljekartet inne i Copilot. Se
+  [Prosjektportalen i Microsoft 365 Copilot](Prosjektportalen-Copilot).
 
 Diagram og hva som kreves av dere står i [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten#slik-henger-det-sammen).
 

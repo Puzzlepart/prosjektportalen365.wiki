@@ -33,7 +33,7 @@ Den trinnvise oppsettsguiden står på [Oppsett av Prosjektportalen Assistenten]
 | Key Vault | Dere | Deres Azure-abonnement | Endepunkt, nøkler og modellnavn for KI-modellene |
 | Microsoft Foundry | Dere | Deres Azure-abonnement, region dere velger | Språkmodellen og eventuelt bildemodellen |
 | Erfaringsdeling | Prosjektportalen-teamet | prosjektportalen.no | Moderering og publisering av erfaringer brukerne velger å dele |
-| Prosjektportalen Copilot (valgfri) | Dere installerer | Microsoft 365 Copilot | Agent som leser de samme dataene gjennom samme API |
+| Prosjektportalen Copilot og Copilot Pro (valgfrie) | Dere installerer | Microsoft 365 Copilot | Agenter som leser de samme dataene gjennom samme API. Pro viser porteføljekartet som en komponent i Copilot |
 
 ### Gangen i en KI-handling
 
@@ -238,9 +238,21 @@ assistentens konfigurasjon.
 
 ## Prosjektportalen Copilot (valgfri)
 
-Prosjektportalen Copilot er en agent for Microsoft 365 Copilot som dere kan installere i tillegg. Den bruker samme
-API, samme pålogging og de samme delegerte tillatelsene som assistenten, og den kan bare lese. Svarene formuleres av
-Microsoft 365 Copilot, under virksomhetens egen avtale med Microsoft, ikke av modellene i deres Microsoft Foundry.
+Prosjektportalen Copilot og Prosjektportalen Copilot Pro er agenter for Microsoft 365 Copilot som dere kan
+installere i tillegg. De bruker samme API, samme pålogging og de samme delegerte tillatelsene som assistenten, og de
+kan bare lese. Svarene formuleres av Microsoft 365 Copilot, under virksomhetens egen avtale med Microsoft, ikke av
+modellene i deres Microsoft Foundry. Prosjektdataene agenten henter for å svare, går dermed til Microsoft 365
+Copilot, som behandler dem under den avtalen.
+
+**Porteføljekartet i Pro** er en komponent fra SharePoint som vises inne i Copilot-samtalen. Den henter
+prosjektdataene direkte fra API-et til brukerens nettleser, med brukerens egen pålogging, på samme måte som
+assistenten. KI-modellen i Copilot får bare vite hvilke filtre brukeren ba om, ikke innholdet i kartet. Kallene fra
+kartet kommer fra SharePoints egen klientapp («SharePoint Online Web Client Extensibility»), som API-et godtar på
+linje med assistenten, og de telles som klienten «porteføljekartet» i telemetrien. Pro krever Microsoft 365
+Copilot-lisens på brukeren.
+
+Hva agentene kan og hvordan de installeres, står på
+[Prosjektportalen i Microsoft 365 Copilot](Prosjektportalen-Copilot).
 
 ## Det dere styrer selv
 

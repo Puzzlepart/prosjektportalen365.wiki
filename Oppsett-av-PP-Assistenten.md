@@ -32,6 +32,9 @@ delte nøkler. Derfor må virksomheten registreres hos Prosjektportalen-teamet.
 Steg 1 er et valg, ikke arbeid: velger dere at skriptet oppretter modellene, er det ingenting å gjøre før steg 2.
 Alt skriptet gjør, skjer i én kjøring, og ingenting endres før du har sett en oppsummering og svart ja.
 
+Vil dere også ha assistenten i Microsoft 365 Copilot, kommer det etter steg 4: se
+[Prosjektportalen i Microsoft 365 Copilot](Prosjektportalen-Copilot).
+
 ## Slik henger det sammen
 
 ![Arkitektur](./setup-ai/media/image22.png)
@@ -361,7 +364,8 @@ Prosjektportalen-teamet må registrere tenanten din før assistenten svarer (til
 - navn på Key Vault
 - om bildemodell er satt opp
 
-Du får bekreftelse på e-post når registreringen er gjort.
+Du får bekreftelse på e-post når registreringen er gjort. Si samtidig fra om dere vil ha agentene for Microsoft
+365 Copilot, så får dere pakkene i samme svar.
 
 Er virksomheten registrert fra før, og vaulten er ny – for eksempel fordi skriptet nå opprettet modellene med
 `-ProvisionFoundry` – må registreringen oppdateres til den nye vaulten. Ellers bruker assistenten fortsatt de gamle
