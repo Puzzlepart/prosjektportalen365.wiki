@@ -7,6 +7,20 @@ Versjonsknappen nederst i assistenten viser hvilken versjon dere kjører, og «H
 endringene i den versjonen. Wikien beskriver alltid nyeste versjon, så ligger dere bak, kan noe av
 det som står her mangle hos dere ennå.
 
+## 2.6.0 – 2026-11-05
+
+### ✨ Ny funksjonalitet
+
+- Porteføljekartet i Microsoft 365 Copilot. Den nye agenten Prosjektportalen Copilot Pro viser
+  porteføljekartet inne i Copilot: prosjektene som rader, styringsparametrene som kolonner med status og trend,
+  hurtigfiltre, de samme porteføljefiltrene som i assistenten, og et detaljpanel med fasestripe og
+  trafikklys ved siste rapport, sluttdato og budsjett. Parametere ingen prosjekter rapporterer på
+  skjules, med lenke for å vise dem. Si «Vis meg porteføljekartet», be om kartet for ett
+  prosjekt, eller avgrens i samme setning: «vis mine prosjekter i kartet», «alle med byggmal». Pro
+  har de samme svarene som Prosjektportalen Copilot og krever Microsoft 365 Copilot-lisens; brukere
+  uten lisens fortsetter med Prosjektportalen Copilot. Pro deployes fra appkatalogen i SharePoint;
+  oppsettet står i wikien.
+
 ## 2.5.1 – 2026-11-02
 
 ### 🔧 Forbedringer
@@ -14,8 +28,8 @@ det som står her mangle hos dere ennå.
 - Bruksstatistikken som sendes til Prosjektportalen-teamet inneholder ikke lenger navnet på
   dokumentbiblioteket når en porteføljerapport lagres. Teamet teller nå i stedet unike brukere og
   huber med pseudonymer som ikke kan føres tilbake til en person eller et område, og tokenforbruket
-  per operasjon, slik at kostnaden ved assistenten kan følges per virksomhet. Hva som logges står
-  under «Sikkerhet i PP Assistenten».
+  per operasjon, slik at kostnaden ved assistenten kan følges per virksomhet. Hva som logges står i
+  wikien under «Sikkerhet i PP Assistenten».
 
 ## 2.5.0 – 2026-11-02
 
