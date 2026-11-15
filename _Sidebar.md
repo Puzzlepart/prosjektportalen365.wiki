@@ -28,6 +28,7 @@
 
 **Personvern og sikkerhet**
 - [Grunnlag for DPIA og ROS](Grunnlag-for-DPIA-og-ROS)
+- [Bruksstatistikk](Bruksstatistikk)
 
 **Relaterte løsninger**
 - [Bestillingsportalen](https://bestillingsportalen.no)
