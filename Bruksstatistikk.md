@@ -1,6 +1,6 @@
 # Bruksstatistikk
 
-Prosjektportalen sender fra versjon 1.15 bruksstatistikk til Prosjektportalen-teamet i Puzzlepart,
+Prosjektportalen sender fra versjon 1.15 bruksstatistikk til Prosjektportalen-teamet i SoftwareOne,
 slik at vi ser hvilke versjoner som er i bruk, hvilke deler av løsningen som brukes, og hvor mye. Vi
 teller bruk, ikke personer: ingenting om brukerne, innholdet eller adressene til prosjektområdene
 sendes, og ingenting lagres i nettleseren.
@@ -271,11 +271,11 @@ gjenspeile det de få gjør.
 ## Hvor det behandles, og hvor lenge det lagres
 
 Bruksstatistikk og hendelser fra malpakkekatalogen behandles i EU (Stockholm) og lagres i EU
-(Frankfurt) hos Puzzlepart. Tallene lagres uten tidsbegrensning. Kodene som brukes til å telle ulike
+(Frankfurt) hos SoftwareOne. Tallene lagres uten tidsbegrensning. Kodene som brukes til å telle ulike
 områder, slettes etter 90 dager, og da er bare antallet igjen. Opplysningene på nivå 1 lagres bare
 som siste verdi med uken de kom, og som siste verdi per måned. Hendelser fra malpakkekatalogen lagres
 uten tidsbegrensning. Installasjonsmeldinger lagres i Prosjektportalen-teamets Azure-abonnement
-og hos Puzzlepart i EU (Frankfurt), uten fastsatt sletting. Sletting på
+og hos SoftwareOne i EU (Frankfurt), uten fastsatt sletting. Sletting på
 forespørsel gjelder bruksstatistikk og hendelser fra malpakkekatalogen, ikke installasjonsmeldinger.
 
 ID-ene som hindrer at samme sending lagres to ganger (`batchId`), slettes etter sju dager.
