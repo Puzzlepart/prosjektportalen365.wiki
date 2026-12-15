@@ -4,7 +4,7 @@ Prosjektportalen er installert, men du har noen utfordringer eller opplever prob
 2. Se om problemet er beskrevet blant [aktive issues](https://github.com/Puzzlepart/prosjektportalen365/issues)
 3. Se om problemet er beskrevet blant [lukkede issues](https://github.com/Puzzlepart/prosjektportalen365/issues?q=is%3Aissue+is%3Aclosed). Dersom det er tilfellet må du kanskje oppgradere til siste versjon.
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
-5. Eventuelt send en e-post til Prosjektportalen-teamet på [setup@prosjektportalen.no](mailto:setup@prosjektportalen.no)
+5. Eventuelt send en e-post til Prosjektportalen-teamet på [support@prosjektportalen.no](mailto:support@prosjektportalen.no)
 
 ## Du ser ikke 'Opprett område'-knappen på porteføljeområdet
 
@@ -19,7 +19,7 @@ Det finnes noen alternativer for å gjøre opprettelse av prosjektområder tilgj
 3. Brukere får tilgang til å bestille rom fra en liste, IT oppretter manuelt basert på bestillingen. Det opprettes en bestillingsliste på prosjektporteføljeområdet som gir brukere tilgang til å "bestille" prosjektområder. Det settes opp en Power Automate-flyt som sender en e-post til O365/SP administrator med informasjon om bestillingen. O365/SP admin oppretter manuelt området.
 4. Brukere bestiller prosjektområder i [Bestillingsportalen](https://bestillingsportalen.no), og området opprettes automatisk etter godkjenning. Bestillingsportalen er Prosjektportalen-teamets løsning for styrt selvbetjening, og et prosjektområde fra Prosjektportalen kan registreres som en områdetype der. Prosjektportalen-teamet anbefaler dette alternativet når fri gruppeopprettelse er slått av.
 
-Ta gjerne kontakt med Prosjektportalen-teamet på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) dersom dere ønsker bistand eller råd knyttet til dette.
+Ta gjerne kontakt med Prosjektportalen-teamet på [support@prosjektportalen.no](mailto:support@prosjektportalen.no) dersom dere ønsker bistand eller råd knyttet til dette.
 
 ## Du ser ikke alle prosjektene i porteføljeområdet
 

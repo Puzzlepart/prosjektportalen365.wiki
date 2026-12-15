@@ -265,7 +265,7 @@ Hva agentene kan og hvordan de installeres, står på
 | Sette prosjektlogo | `-GrantSharePointFullControl` / `-RemoveSharePointFullControl` på oppsettsskriptet | Slår av og på den eneste brede tillatelsen |
 | Stoppe KI-kallene | Fjern rolletildelingen på vaulten, eller deaktiver nøkkelen i Microsoft Foundry | KI-handlingene stopper, oppslagene virker |
 | Stoppe alt | Slett enterprise-appene, eller trekk tilbake godkjenningen, i Entra ID | Assistenten slutter å virke umiddelbart |
-| Avslutte | Be setup@prosjektportalen.no deaktivere registreringen | API-et avviser virksomheten |
+| Avslutte | Be support@prosjektportalen.no deaktivere registreringen | API-et avviser virksomheten |
 
 Tilgangsstyringen og `DisabledOperations` bestemmer hva menyen viser. De er ikke en teknisk sperre. Den reelle
 grensen er alltid brukerens rettigheter i SharePoint, som assistenten aldri går forbi.
@@ -323,5 +323,5 @@ Bestillingsportalen, som henger sammen med assistenten.
 
 | Hva | Hvor |
 | --- | --- |
-| Registrering, oppsett og spørsmål om sikkerhet | setup@prosjektportalen.no |
-| Avtaler, bistand og generelle henvendelser | kontakt@prosjektportalen.no |
+| Registrering, oppsett og spørsmål om sikkerhet | support@prosjektportalen.no |
+| Avtaler, bistand og generelle henvendelser | support@prosjektportalen.no |

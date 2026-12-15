@@ -182,8 +182,8 @@ Prosjektportalen er ikke et produkt som selges, og løsningen har derfor ingen g
 
 | Hva | Hvor |
 | --- | --- |
-| Forvaltningsavtale, bistand, videreutvikling og kundesponsing | [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) |
-| Tekniske spørsmål om installasjon og oppsett | [setup@prosjektportalen.no](mailto:setup@prosjektportalen.no) |
+| Forvaltningsavtale, bistand, videreutvikling og kundesponsing | [support@prosjektportalen.no](mailto:support@prosjektportalen.no) |
+| Tekniske spørsmål om installasjon og oppsett | [support@prosjektportalen.no](mailto:support@prosjektportalen.no) |
 | Feil og forslag til forbedringer | [Issues på GitHub](https://github.com/Puzzlepart/prosjektportalen365/issues) |
 
 Bidrag i form av issues og pull requests er velkomne.
@@ -779,7 +779,7 @@ Prosjektportalen er installert, men du har noen utfordringer eller opplever prob
 2. Se om problemet er beskrevet blant [aktive issues](https://github.com/Puzzlepart/prosjektportalen365/issues)
 3. Se om problemet er beskrevet blant [lukkede issues](https://github.com/Puzzlepart/prosjektportalen365/issues?q=is%3Aissue+is%3Aclosed). Dersom det er tilfellet må du kanskje oppgradere til siste versjon.
 4. Registrer en [ny issue](https://github.com/Puzzlepart/prosjektportalen365/issues/new). Inkluder gjerne feilmeldinger og skjermbilder som forklarer problemet.
-5. Eventuelt send en e-post til Prosjektportalen-teamet på [setup@prosjektportalen.no](mailto:setup@prosjektportalen.no)
+5. Eventuelt send en e-post til Prosjektportalen-teamet på [support@prosjektportalen.no](mailto:support@prosjektportalen.no)
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-ser-ikke-opprett-omrde-knappen-p-portefljeomrdet)
@@ -797,7 +797,7 @@ Det finnes noen alternativer for å gjøre opprettelse av prosjektområder tilgj
 3. Brukere får tilgang til å bestille rom fra en liste, IT oppretter manuelt basert på bestillingen. Det opprettes en bestillingsliste på prosjektporteføljeområdet som gir brukere tilgang til å "bestille" prosjektområder. Det settes opp en Power Automate-flyt som sender en e-post til O365/SP administrator med informasjon om bestillingen. O365/SP admin oppretter manuelt området.
 4. Brukere bestiller prosjektområder i [Bestillingsportalen](https://bestillingsportalen.no), og området opprettes automatisk etter godkjenning. Bestillingsportalen er Prosjektportalen-teamets løsning for styrt selvbetjening, og et prosjektområde fra Prosjektportalen kan registreres som en områdetype der. Prosjektportalen-teamet anbefaler dette alternativet når fri gruppeopprettelse er slått av.
 
-Ta gjerne kontakt med Prosjektportalen-teamet på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) dersom dere ønsker bistand eller råd knyttet til dette.
+Ta gjerne kontakt med Prosjektportalen-teamet på [support@prosjektportalen.no](mailto:support@prosjektportalen.no) dersom dere ønsker bistand eller råd knyttet til dette.
 
 
 [![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)](#du-ser-ikke-alle-prosjektene-i-portefljeomrdet)
@@ -959,7 +959,7 @@ Med [Prosjektportalen Assistenten](PP-Assistenten) på porteføljeområdet kan i
 
 ## ➤ Hvordan kan en idé opprettes som et prosjekt?
 
-For å få til dette må løsningen integreres med en provisjoneringsløsning, for eksempel [Bestillingsportalen](https://bestillingsportalen.no). Dette gjøres gjerne via en Power Automate-flyt som tar en ferdigbehandlet idé og automatisk bestiller et prosjektområde. Dette er ikke noe som er med i standardløsningen per i dag, men ta kontakt med Prosjektportalen-teamet på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) dersom det kan være aktuelt for dere.
+For å få til dette må løsningen integreres med en provisjoneringsløsning, for eksempel [Bestillingsportalen](https://bestillingsportalen.no). Dette gjøres gjerne via en Power Automate-flyt som tar en ferdigbehandlet idé og automatisk bestiller et prosjektområde. Dette er ikke noe som er med i standardløsningen per i dag, men ta kontakt med Prosjektportalen-teamet på [support@prosjektportalen.no](mailto:support@prosjektportalen.no) dersom det kan være aktuelt for dere.
 
 [_[Idémodulen](Idémodulen-i-Prosjektportalen)_]
 
@@ -1044,7 +1044,7 @@ Neste versjon av assistenten følger språket til området. På et engelsk områ
 
 ### Kommer Prosjektportalen på flere språk?
 
-Det er ingen konkrete planer om flere språk, men rammeverket gjør det mulig. Virksomheter som ønsker et annet språk, eller som kan bidra med oversettelse av ressursfilene, kan ta kontakt på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no).
+Det er ingen konkrete planer om flere språk, men rammeverket gjør det mulig. Virksomheter som ønsker et annet språk, eller som kan bidra med oversettelse av ressursfilene, kan ta kontakt på [support@prosjektportalen.no](mailto:support@prosjektportalen.no).
 
 
 [_[Prosjektportalen på engelsk](Prosjektportalen-på-engelsk)_]

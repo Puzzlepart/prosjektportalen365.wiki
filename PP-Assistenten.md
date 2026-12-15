@@ -21,7 +21,7 @@ Se [Oppsett av Prosjektportalen Assistenten](Oppsett-av-PP-Assistenten). Det tar
 
 Når assistenten er aktivert, ser du en assistent-knapp i bunnen av Prosjektportalen. Første gang du klikker, blir du bedt om å logge inn — tillat popup hvis nettleseren blokkerer den.
 
-> Er assistenten ikke klar for virksomheten deres, sier den hva som mangler – for eksempel at virksomheten ikke er registrert ennå, eller at en godkjenning mangler. Det kan bare en administrator ordne. Send [oppsettsguiden](Oppsett-av-PP-Assistenten) til den som administrerer Microsoft 365 hos dere, eller kontakt setup@prosjektportalen.no.
+> Er assistenten ikke klar for virksomheten deres, sier den hva som mangler – for eksempel at virksomheten ikke er registrert ennå, eller at en godkjenning mangler. Det kan bare en administrator ordne. Send [oppsettsguiden](Oppsett-av-PP-Assistenten) til den som administrerer Microsoft 365 hos dere, eller kontakt support@prosjektportalen.no.
 
 ## Funksjoner
 
@@ -165,7 +165,7 @@ Selve assistenten koster ingenting fra Prosjektportalen-teamet. Virksomheten bet
 
 Merk at 2.0 har seks ganger så mange operasjoner som 1.0, så forbruket vil øke. Har dere stram kvote, ta kontakt.
 
-Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Ønsker dere at vi gjør oppsettet for dere eller bistår utover dette, er det en konsulenttjeneste vi fakturerer etter avtale — kontakt **kontakt@prosjektportalen.no**.
+Veiledningen, oppsettsskriptet og registreringen av virksomheten er gratis. Ønsker dere at vi gjør oppsettet for dere eller bistår utover dette, er det en konsulenttjeneste vi fakturerer etter avtale — kontakt **support@prosjektportalen.no**.
 
 ## Slik er den bygget
 

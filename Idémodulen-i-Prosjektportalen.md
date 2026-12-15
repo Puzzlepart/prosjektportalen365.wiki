@@ -30,4 +30,4 @@ Med [Prosjektportalen Assistenten](PP-Assistenten) på porteføljeområdet kan i
 
 ## Hvordan kan en idé opprettes som et prosjekt?
 
-For å få til dette må løsningen integreres med en provisjoneringsløsning, for eksempel [Bestillingsportalen](https://bestillingsportalen.no). Dette gjøres gjerne via en Power Automate-flyt som tar en ferdigbehandlet idé og automatisk bestiller et prosjektområde. Dette er ikke noe som er med i standardløsningen per i dag, men ta kontakt med Prosjektportalen-teamet på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) dersom det kan være aktuelt for dere.
+For å få til dette må løsningen integreres med en provisjoneringsløsning, for eksempel [Bestillingsportalen](https://bestillingsportalen.no). Dette gjøres gjerne via en Power Automate-flyt som tar en ferdigbehandlet idé og automatisk bestiller et prosjektområde. Dette er ikke noe som er med i standardløsningen per i dag, men ta kontakt med Prosjektportalen-teamet på [support@prosjektportalen.no](mailto:support@prosjektportalen.no) dersom det kan være aktuelt for dere.

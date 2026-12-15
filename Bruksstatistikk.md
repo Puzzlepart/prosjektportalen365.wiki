@@ -280,7 +280,7 @@ forespørsel gjelder bruksstatistikk og hendelser fra malpakkekatalogen, ikke in
 
 ID-ene som hindrer at samme sending lagres to ganger (`batchId`), slettes etter sju dager.
 
-**Sletting på forespørsel:** send en e-post til [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no) med adressen til tenanten
+**Sletting på forespørsel:** send en e-post til [support@prosjektportalen.no](mailto:support@prosjektportalen.no) med adressen til tenanten
 (`contoso.sharepoint.com`). Vi sletter bruksstatistikken og hendelsene fra malpakkekatalogen for
 tenanten.
 

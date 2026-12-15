@@ -60,4 +60,4 @@ Neste versjon av assistenten følger språket til området. På et engelsk områ
 
 ### Kommer Prosjektportalen på flere språk?
 
-Det er ingen konkrete planer om flere språk, men rammeverket gjør det mulig. Virksomheter som ønsker et annet språk, eller som kan bidra med oversettelse av ressursfilene, kan ta kontakt på [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no).
+Det er ingen konkrete planer om flere språk, men rammeverket gjør det mulig. Virksomheter som ønsker et annet språk, eller som kan bidra med oversettelse av ressursfilene, kan ta kontakt på [support@prosjektportalen.no](mailto:support@prosjektportalen.no).

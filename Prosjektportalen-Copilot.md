@@ -58,7 +58,7 @@ Forutsetninger for begge agentene:
 
 - Assistenten er satt opp, og virksomheten er registrert hos Prosjektportalen-teamet (steg 4 i oppsettsguiden).
   Før det svarer API-et `tenant_not_onboarded` på alt.
-- Agentpakkene får dere fra Prosjektportalen-teamet. Skriv til **setup@prosjektportalen.no** og si hvilken av
+- Agentpakkene får dere fra Prosjektportalen-teamet. Skriv til **support@prosjektportalen.no** og si hvilken av
   agentene dere vil ha, eller begge. Når dere ber om Pro, åpner vi samtidig API-et for SharePoint-adressen deres
   (`https://<tenant>.sharepoint.com`), som kartet kaller fra.
 
@@ -102,12 +102,12 @@ Microsoft 365 Copilot, ikke av modellene i deres Microsoft Foundry, så de belas
 | --- | --- | --- |
 | «Kunne ikke hente porteføljen: HTTP 400» med `tenant_not_onboarded`, eller agenten sier at den ikke fikk hentet porteføljen | Virksomheten er ikke registrert hos Prosjektportalen-teamet | Steg 4 i oppsettsguiden. Samme pakke virker når registreringen er gjort |
 | Pro svarer at den krever Microsoft 365 Copilot-lisens | Brukeren har ikke lisens | Bruk Prosjektportalen Copilot, eller gi brukeren lisens |
-| Kartet laster ikke, og nettleseren viser en CORS-feil | API-et er ikke åpnet for SharePoint-adressen deres | Send tenantnavnet til setup@prosjektportalen.no |
+| Kartet laster ikke, og nettleseren viser en CORS-feil | API-et er ikke åpnet for SharePoint-adressen deres | Send tenantnavnet til support@prosjektportalen.no |
 | Forespørselen i API access finnes ikke, eller har et annet navn | Appen «Prosjektportalen Assistent API» har et eldre visningsnavn i deres Entra ID | Finn appen med ID `1bf9aa43-3416-493d-8709-b222cf5ac32a` under Enterprise applications, og gi oss beskjed |
-| Agenten ber om pålogging eller feiler med `TokenFetchFailed` | Påloggingen fra deres tenant til API-et er ikke på plass | Kontakt setup@prosjektportalen.no. Dette avklares med de første virksomhetene som tar agentene i bruk |
+| Agenten ber om pålogging eller feiler med `TokenFetchFailed` | Påloggingen fra deres tenant til API-et er ikke på plass | Kontakt support@prosjektportalen.no. Dette avklares med de første virksomhetene som tar agentene i bruk |
 
 Ved andre feil: skriv `-developer on` i samtalen før du spør. Da vises «Agent debug info» under svaret, med hvilke
-kall som ble gjort og hva de svarte. Send et skjermbilde av den til setup@prosjektportalen.no.
+kall som ble gjort og hva de svarte. Send et skjermbilde av den til support@prosjektportalen.no.
 
 ## Sikkerhet
 

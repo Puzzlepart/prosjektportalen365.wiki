@@ -7,10 +7,10 @@
 > Resten av Prosjektportalen virker som vanlig.
 >
 > Oppsettet tar under en halvtime og krever en Microsoft 365-administrator. Veiledningen under er alt dere trenger,
-> og selve registreringen hos oss er gratis – send opplysningene til **setup@prosjektportalen.no**.
+> og selve registreringen hos oss er gratis – send opplysningene til **support@prosjektportalen.no**.
 >
 > Vil dere at vi gjør jobben sammen med dere, er det en konsulenttjeneste vi fakturerer.
-> Kontakt **kontakt@prosjektportalen.no** for avtale.
+> Kontakt **support@prosjektportalen.no** for avtale.
 
 **Prosjektportalen Assistenten** er en KI-assistent integrert i Prosjektportalen. Den er **avslått som standard**
 ved installasjon og oppgradering, og slås på per porteføljeområde etter oppsettet under.
@@ -26,7 +26,7 @@ delte nøkler. Derfor må virksomheten registreres hos Prosjektportalen-teamet.
 | [1. Velg hvor modellene skal komme fra](#steg-1-velg-hvor-modellene-skal-komme-fra) | Bestem om oppsettsskriptet skal opprette KI-modellene (anbefalt), eller om dere bruker en Foundry-ressurs dere setter opp selv. | Den som eier Azure-abonnementet |
 | [2. Kjør oppsettsskriptet](#steg-2-kjør-oppsettsskriptet) | Først forhåndssjekk, så for ekte. Skriptet oppretter modellene om dere valgte det, oppretter Key Vault, skriver secrets, gir admin-consent og skriver ut det dere trenger i steg 3 og 4. | Azure-rettigheter, og en Entra-administrator for godkjenningen |
 | [3. Legg inn konfigurasjonen i Prosjektportalen](#steg-3-legg-inn-konfigurasjonen-i-prosjektportalen) | Lim inn JSON-en skriptet skrev ut, og slå på assistenten. | Eier av porteføljeområdet |
-| [4. Send informasjon til Prosjektportalen-teamet](#steg-4-send-informasjon-til-prosjektportalen-teamet) | Send blokken skriptet skrev ut til setup@prosjektportalen.no. | Hvem som helst |
+| [4. Send informasjon til Prosjektportalen-teamet](#steg-4-send-informasjon-til-prosjektportalen-teamet) | Send blokken skriptet skrev ut til support@prosjektportalen.no. | Hvem som helst |
 | [5. Verifiser](#steg-5-verifiser) | Åpne assistenten i et prosjektområde og på porteføljeområdet. | Hvem som helst |
 
 Steg 1 er et valg, ikke arbeid: velger dere at skriptet oppretter modellene, er det ingenting å gjøre før steg 2.
@@ -82,8 +82,8 @@ etter avtale.
 
 | Hva | Hvor |
 | --- | --- |
-| Registrering av virksomheten, og spørsmål om selve oppsettet | setup@prosjektportalen.no |
-| Avtale om bistand, priser og konsulenttimer | **kontakt@prosjektportalen.no** |
+| Registrering av virksomheten, og spørsmål om selve oppsettet | support@prosjektportalen.no |
+| Avtale om bistand, priser og konsulenttimer | **support@prosjektportalen.no** |
 
 ---
 
@@ -355,7 +355,7 @@ Gjøres per porteføljeområde, av en eier av hub-siten.
 ## Steg 4: Send informasjon til Prosjektportalen-teamet
 
 Prosjektportalen-teamet må registrere tenanten din før assistenten svarer (til da får brukerne meldingen
-`tenant_not_onboarded`). Send blokken skriptet skrev ut til **setup@prosjektportalen.no** med emne
+`tenant_not_onboarded`). Send blokken skriptet skrev ut til **support@prosjektportalen.no** med emne
 **`Assistent: <Virksomhet>`**. Den inneholder:
 
 - virksomhetsnavn (fra Entra ID)
@@ -545,7 +545,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
 | Melding | Sannsynlig årsak | Løsning |
 | --- | --- | --- |
 | «Assistenten er ikke registrert for virksomheten» / «Virksomheten deres er ikke registrert …» / `tenant_not_onboarded` | Prosjektportalen-teamet har ikke registrert tenanten ennå (eller feil tenant-id). | Fullfør steg 4 og vent på bekreftelse. |
-| «Assistenten er deaktivert for virksomheten» / `tenant_disabled` | Registreringen er deaktivert. | Kontakt setup@prosjektportalen.no. |
+| «Assistenten er deaktivert for virksomheten» / `tenant_disabled` | Registreringen er deaktivert. | Kontakt support@prosjektportalen.no. |
 | `ai_configuration_incomplete` | En av de seks secretene mangler – **eller** API-et får ikke lest vaulten i det hele tatt: manglende rolletildeling, RBAC-propagering (opptil ~10 min), vault med nettverksbegrensning, feil vault-navn sendt til oss, eller slettet vault. | Kjør skriptet igjen. Sjekk at «Prosjektportalen Assistent» har *Key Vault Secrets User* på vaulten. Vent 10 min. Sjekk vaultens nettverksinnstillinger. Bekreft vault-navnet i steg 4. |
 | «Konfigurasjonen mangler et felt» / `ApiScope mangler i assistent-konfigurasjonen` | AssistantConfig mangler `ApiScope`, typisk fordi bare deler av JSON-en fra steg 3 ble limt inn. | Legg inn JSON-en fra steg 3 og tøm nettleserbufferen. |
 | «Assistenten venter på godkjenning» / `consent_required` / `AADSTS65001` | Admin-consent mangler eller er gitt før siste endring. Gjelder ofte kun Planner-oppgaver: tenanter satt opp før september 2026 mangler Graph `Tasks.Read`, og da virker alt annet. | Kjør skriptet uten AI-parametrene, eller med `-ForceConsent`. |
@@ -564,7 +564,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
 | Skript: kvoten vises som UKJENT | Du mangler **Cognitive Services Usages Reader** på abonnementet. | Ingenting å gjøre – kvoten kontrolleres når modellene opprettes. Vil dere ha den med i forhåndssjekken, be om rollen. |
 | Skript: `RequestDisallowedByPolicy` ved opprettelse av Foundry-ressursen | En Azure Policy stopper den, typisk tillatte regioner, krav om nøkkelfri tilgang eller privat nettverk. | Prøv en tillatt region med `-FoundryLocation`. Krever policyen nøkkelfri tilgang eller privat nettverk: opprett ressursen etter virksomhetens regler og bruk alternativ B i steg 1. |
 | Skript: Foundry-navnet er «allerede i bruk» | Navnet er subdomenet i endepunktet og globalt unikt i Azure, på tvers av kunder. | Utelat `-FoundryName` for standardnavnet `pp365-<tenantnavn>-ai`, eller velg et annet. |
-| Assistenten bruker gamle modeller etter nytt oppsett | Registreringen peker fortsatt til den gamle vaulten. | Be setup@prosjektportalen.no oppdatere vault-navnet, se steg 4. |
+| Assistenten bruker gamle modeller etter nytt oppsett | Registreringen peker fortsatt til den gamle vaulten. | Be support@prosjektportalen.no oppdatere vault-navnet, se steg 4. |
 
 ## Vedlikehold
 
@@ -573,7 +573,7 @@ Angrer dere: `-RemoveSharePointFullControl`.
   `modelName` oppdateres. Den gamle deploymenten blir stående til du sletter den i Foundry-portalen.
 - **Fornye godkjenninger:** kjør skriptet uten AI-parametrene – da røres verken Key Vault eller secrets.
 - **Slå av assistenten:** sett `UseAssistant` til `0`.
-- **Avslutte:** be setup@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
+- **Avslutte:** be support@prosjektportalen.no deaktivere registreringen, fjern rolletildelingen på vaulten, og slett
   enterprise-appen «Prosjektportalen Assistent» i Entra ID.
 
 ## Alle innstillingene

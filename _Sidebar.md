@@ -34,5 +34,4 @@
 - [Bestillingsportalen](https://bestillingsportalen.no)
 
 **Kontakt**
-- [kontakt@prosjektportalen.no](mailto:kontakt@prosjektportalen.no)
-- [setup@prosjektportalen.no](mailto:setup@prosjektportalen.no) (teknisk)
+- [support@prosjektportalen.no](mailto:support@prosjektportalen.no)
